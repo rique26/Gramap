@@ -1,7 +1,6 @@
 package com.rique.gramap
 
 import android.app.Application
-import androidx.room.RoomDatabase
 import com.rique.gramap.di.initKoin
 import org.koin.android.ext.koin.androidContext
 
