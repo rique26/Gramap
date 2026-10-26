@@ -8,9 +8,9 @@
 
 ## 2. Preparar conteúdo e persistência local
 
-- [ ] 2.1 Definir e carregar o catálogo piloto com questões fixas; verificar automaticamente que cada lição tem de 3 a 6 questões, quatro alternativas, uma resposta correta, tópico e explicação revisada, e que cada tópico de revisão tem questão fixa.
-- [ ] 2.2 Criar o esquema Room para perfil, lição em andamento, respostas, ocorrências de erro, itens de revisão e usos válidos da cota; verificar o esquema e confirmar que não contém texto enviado, trechos ou identificadores derivados.
-- [ ] 2.3 Separar ocorrências de erro dos itens deduplicados de revisão; verificar que erros repetidos atualizam o item sem apagar ocorrências usadas nas estatísticas.
+- [x] 2.1 Definir e carregar o catálogo piloto com questões fixas; verificar automaticamente que cada lição tem de 3 a 6 questões, quatro alternativas, uma resposta correta, tópico e explicação revisada, e que cada tópico de revisão tem questão fixa.
+- [x] 2.2 Criar o esquema Room para perfil, lição em andamento, respostas, ocorrências de erro, itens de revisão e usos válidos da cota; verificar o esquema e confirmar que não contém texto enviado, trechos ou identificadores derivados.
+- [x] 2.3 Separar ocorrências de erro dos itens deduplicados de revisão; verificar que erros repetidos atualizam o item sem apagar ocorrências usadas nas estatísticas.
 
 ## 3. Implementar progressão e lições
 
