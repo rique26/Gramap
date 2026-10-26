@@ -14,9 +14,9 @@
 
 ## 3. Implementar progressão e lições
 
-- [ ] 3.1 Implementar perfil local, lista simples de fases e continuação da lição em andamento ou da próxima disponível; verificar estados concluído/atual/bloqueado e confirmar que a UI não exibe mapa de ilhas nem conteúdo além do piloto.
-- [ ] 3.2 Implementar seleção, confirmação, feedback certo/errado, bloqueio de troca, resultado e retomada após fechamento; verificar cada cenário de `lesson-practice` com testes de domínio e de interface.
-- [ ] 3.3 Conceder 10 XP por acerto somente na primeira conclusão; verificar que repetir a lição não altera o XP total e que reabrir após encerramento não concede XP duplicado.
+- [x] 3.1 Implementar perfil local, lista simples de fases e continuação da lição em andamento ou da próxima disponível; verificar estados concluído/atual/bloqueado e confirmar que a UI não exibe mapa de ilhas nem conteúdo além do piloto.
+- [x] 3.2 Implementar seleção, confirmação, feedback certo/errado, bloqueio de troca, resultado e retomada após fechamento; verificar cada cenário de `lesson-practice` com testes de domínio e de interface.
+- [x] 3.3 Conceder 10 XP por acerto somente na primeira conclusão; verificar que repetir a lição não altera o XP total e que reabrir após encerramento não concede XP duplicado.
 
 ## 4. Implementar revisão espaçada
 

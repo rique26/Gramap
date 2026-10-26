@@ -7,6 +7,7 @@ import androidx.room.RoomDatabaseConstructor
 import com.rique.gramap.core.data.local.database.dao.AnswerDao
 import com.rique.gramap.core.data.local.database.dao.LearningErrorDao
 import com.rique.gramap.core.data.local.database.dao.LessonProgressDao
+import com.rique.gramap.core.data.local.database.dao.LearningProgressDao
 import com.rique.gramap.core.data.local.database.dao.ProfileDao
 import com.rique.gramap.core.data.local.database.dao.ValidQuotaUseDao
 import com.rique.gramap.core.data.local.database.entity.AnswerEntity
@@ -32,6 +33,7 @@ import com.rique.gramap.core.data.local.database.entity.ValidQuotaUseEntity
 abstract class AppDatabase : RoomDatabase() {
     abstract fun profileDao(): ProfileDao
     abstract fun lessonProgressDao(): LessonProgressDao
+    abstract fun learningProgressDao(): LearningProgressDao
     abstract fun answerDao(): AnswerDao
     abstract fun learningErrorDao(): LearningErrorDao
     abstract fun validQuotaUseDao(): ValidQuotaUseDao

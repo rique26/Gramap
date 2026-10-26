@@ -18,6 +18,8 @@ dependencies {
     implementation(libs.koin.android)
     implementation(libs.compose.uiToolingPreview)
     debugImplementation(libs.compose.uiTooling)
+    debugImplementation(libs.compose.uiTest.manifest)
+    androidTestImplementation(libs.compose.uiTest.junit4.android)
 }
 
 android {
@@ -28,6 +30,7 @@ android {
         applicationId = "com.rique.gramap"
         minSdk = libs.versions.android.minSdk.get().toInt()
         targetSdk = libs.versions.android.targetSdk.get().toInt()
+        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         versionCode = 1
         versionName = "1.0"
     }

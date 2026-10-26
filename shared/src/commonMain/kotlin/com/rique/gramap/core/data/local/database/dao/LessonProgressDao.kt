@@ -11,7 +11,7 @@ interface LessonProgressDao {
     @Query("SELECT * FROM lesson_progress WHERE lessonId = :lessonId")
     suspend fun getByLesson(lessonId: String): LessonProgressEntity?
 
-    @Query("SELECT * FROM lesson_progress WHERE currentAttemptId IS NOT NULL AND completedAtEpochMillis IS NULL LIMIT 1")
+    @Query("SELECT * FROM lesson_progress WHERE currentAttemptId IS NOT NULL LIMIT 1")
     suspend fun getInProgressLesson(): LessonProgressEntity?
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)

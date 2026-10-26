@@ -97,6 +97,12 @@ kotlin {
             implementation(libs.kotlinx.coroutines.test)
             implementation(libs.turbine)
         }
+
+        val androidDeviceTest by getting {
+            dependencies {
+                implementation(libs.compose.uiTest)
+            }
+        }
     }
 }
 
