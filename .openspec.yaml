@@ -1,0 +1,5 @@
+language: pt-BR
+documentation_language: pt-BR
+instructions: |
+  Redija artefatos OpenSpec e documentação criada ou editada por mudanças OpenSpec estritamente em português brasileiro (pt-BR).
+  Preserve identificadores, nomes oficiais de bibliotecas, código e citações quando traduzi-los os tornaria incorretos.

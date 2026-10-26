@@ -1,0 +1,83 @@
+# Spec Delta
+
+## Purpose
+
+Definir o registro de erros e uma sessão separada de revisão que retorna os itens no tempo certo e preserva o histórico de aprendizagem.
+
+## ADDED Requirements
+
+### Requirement: Registrar ocorrências de erro
+O sistema DEVE (MUST) registrar cada resposta incorreta com a questão, o tópico gramatical e a data e hora da ocorrência.
+
+#### Scenario: Resposta incorreta em lição
+- **WHEN** a pessoa confirma uma resposta incorreta
+- **THEN** o sistema registra uma ocorrência vinculada à questão e ao tópico correspondente
+
+### Requirement: Criar itens de revisão sem duplicar
+O sistema DEVE (MUST) criar ou atualizar o item de revisão correspondente a um erro, sem duplicar um item para a mesma questão fixa e tópico; a deduplicação não pode depender do texto enviado nem de identificadores derivados dele.
+
+#### Scenario: Errar novamente um item ativo
+- **WHEN** a pessoa erra de novo o mesmo conteúdo que já tem um item de revisão
+- **THEN** o sistema atualiza o item existente, reinicia sua sequência de acertos e não cria uma duplicata
+
+#### Scenario: Deduplicar erro do "Corrige meu zap"
+- **WHEN** um erro de texto livre do mesmo tópico aponta para a mesma questão fixa de revisão
+- **THEN** o sistema atualiza o item correspondente usando tópico e ID da questão, sem persistir o texto, trecho ou identificador derivado
+
+#### Scenario: Reincidir em conteúdo já dominado
+- **WHEN** a pessoa erra um conteúdo cujo item já havia saído da fila
+- **THEN** o sistema reabre o item existente no primeiro intervalo sem criar outro item
+
+### Requirement: Revisar erros de texto livre com questão fixa
+Cada erro encontrado pelo "Corrige meu zap" DEVE (MUST) originar um item vinculado ao tópico e ser revisado por meio de uma questão fixa e revisada desse tópico, sem usar o texto enviado como questão.
+
+#### Scenario: Revisar um erro do "Corrige meu zap"
+- **WHEN** a pessoa inicia uma revisão de um item criado pela correção de texto
+- **THEN** o sistema apresenta uma questão fixa e revisada do tópico associado
+
+### Requirement: Agendar revisões espaçadas
+O sistema DEVE (MUST) agendar o primeiro retorno para 1 dia após o erro e, a cada acerto consecutivo, avançar para os intervalos de 3, 7 e 14 dias; o próximo retorno é calculado a partir da data da resposta de revisão.
+
+#### Scenario: Avançar após acerto
+- **WHEN** a pessoa acerta um item em revisão antes de concluir o ciclo
+- **THEN** o próximo retorno é agendado pelo próximo intervalo da sequência
+
+#### Scenario: Reiniciar após erro
+- **WHEN** a pessoa erra um item em revisão
+- **THEN** a sequência de acertos zera e o próximo retorno é agendado para 1 dia depois
+
+#### Scenario: Sair da fila após quatro acertos
+- **WHEN** a pessoa acerta o item uma vez em cada intervalo de 1, 3, 7 e 14 dias
+- **THEN** o sistema marca o item como dominado e o remove da fila de itens ativos
+
+### Requirement: Listar itens vencidos
+O sistema DEVE (MUST) listar itens cuja data de retorno seja igual ou anterior à data local atual, ordenados do vencimento mais antigo ao mais recente.
+
+#### Scenario: Há itens vencidos
+- **WHEN** a pessoa abre a área Revisão com itens vencidos
+- **THEN** vê os itens em ordem de vencimento, com os mais antigos primeiro
+
+#### Scenario: Fila vazia
+- **WHEN** a pessoa abre a área Revisão sem itens vencidos
+- **THEN** vê uma mensagem informando que não há itens para revisar
+
+### Requirement: Limitar itens por sessão
+Cada sessão DEVE (MUST) apresentar no máximo 10 itens vencidos; itens excedentes permanecem vencidos e disponíveis para sessões futuras, sem limite diário adicional.
+
+#### Scenario: Mais de dez itens vencidos
+- **WHEN** existem mais de 10 itens vencidos ao iniciar uma sessão
+- **THEN** a sessão apresenta os 10 mais antigos e mantém os demais vencidos para a próxima sessão
+
+### Requirement: Manter a revisão separada das lições novas
+A revisão DEVE (MUST) acontecer em uma sessão própria, sem intercalar itens de revisão nas lições novas do MVP.
+
+#### Scenario: Iniciar uma lição nova com revisões vencidas
+- **WHEN** a pessoa inicia uma lição nova enquanto há itens vencidos
+- **THEN** o sistema mantém a lição separada e não insere questões de revisão nela
+
+### Requirement: Não penalizar ausência
+O sistema DEVE (MUST) manter o progresso e exibir os itens vencidos acumulados quando a pessoa retorna após vários dias sem usar o app.
+
+#### Scenario: Retornar após ausência
+- **WHEN** a pessoa volta ao app após vários dias
+- **THEN** os itens vencidos permanecem disponíveis em ordem de vencimento, sem apagar ou penalizar progresso anterior
