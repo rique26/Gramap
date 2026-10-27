@@ -321,7 +321,10 @@ private fun LessonResultContent(
 private fun lessonErrorText(error: LearningError): String = stringResource(
     when (error) {
         LearningError.PROFILE_NOT_STARTED -> Res.string.error_profile_required
-        LearningError.UNKNOWN_LESSON, LearningError.LESSON_NOT_IN_PROGRESS -> Res.string.error_lesson_unavailable
+        LearningError.UNKNOWN_LESSON,
+        LearningError.LESSON_NOT_IN_PROGRESS,
+        LearningError.UNKNOWN_TOPIC,
+        LearningError.REVIEW_ITEM_UNAVAILABLE -> Res.string.error_lesson_unavailable
         LearningError.LESSON_LOCKED, LearningError.ANOTHER_LESSON_IN_PROGRESS -> Res.string.error_lesson_locked
         LearningError.INVALID_OPTION -> Res.string.error_invalid_answer
         LearningError.ANSWERS_INCOMPLETE -> Res.string.error_answers_incomplete

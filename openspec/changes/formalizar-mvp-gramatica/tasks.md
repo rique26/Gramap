@@ -20,16 +20,16 @@
 
 ## 4. Implementar revisão espaçada
 
-- [ ] 4.1 Implementar a sequência de 1, 3, 7 e 14 dias, saída após quatro acertos, reinício em 1 dia após erro e cálculo da próxima data a partir da resposta; verificar com testes de domínio inclusive atraso, ausência e reincidência.
-- [ ] 4.2 Implementar fila ordenada pelos vencimentos mais antigos e sessões de até 10 itens; verificar que a fila vazia é informada e que itens excedentes permanecem vencidos para a próxima sessão.
-- [ ] 4.3 Implementar questões fixas de revisão por tópico e deduplicação por tópico + ID da questão; verificar que erros do "Corrige meu zap" não gravam o texto nem identificadores derivados e que um item dominado é reaberto ao reincidir.
-- [ ] 4.4 Construir telas da fila e da sessão de revisão separada das lições novas; verificar os estados vazio, vencido, resposta certa, resposta errada e conclusão da sessão.
+- [x] 4.1 Implementar a sequência de 1, 3, 7 e 14 dias, saída após quatro acertos, reinício em 1 dia após erro e cálculo da próxima data a partir da resposta; verificar com testes de domínio inclusive atraso, ausência e reincidência.
+- [x] 4.2 Implementar fila ordenada pelos vencimentos mais antigos e sessões de até 10 itens; verificar que a fila vazia é informada e que itens excedentes permanecem vencidos para a próxima sessão.
+- [x] 4.3 Implementar questões fixas de revisão por tópico e deduplicação por tópico + ID da questão; verificar que erros do "Corrige meu zap" não gravam o texto nem identificadores derivados e que um item dominado é reaberto ao reincidir.
+- [x] 4.4 Construir telas da fila e da sessão de revisão separada das lições novas; verificar os estados vazio, vencido, resposta certa, resposta errada e conclusão da sessão.
 
 ## 5. Implementar correção de texto segura
 
-- [ ] 5.1 Definir e integrar o contrato do intermediário seguro sem chave de provedor no app; verificar autenticação do perfil local anônimo, validação de resposta e proteção contra registro de payloads em logs.
-- [ ] 5.2 Aplicar o limite de 10 respostas válidas por dia; verificar que resposta válida com ou sem erros consome uma unidade e que falha de rede, timeout ou contrato inválido não consome cota.
-- [ ] 5.3 Construir os estados de entrada, divulgação antes do envio, carregamento, resultado com erros, resultado sem erros, falha recuperável e cota esgotada; verificar que o contador de 500 caracteres funciona e que nova tentativa mantém o texto somente em memória.
+- [x] 5.1 Definir e integrar o contrato do intermediário seguro sem chave de provedor no app; verificar autenticação do perfil local anônimo, validação de resposta e proteção contra registro de payloads em logs.
+- [x] 5.2 Aplicar o limite de 10 respostas válidas por dia; verificar que resposta válida com ou sem erros consome uma unidade e que falha de rede, timeout ou contrato inválido não consome cota.
+- [x] 5.3 Construir os estados de entrada, divulgação antes do envio, carregamento, resultado com erros, resultado sem erros, falha recuperável e cota esgotada; verificar que o contador de 500 caracteres funciona e que nova tentativa mantém o texto somente em memória.
 
 ## 6. Fechar estatísticas, operação offline e interface
 

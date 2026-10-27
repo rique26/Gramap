@@ -6,6 +6,7 @@ import androidx.room.PrimaryKey
 object ErrorOccurrenceOrigin {
     const val LESSON = "LESSON"
     const val TEXT_CORRECTION = "TEXT_CORRECTION"
+    const val REVIEW = "REVIEW"
 }
 
 /** Uma linha por erro para manter as contagens estatísticas independentes da fila deduplicada. */

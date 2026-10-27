@@ -50,7 +50,13 @@ class LearningHomeScreenTest {
 
         setContent {
             MaterialTheme {
-                LearningHomeScreen(state = state, onAction = {}, onOpenLesson = {})
+                LearningHomeScreen(
+                    state = state,
+                    onAction = {},
+                    onOpenLesson = {},
+                    onOpenReview = {},
+                    onOpenTextCorrection = {},
+                )
             }
         }
 
@@ -93,6 +99,8 @@ class LearningHomeScreenTest {
                     state = state,
                     onAction = { selectedAction = it },
                     onOpenLesson = {},
+                    onOpenReview = {},
+                    onOpenTextCorrection = {},
                 )
             }
         }
@@ -120,6 +128,8 @@ class LearningHomeScreenTest {
                     state = state,
                     onAction = {},
                     onOpenLesson = { openedLessonId = it },
+                    onOpenReview = {},
+                    onOpenTextCorrection = {},
                 )
             }
         }

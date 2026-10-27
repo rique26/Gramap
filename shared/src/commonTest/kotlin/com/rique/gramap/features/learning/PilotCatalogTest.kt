@@ -76,4 +76,19 @@ class PilotCatalogTest {
 
         assertTrue(changedCatalog.validate().any { it.code == CatalogIssueCode.UNKNOWN_TOPIC })
     }
+
+    @Test
+    fun validatorAllowsMultipleFixedQuestionsForTheSameTopic() {
+        val firstReviewQuestion = PilotCatalog.content.reviewQuestions.first()
+        val secondReviewQuestion = firstReviewQuestion.copy(
+            id = "${firstReviewQuestion.id}-extra",
+            prompt = "${firstReviewQuestion.prompt} (variação fixa)",
+        )
+
+        val changedCatalog = PilotCatalog.content.copy(
+            reviewQuestions = PilotCatalog.content.reviewQuestions + secondReviewQuestion,
+        )
+
+        assertTrue(changedCatalog.validate().isEmpty())
+    }
 }

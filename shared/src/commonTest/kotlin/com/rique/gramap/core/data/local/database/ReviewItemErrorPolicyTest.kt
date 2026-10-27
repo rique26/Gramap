@@ -67,6 +67,40 @@ class ReviewItemErrorPolicyTest {
         }
     }
 
+    @Test
+    fun aRecurrentReviewErrorReopensTheSameFixedQuestionWithoutChangingItsKey() {
+        val mastered = ReviewItemEntity(
+            id = 12L,
+            topicId = "crase",
+            fixedReviewQuestionId = "revisao-crase-01",
+            dueAtEpochMillis = 9_000L,
+            intervalIndex = 4,
+            consecutiveCorrect = 4,
+            isActive = false,
+            createdAtEpochMillis = 100L,
+            updatedAtEpochMillis = 9_000L,
+        )
+        val recurringOccurrence = occurrence(id = 3, at = 10_000L).copy(
+            origin = ErrorOccurrenceOrigin.REVIEW,
+            questionId = "revisao-crase-01",
+        )
+
+        val transition = ReviewItemErrorPolicy.apply(
+            existing = mastered,
+            occurrence = recurringOccurrence,
+            fixedReviewQuestionId = "revisao-crase-01",
+            firstDueAtEpochMillis = 96_400_000L,
+        )
+
+        assertFalse(transition.insertsReviewItem)
+        assertEquals(12L, transition.reviewItem.id)
+        assertEquals("crase" to "revisao-crase-01", transition.reviewItem.topicId to transition.reviewItem.fixedReviewQuestionId)
+        assertEquals(0, transition.reviewItem.intervalIndex)
+        assertEquals(0, transition.reviewItem.consecutiveCorrect)
+        assertTrue(transition.reviewItem.isActive)
+        assertEquals(96_400_000L, transition.reviewItem.dueAtEpochMillis)
+    }
+
     private fun occurrence(id: Long, at: Long) = ErrorOccurrenceEntity(
         id = id,
         origin = ErrorOccurrenceOrigin.TEXT_CORRECTION,

@@ -1,5 +1,12 @@
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
+val correctionBaseUrl = providers.gradleProperty("gramap.correction.baseUrl")
+    .orElse(providers.environmentVariable("GRAMAP_CORRECTION_BASE_URL"))
+    .orElse("")
+    .get()
+    .replace("\\", "\\\\")
+    .replace("\"", "\\\"")
+
 plugins {
     alias(libs.plugins.androidApplication)
     alias(libs.plugins.kotlinAndroid)
@@ -33,6 +40,7 @@ android {
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         versionCode = 1
         versionName = "1.0"
+        buildConfigField("String", "CORRECTION_BASE_URL", "\"$correctionBaseUrl\"")
     }
     packaging {
         resources {
@@ -54,5 +62,6 @@ android {
     }
     buildFeatures {
         compose = true
+        buildConfig = true
     }
 }

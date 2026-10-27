@@ -7,8 +7,9 @@ import org.koin.android.ext.koin.androidContext
 class GramapApplication : Application() {
     override fun onCreate() {
         super.onCreate()
-        initKoin {
+        val koinApplication = initKoin {
             androidContext(this@GramapApplication)
         }
+        koinApplication.koin.setProperty("correctionBaseUrl", BuildConfig.CORRECTION_BASE_URL)
     }
 }

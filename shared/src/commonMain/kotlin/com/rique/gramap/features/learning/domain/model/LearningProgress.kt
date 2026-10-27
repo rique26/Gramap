@@ -71,5 +71,7 @@ enum class LearningError : com.rique.gramap.core.domain.Error {
     INVALID_OPTION,
     LESSON_NOT_IN_PROGRESS,
     ANSWERS_INCOMPLETE,
+    UNKNOWN_TOPIC,
+    REVIEW_ITEM_UNAVAILABLE,
     STORAGE_FAILURE,
 }

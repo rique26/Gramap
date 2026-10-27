@@ -87,10 +87,12 @@ fun LearningCatalog.validate(): List<CatalogValidationIssue> {
     }
 
     val reviewTopics = mutableSetOf<String>()
+    val reviewQuestionKeys = mutableSetOf<Pair<String, String>>()
     reviewQuestions.forEachIndexed { index, question ->
         val path = "reviewQuestions[$index]"
         validateQuestion(question, path, topicIds, questionIds, issues)
-        if (!reviewTopics.add(question.topicId)) {
+        reviewTopics += question.topicId
+        if (!reviewQuestionKeys.add(question.topicId to question.id)) {
             issues += CatalogValidationIssue(CatalogIssueCode.DUPLICATE_REVIEW_QUESTION, path)
         }
     }

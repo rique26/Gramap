@@ -1,6 +1,7 @@
 package com.rique.gramap.features.learning.data
 
 import com.rique.gramap.core.data.local.database.dao.LearningProgressDao
+import com.rique.gramap.core.data.local.database.dao.LearningErrorDao
 import com.rique.gramap.core.data.local.database.entity.AnswerEntity
 import com.rique.gramap.core.data.local.database.entity.ErrorOccurrenceEntity
 import com.rique.gramap.core.data.local.database.entity.ErrorOccurrenceOrigin
@@ -20,8 +21,13 @@ import com.rique.gramap.features.learning.domain.model.LessonSession
 import com.rique.gramap.features.learning.domain.model.LessonStage
 import com.rique.gramap.features.learning.domain.model.TopicErrorSummary
 import com.rique.gramap.features.learning.domain.model.LearningCatalog
+import com.rique.gramap.features.learning.domain.model.SpacedReviewAnswerFeedback
+import com.rique.gramap.features.learning.domain.model.SpacedReviewItem
+import com.rique.gramap.features.learning.domain.model.SpacedReviewPolicy
 import com.rique.gramap.features.learning.domain.repository.LearningRepository
+import com.rique.gramap.features.learning.domain.repository.SpacedReviewRepository
 import kotlinx.coroutines.CancellationException
+import kotlinx.datetime.TimeZone
 import kotlin.random.Random
 import kotlin.time.Clock
 
@@ -35,15 +41,16 @@ fun interface AttemptIdFactory {
 
 class RoomLearningRepository(
     private val dao: LearningProgressDao,
+    private val reviewDao: LearningErrorDao,
     private val catalog: LearningCatalog,
     private val clock: EpochMillisClock = EpochMillisClock { Clock.System.now().toEpochMilliseconds() },
     private val attemptIdFactory: AttemptIdFactory = AttemptIdFactory { lessonId, now ->
         "$lessonId-$now-${Random.nextLong().toULong().toString(16)}"
     },
-) : LearningRepository {
+) : LearningRepository, SpacedReviewRepository {
 
     override suspend fun getHome(): Result<LearningHome, LearningError> = safely {
-        val profileEntity = dao.getLocalProfile()
+        val profileEntity = localProfileWithAnonymousToken()
         val progressRows = dao.getAllProgress()
         val activeLessonId = dao.getInProgress()?.lessonId
         val progressById = progressRows.associateBy { it.lessonId }
@@ -86,19 +93,24 @@ class RoomLearningRepository(
         if (existing == null) {
             dao.saveProfile(
                 ProfileEntity(
-                    id = LOCAL_PROFILE_ID,
+                    id = createAnonymousProfileToken(),
                     displayName = displayName.normalizeDisplayName(),
                     xpTotal = 0,
                 ),
             )
-        } else if (displayName.normalizeDisplayName() != null) {
-            dao.saveProfile(existing.copy(displayName = displayName.normalizeDisplayName()))
+        } else {
+            val upgraded = existing.withAnonymousToken()
+            if (displayName.normalizeDisplayName() != null) {
+                dao.saveProfile(upgraded.copy(displayName = displayName.normalizeDisplayName()))
+            } else if (upgraded != existing) {
+                dao.saveProfile(upgraded)
+            }
         }
         Result.Success(Unit)
     }
 
     override suspend fun updateDisplayName(displayName: String?): EmptyResult<LearningError> = safely {
-        val profile = dao.getLocalProfile() ?: return@safely Result.Failure(LearningError.PROFILE_NOT_STARTED)
+        val profile = localProfileWithAnonymousToken() ?: return@safely Result.Failure(LearningError.PROFILE_NOT_STARTED)
         dao.saveProfile(profile.copy(displayName = displayName.normalizeDisplayName()))
         Result.Success(Unit)
     }
@@ -183,7 +195,10 @@ class RoomLearningRepository(
             questionIndex = questionIndex,
             occurrence = occurrence,
             fixedReviewQuestionId = if (isCorrect) null else reviewQuestionId,
-            firstDueAtEpochMillis = now + FIRST_REVIEW_DELAY_MILLIS,
+            firstDueAtEpochMillis = SpacedReviewPolicy.afterIncorrectAnswer(
+                now,
+                TimeZone.currentSystemDefault(),
+            ).dueAtEpochMillis,
         ) ?: return@safely Result.Failure(LearningError.LESSON_NOT_IN_PROGRESS)
         LessonPracticePolicy.feedback(question, saved.selectedOptionIndex)
     }
@@ -234,6 +249,83 @@ class RoomLearningRepository(
         )
     }
 
+    override suspend fun getDueReviewItems(): Result<List<SpacedReviewItem>, LearningError> = safely {
+        val now = clock.now()
+        val timeZone = TimeZone.currentSystemDefault()
+        val rows = reviewDao.getDueReviewItems(
+            throughEpochMillis = SpacedReviewPolicy.endOfLocalDayEpochMillis(now, timeZone),
+        )
+        val topicNames = catalog.topics.associate { it.id to it.name }
+        val items = rows.map { row ->
+            val question = catalog.reviewQuestions.firstOrNull {
+                it.id == row.fixedReviewQuestionId && it.topicId == row.topicId
+            } ?: return@safely Result.Failure(LearningError.UNKNOWN_TOPIC)
+            SpacedReviewItem(
+                id = row.id,
+                topicId = row.topicId,
+                topicName = topicNames[row.topicId] ?: row.topicId,
+                question = question,
+                dueAtEpochMillis = row.dueAtEpochMillis,
+                consecutiveCorrect = row.consecutiveCorrect,
+            )
+        }
+        Result.Success(items)
+    }
+
+    override suspend fun submitReviewAnswer(
+        reviewItemId: Long,
+        selectedOptionIndex: Int,
+    ): Result<SpacedReviewAnswerFeedback, LearningError> = safely {
+        val now = clock.now()
+        val timeZone = TimeZone.currentSystemDefault()
+        val throughEpochMillis = SpacedReviewPolicy.endOfLocalDayEpochMillis(now, timeZone)
+        val row = reviewDao.findReviewItemById(reviewItemId)
+            ?.takeIf { it.isActive && it.dueAtEpochMillis <= throughEpochMillis }
+            ?: return@safely Result.Failure(LearningError.REVIEW_ITEM_UNAVAILABLE)
+        val question = catalog.reviewQuestions.firstOrNull {
+            it.id == row.fixedReviewQuestionId && it.topicId == row.topicId
+        } ?: return@safely Result.Failure(LearningError.UNKNOWN_TOPIC)
+        val feedback = when (val result = LessonPracticePolicy.feedback(question, selectedOptionIndex)) {
+            is Result.Success -> result.data
+            is Result.Failure -> return@safely result
+        }
+        val updated = reviewDao.recordReviewAnswer(
+            reviewItemId = reviewItemId,
+            isCorrect = feedback.isCorrect,
+            answeredAtEpochMillis = now,
+            throughEpochMillis = throughEpochMillis,
+            firstDueAtEpochMillis = SpacedReviewPolicy.afterIncorrectAnswer(now, timeZone).dueAtEpochMillis,
+        ) ?: return@safely Result.Failure(LearningError.REVIEW_ITEM_UNAVAILABLE)
+
+        Result.Success(
+            SpacedReviewAnswerFeedback(
+                isCorrect = feedback.isCorrect,
+                correctOptionIndex = feedback.correctOptionIndex,
+                explanation = feedback.explanation,
+            ),
+        )
+    }
+
+    override suspend fun recordTextCorrectionError(topicId: String): EmptyResult<LearningError> = safely {
+        if (dao.getLocalProfile() == null) return@safely Result.Failure(LearningError.PROFILE_NOT_STARTED)
+        val question = SpacedReviewPolicy.fixedQuestionForTopic(catalog.reviewQuestions, topicId)
+            ?: return@safely Result.Failure(LearningError.UNKNOWN_TOPIC)
+        val now = clock.now()
+        val timeZone = TimeZone.currentSystemDefault()
+        reviewDao.recordIncorrectAnswer(
+            occurrence = ErrorOccurrenceEntity(
+                origin = ErrorOccurrenceOrigin.TEXT_CORRECTION,
+                lessonId = null,
+                questionId = question.id,
+                topicId = topicId,
+                occurredAtEpochMillis = now,
+            ),
+            fixedReviewQuestionId = question.id,
+            firstDueAtEpochMillis = SpacedReviewPolicy.afterIncorrectAnswer(now, timeZone).dueAtEpochMillis,
+        )
+        Result.Success(Unit)
+    }
+
     private suspend fun <T> safely(block: suspend () -> Result<T, LearningError>): Result<T, LearningError> =
         try {
             block()
@@ -244,6 +336,15 @@ class RoomLearningRepository(
         }
 
     private fun String?.normalizeDisplayName(): String? = this?.trim()?.takeIf(String::isNotEmpty)
+
+    private suspend fun localProfileWithAnonymousToken(): ProfileEntity? = dao.getLocalProfile()?.let { profile ->
+        profile.withAnonymousToken().also { upgraded ->
+            if (upgraded != profile) dao.saveProfile(upgraded)
+        }
+    }
+
+    private fun ProfileEntity.withAnonymousToken(): ProfileEntity =
+        if (id == LEGACY_PROFILE_ID) copy(id = createAnonymousProfileToken()) else this
 
     private fun ProfileEntity.toLearnerProfile() = LearnerProfile(
         id = id,
@@ -259,7 +360,6 @@ class RoomLearningRepository(
     )
 
     private companion object {
-        const val LOCAL_PROFILE_ID = "local-profile"
-        const val FIRST_REVIEW_DELAY_MILLIS = 86_400_000L
+        const val LEGACY_PROFILE_ID = "local-profile"
     }
 }

@@ -21,8 +21,12 @@ object ReviewItemErrorPolicy {
         require(fixedReviewQuestionId.isNotBlank())
         require(occurrence.topicId.isNotBlank())
         require(occurrence.questionId.isNotBlank())
-        require(occurrence.origin == ErrorOccurrenceOrigin.LESSON || occurrence.origin == ErrorOccurrenceOrigin.TEXT_CORRECTION)
-        if (occurrence.origin == ErrorOccurrenceOrigin.TEXT_CORRECTION) {
+        require(
+            occurrence.origin == ErrorOccurrenceOrigin.LESSON ||
+                occurrence.origin == ErrorOccurrenceOrigin.TEXT_CORRECTION ||
+                occurrence.origin == ErrorOccurrenceOrigin.REVIEW,
+        )
+        if (occurrence.origin != ErrorOccurrenceOrigin.LESSON) {
             require(occurrence.lessonId == null)
             require(occurrence.questionId == fixedReviewQuestionId)
         }

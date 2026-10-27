@@ -21,6 +21,7 @@ import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -41,6 +42,8 @@ import com.rique.gramap.features.learning.presentation.viewmodel.LearningHomeVie
 import com.rique.gramap.features.learning.presentation.viewmodel.LessonStageUi
 import gramap.shared.generated.resources.Res
 import gramap.shared.generated.resources.action_continue_learning
+import gramap.shared.generated.resources.action_open_review
+import gramap.shared.generated.resources.action_text_correction
 import gramap.shared.generated.resources.action_save_name
 import gramap.shared.generated.resources.action_start_learning
 import gramap.shared.generated.resources.app_title
@@ -70,6 +73,8 @@ import org.koin.compose.viewmodel.koinViewModel
 @Composable
 fun LearningHomeRoot(
     onOpenLesson: (String) -> Unit,
+    onOpenReview: () -> Unit,
+    onOpenTextCorrection: () -> Unit,
     viewModel: LearningHomeViewModel = koinViewModel(),
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
@@ -77,6 +82,8 @@ fun LearningHomeRoot(
         state = state,
         onAction = viewModel::onAction,
         onOpenLesson = onOpenLesson,
+        onOpenReview = onOpenReview,
+        onOpenTextCorrection = onOpenTextCorrection,
     )
 }
 
@@ -86,6 +93,8 @@ fun LearningHomeScreen(
     state: LearningHomeState,
     onAction: (LearningHomeAction) -> Unit,
     onOpenLesson: (String) -> Unit,
+    onOpenReview: () -> Unit,
+    onOpenTextCorrection: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     Scaffold(
@@ -120,6 +129,16 @@ fun LearningHomeScreen(
                         onNameChange = { onAction(LearningHomeAction.DisplayNameChanged(it)) },
                         onSaveName = { onAction(LearningHomeAction.SaveDisplayName) },
                     )
+                }
+                item {
+                    OutlinedButton(onClick = onOpenReview, modifier = Modifier.fillMaxWidth()) {
+                        Text(stringResource(Res.string.action_open_review))
+                    }
+                }
+                item {
+                    OutlinedButton(onClick = onOpenTextCorrection, modifier = Modifier.fillMaxWidth()) {
+                        Text(stringResource(Res.string.action_text_correction))
+                    }
                 }
                 item {
                     Column {
@@ -276,7 +295,10 @@ private fun PhaseCard(stage: LessonStageUi, onClick: () -> Unit, modifier: Modif
 private fun learningErrorText(error: LearningError): String = stringResource(
     when (error) {
         LearningError.PROFILE_NOT_STARTED -> Res.string.error_profile_required
-        LearningError.UNKNOWN_LESSON, LearningError.LESSON_NOT_IN_PROGRESS -> Res.string.error_lesson_unavailable
+        LearningError.UNKNOWN_LESSON,
+        LearningError.LESSON_NOT_IN_PROGRESS,
+        LearningError.UNKNOWN_TOPIC,
+        LearningError.REVIEW_ITEM_UNAVAILABLE -> Res.string.error_lesson_unavailable
         LearningError.LESSON_LOCKED -> Res.string.error_lesson_locked
         LearningError.ANOTHER_LESSON_IN_PROGRESS -> Res.string.error_active_lesson
         LearningError.INVALID_OPTION -> Res.string.error_lesson_unavailable
