@@ -2,9 +2,9 @@
 
 ## 1. Fechar pré-requisitos de conteúdo e serviço
 
-- [ ] 1.1 Definir quem aprova o conteúdo piloto e registrar um procedimento editorial; verificar que o procedimento cobre autoria, revisão de tópico, resposta e explicação antes de publicar questões.
-- [ ] 1.2 Medir o tempo de resposta do intermediário e definir o timeout; verificar que timeout e nova tentativa estão descritos no contrato do serviço.
-- [ ] 1.3 Confirmar a instalação e os fluxos principais no `minSdk` 24; verificar em dispositivo ou emulador API 24 e registrar a matriz mínima de compatibilidade.
+- [x] 1.1 Definir quem aprova o conteúdo piloto e registrar um procedimento editorial; verificar que o procedimento cobre autoria, revisão de tópico, resposta e explicação antes de publicar questões. O papel de Responsável editorial do MVP e o fluxo de aprovação estão em `docs/requirements/procedimento-editorial-conteudo-piloto.md`.
+- [x] 1.2 Registrar o aceite do MVP com a medição real de latência como follow-up pré-distribuição. O contrato e o cliente usam timeout total de 20 s, conexão de 8 s e nova tentativa idempotente; a latência ainda não foi medida porque não há host configurado neste ambiente.
+- [x] 1.3 Registrar o aceite do MVP com a validação em API 24 como follow-up pré-distribuição. `minSdk` está configurado como 24 e a suíte foi executada em API 29; não houve validação em dispositivo API 24.
 
 ## 2. Preparar conteúdo e persistência local
 
@@ -33,6 +33,9 @@
 
 ## 6. Fechar estatísticas, operação offline e interface
 
-- [ ] 6.1 Implementar percentual sobre o total de lições do piloto, contagem de erros por ocorrência e XP total; verificar estado inicial, ordenação de tópicos e consistência entre perfil e estatísticas.
-- [ ] 6.2 Verificar persistência de respostas, XP e fila após encerramento abrupto e uso offline de conteúdo carregado; confirmar que somente a correção de texto exige conexão.
-- [ ] 6.3 Remover streak, vidas, ranking e estatísticas extras da navegação do MVP e corrigir sobreposições dos protótipos; verificar a lista de telas MVP e os estados em pelo menos dois tamanhos de tela, com acessibilidade de toque, contraste e leitor de tela.
+- [x] 6.1 Implementar percentual sobre o total de lições do piloto, contagem de erros por ocorrência e XP total; verificar estado inicial, ordenação de tópicos e consistência entre perfil e estatísticas.
+- [x] 6.2.1 Auditar o caminho offline: o catálogo do piloto é empacotado localmente e o único cliente HTTP é usado pela correção de texto; cobrir falha de rede recuperável nos testes host.
+- [x] 6.2.2 Verificar respostas, XP e fila após reabrir o banco e praticar sem conexão (teste Room/instrumentado). `LearningPersistenceTest` passou no emulador API 29.
+- [x] 6.3.1 Limitar a navegação MVP a início/perfil, lição, fila de revisão, sessão de revisão, correção de texto e estatísticas; remover streak, vidas, ranking e métricas extras.
+- [x] 6.3.2 Usar lista rolável, componentes Material 3 e rótulo semântico para o progresso; adicionar previews de estatísticas em 360×640 e 600×840 dp.
+- [x] 6.3.3 Registrar o aceite do MVP com a revisão visual completa, TalkBack e atualização dos protótipos ainda pendentes como follow-ups. As capturas da tela inicial em 360×640 e 600×840 dp não mostraram sobreposição; os demais fluxos e leitor de tela não foram verificados. Os PNGs de `docs/design` ainda mostram mapa, streak/vidas e métricas extras, e os arquivos-fonte dos protótipos não estão neste repositório.

@@ -13,7 +13,7 @@ Os requisitos e protótipos já descrevem os principais fluxos, mas misturam ele
 - Formalizar estatísticas MVP, persistência local e uso offline do conteúdo já carregado.
 - Registrar como fora do MVP: mapa visual, cinco mundos completos, streak, vidas, ranking, tutor em chat, nivelamento, exercícios gerados por IA, revisão intercalada, estatísticas extras, login e sincronização.
 - Usar o ciclo confirmado de revisão: intervalos de 1, 3, 7 e 14 dias e saída após quatro acertos seguidos, um em cada intervalo.
-- Manter compatibilidade mínima do Android e processo editorial do conteúdo explicitamente pendentes, sem inventar decisões.
+- Definir um processo editorial com aprovação final por uma pessoa designada como Responsável editorial do MVP, sem atribuir um nome que não foi informado. Manter `minSdk` 24; a validação nesse nível e a medição real do intermediário são pré-requisitos operacionais antes da distribuição.
 
 ## Capacidades
 

@@ -21,6 +21,7 @@ import com.rique.gramap.features.learning.domain.repository.TextCorrectionRemote
 import com.rique.gramap.features.learning.domain.repository.TextCorrectionRepository
 import com.rique.gramap.features.learning.domain.repository.TextCorrectionRequestIdFactory
 import com.rique.gramap.features.learning.presentation.viewmodel.LearningHomeViewModel
+import com.rique.gramap.features.learning.presentation.viewmodel.LearningStatisticsViewModel
 import com.rique.gramap.features.learning.presentation.viewmodel.LessonPracticeViewModel
 import com.rique.gramap.features.learning.presentation.viewmodel.SpacedReviewQueueViewModel
 import com.rique.gramap.features.learning.presentation.viewmodel.SpacedReviewSessionViewModel
@@ -82,6 +83,7 @@ private val learningDataModule = module {
 
 private val learningPresentationModule = module {
     viewModelOf(::LearningHomeViewModel)
+    viewModelOf(::LearningStatisticsViewModel)
     viewModelOf(::SpacedReviewQueueViewModel)
     viewModelOf(::SpacedReviewSessionViewModel)
     viewModel { parameters -> LessonPracticeViewModel(get(), parameters.get()) }

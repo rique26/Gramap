@@ -12,6 +12,8 @@ import com.rique.gramap.features.learning.domain.model.ConfirmedLessonAnswer
 import com.rique.gramap.features.learning.domain.model.LearnerProfile
 import com.rique.gramap.features.learning.domain.model.LearningError
 import com.rique.gramap.features.learning.domain.model.LearningHome
+import com.rique.gramap.features.learning.domain.model.LearningStatistics
+import com.rique.gramap.features.learning.domain.model.LearningStatisticsPolicy
 import com.rique.gramap.features.learning.domain.model.LearningProgressionPolicy
 import com.rique.gramap.features.learning.domain.model.LessonAnswerFeedback
 import com.rique.gramap.features.learning.domain.model.LessonCompletionPolicy
@@ -84,6 +86,23 @@ class RoomLearningRepository(
                 profile = profile,
                 stages = stages,
                 continueLessonId = LearningProgressionPolicy.continuationLessonId(stages, activeLessonId),
+            ),
+        )
+    }
+
+    override suspend fun getStatistics(): Result<LearningStatistics, LearningError> = safely {
+        val profile = dao.getLocalProfile()
+        val completedLessonIds = dao.getAllProgress()
+            .filter { it.completedAtEpochMillis != null }
+            .mapTo(mutableSetOf()) { it.lessonId }
+        val errorOccurrencesByTopic = reviewDao.getOccurrenceCountsByTopic()
+            .associate { it.topicId to it.occurrenceCount }
+        Result.Success(
+            LearningStatisticsPolicy.build(
+                catalog = catalog,
+                completedLessonIds = completedLessonIds,
+                xpTotal = profile?.xpTotal ?: 0L,
+                errorOccurrencesByTopic = errorOccurrencesByTopic,
             ),
         )
     }

@@ -148,6 +148,10 @@ class LessonPracticeViewModelTest {
             val home = repository.getHome()
             assertTrue(home is Result.Success)
             assertEquals(firstResult.xpTotal, home.data.profile?.xpTotal)
+            val statistics = repository.getStatistics()
+            assertTrue(statistics is Result.Success)
+            assertEquals(home.data.profile?.xpTotal, statistics.data.xpTotal)
+            assertEquals(1, statistics.data.completedLessons)
         } finally {
             Dispatchers.resetMain()
         }

@@ -49,7 +49,12 @@ O documento base delimita o primeiro produto como app Android. A configuração 
 
 Não há esquema Room de produto nem registros existentes no código inspecionado. Criar o primeiro esquema persistente e carregar o conteúdo piloto de forma idempotente. Antes de qualquer distribuição que já contenha dados de usuário, versionar o esquema e adicionar migrações Room; não armazenar texto de correção em migrações, logs ou backups do app.
 
-## Open Questions
+## Follow-ups pré-distribuição
 
-- Definir quem aprova o conteúdo piloto e o procedimento editorial antes de empacotar as questões.
-- Medir o tempo de resposta do serviço e definir o timeout de correção antes de fechar o contrato do intermediário.
+- Registrar a pessoa designada como Responsável editorial do MVP e a pessoa revisora no primeiro registro de aprovação; o processo editorial está em `docs/requirements/procedimento-editorial-conteudo-piloto.md`.
+- Medir a latência contra o host real do intermediário e confirmar o timeout total de 20 s e o timeout de conexão de 8 s antes da distribuição; nenhum host está configurado neste ambiente.
+- Validar instalação e fluxos principais em API 24 antes da distribuição; o emulador disponível para esta execução é API 29.
+
+## Decisão de encerramento do MVP — 2026-10-27
+
+A pessoa usuária considera o escopo implementado suficiente para encerrar o MVP e aceita as três verificações acima como follow-ups pré-distribuição. O encerramento desta change não afirma que a latência foi medida, que API 24 foi testada ou que todos os fluxos passaram por revisão visual e TalkBack. As capturas em 360×640 e 600×840 dp cobriram a tela inicial; os PNGs de protótipo continuam desatualizados e os arquivos-fonte não estão neste repositório.

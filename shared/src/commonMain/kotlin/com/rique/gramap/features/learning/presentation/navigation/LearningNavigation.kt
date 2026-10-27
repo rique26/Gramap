@@ -5,6 +5,7 @@ import androidx.navigation.NavGraphBuilder
 import androidx.navigation.compose.composable
 import androidx.navigation.toRoute
 import com.rique.gramap.features.learning.presentation.screens.LearningHomeRoot
+import com.rique.gramap.features.learning.presentation.screens.LearningStatisticsRoot
 import com.rique.gramap.features.learning.presentation.screens.LessonPracticeRoot
 import com.rique.gramap.features.learning.presentation.screens.SpacedReviewQueueRoot
 import com.rique.gramap.features.learning.presentation.screens.SpacedReviewSessionRoot
@@ -26,6 +27,9 @@ data object SpacedReviewSessionRoute
 @Serializable
 data object TextCorrectionRoute
 
+@Serializable
+data object LearningStatisticsRoute
+
 fun NavGraphBuilder.learningGraph(navController: NavController) {
     composable<LearningHomeRoute> {
         LearningHomeRoot(
@@ -36,6 +40,9 @@ fun NavGraphBuilder.learningGraph(navController: NavController) {
             },
             onOpenReview = {
                 navController.navigate(SpacedReviewQueueRoute) { launchSingleTop = true }
+            },
+            onOpenStatistics = {
+                navController.navigate(LearningStatisticsRoute) { launchSingleTop = true }
             },
             onOpenTextCorrection = {
                 navController.navigate(TextCorrectionRoute) { launchSingleTop = true }
@@ -62,5 +69,8 @@ fun NavGraphBuilder.learningGraph(navController: NavController) {
     }
     composable<TextCorrectionRoute> {
         TextCorrectionRoot(onBack = { navController.navigateUp() })
+    }
+    composable<LearningStatisticsRoute> {
+        LearningStatisticsRoot(onBack = { navController.navigateUp() })
     }
 }

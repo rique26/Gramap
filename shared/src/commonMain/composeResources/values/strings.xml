@@ -43,6 +43,17 @@
     <string name="error_invalid_answer">Selecione uma alternativa válida.</string>
     <string name="error_generic">Ocorreu um erro ao abrir a lição.</string>
     <string name="action_open_review">Abrir revisão espaçada</string>
+    <string name="action_open_statistics">Ver estatísticas</string>
+    <string name="statistics_title">Estatísticas</string>
+    <string name="statistics_progress_title">Seu progresso</string>
+    <string name="statistics_completed_lessons">%1$d de %2$d lições concluídas</string>
+    <string name="statistics_completion">%1$s</string>
+    <string name="statistics_progress_accessibility">Progresso: %1$d de %2$d lições concluídas</string>
+    <string name="statistics_xp_total">XP total: %1$d</string>
+    <string name="statistics_error_title">Tópicos com mais erros</string>
+    <string name="statistics_error_count">Ocorrências de erro: %1$d</string>
+    <string name="statistics_empty_errors">Ainda não há erros registrados. Continue praticando para acompanhar seus tópicos.</string>
+    <string name="statistics_loading_error">Não foi possível carregar suas estatísticas.</string>
     <string name="action_text_correction">Corrige meu zap</string>
     <string name="text_correction_title">Corrige meu zap</string>
     <string name="text_correction_description">Cole ou digite até 500 caracteres para receber correções e explicações.</string>

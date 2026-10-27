@@ -6,12 +6,18 @@ import androidx.room.OnConflictStrategy
 import androidx.room.Query
 import androidx.room.Transaction
 import androidx.room.Update
+import androidx.room.ColumnInfo
 import com.rique.gramap.core.data.local.database.ReviewItemErrorPolicy
 import com.rique.gramap.core.data.local.database.entity.ErrorOccurrenceEntity
 import com.rique.gramap.core.data.local.database.entity.ErrorOccurrenceOrigin
 import com.rique.gramap.core.data.local.database.entity.ReviewItemEntity
 import com.rique.gramap.features.learning.domain.model.SpacedReviewPolicy
 import com.rique.gramap.features.learning.domain.model.SpacedReviewProgress
+
+data class TopicErrorOccurrenceCount(
+    val topicId: String,
+    @ColumnInfo(name = "occurrenceCount") val occurrenceCount: Long,
+)
 
 @Dao
 interface LearningErrorDao {
@@ -29,6 +35,9 @@ interface LearningErrorDao {
 
     @Query("SELECT COUNT(*) FROM error_occurrences WHERE topicId = :topicId")
     suspend fun countOccurrencesForTopic(topicId: String): Long
+
+    @Query("SELECT topicId, COUNT(*) AS occurrenceCount FROM error_occurrences GROUP BY topicId")
+    suspend fun getOccurrenceCountsByTopic(): List<TopicErrorOccurrenceCount>
 
     @Query("SELECT COUNT(*) FROM review_items WHERE topicId = :topicId")
     suspend fun countReviewItemsForTopic(topicId: String): Long

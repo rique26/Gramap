@@ -4,12 +4,15 @@ import com.rique.gramap.core.domain.EmptyResult
 import com.rique.gramap.core.domain.Result
 import com.rique.gramap.features.learning.domain.model.LearningError
 import com.rique.gramap.features.learning.domain.model.LearningHome
+import com.rique.gramap.features.learning.domain.model.LearningStatistics
 import com.rique.gramap.features.learning.domain.model.LessonAnswerFeedback
 import com.rique.gramap.features.learning.domain.model.LessonResult
 import com.rique.gramap.features.learning.domain.model.LessonSession
 
 interface LearningRepository {
     suspend fun getHome(): Result<LearningHome, LearningError>
+
+    suspend fun getStatistics(): Result<LearningStatistics, LearningError>
 
     suspend fun startProfile(displayName: String?): EmptyResult<LearningError>
 

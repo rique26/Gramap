@@ -110,6 +110,7 @@ kotlin {
         val androidDeviceTest by getting {
             dependencies {
                 implementation(libs.compose.uiTest)
+                implementation(libs.androidx.test.core)
             }
         }
     }

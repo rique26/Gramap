@@ -43,6 +43,7 @@ import com.rique.gramap.features.learning.presentation.viewmodel.LessonStageUi
 import gramap.shared.generated.resources.Res
 import gramap.shared.generated.resources.action_continue_learning
 import gramap.shared.generated.resources.action_open_review
+import gramap.shared.generated.resources.action_open_statistics
 import gramap.shared.generated.resources.action_text_correction
 import gramap.shared.generated.resources.action_save_name
 import gramap.shared.generated.resources.action_start_learning
@@ -74,6 +75,7 @@ import org.koin.compose.viewmodel.koinViewModel
 fun LearningHomeRoot(
     onOpenLesson: (String) -> Unit,
     onOpenReview: () -> Unit,
+    onOpenStatistics: () -> Unit,
     onOpenTextCorrection: () -> Unit,
     viewModel: LearningHomeViewModel = koinViewModel(),
 ) {
@@ -83,6 +85,7 @@ fun LearningHomeRoot(
         onAction = viewModel::onAction,
         onOpenLesson = onOpenLesson,
         onOpenReview = onOpenReview,
+        onOpenStatistics = onOpenStatistics,
         onOpenTextCorrection = onOpenTextCorrection,
     )
 }
@@ -95,6 +98,7 @@ fun LearningHomeScreen(
     onOpenLesson: (String) -> Unit,
     onOpenReview: () -> Unit,
     onOpenTextCorrection: () -> Unit,
+    onOpenStatistics: () -> Unit = {},
     modifier: Modifier = Modifier,
 ) {
     Scaffold(
@@ -133,6 +137,11 @@ fun LearningHomeScreen(
                 item {
                     OutlinedButton(onClick = onOpenReview, modifier = Modifier.fillMaxWidth()) {
                         Text(stringResource(Res.string.action_open_review))
+                    }
+                }
+                item {
+                    OutlinedButton(onClick = onOpenStatistics, modifier = Modifier.fillMaxWidth()) {
+                        Text(stringResource(Res.string.action_open_statistics))
                     }
                 }
                 item {

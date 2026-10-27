@@ -53,6 +53,49 @@ data class TopicErrorSummary(
     val occurrenceCount: Int,
 )
 
+data class LearningStatistics(
+    val completedLessons: Int,
+    val totalLessons: Int,
+    val xpTotal: Long,
+    val topicsWithErrors: List<TopicErrorSummary>,
+) {
+    val completionPercent: Int
+        get() = if (totalLessons <= 0) 0 else ((completedLessons.toLong() * 100L) / totalLessons)
+            .coerceIn(0L, 100L)
+            .toInt()
+}
+
+object LearningStatisticsPolicy {
+    fun build(
+        catalog: LearningCatalog,
+        completedLessonIds: Set<String>,
+        xpTotal: Long,
+        errorOccurrencesByTopic: Map<String, Long>,
+    ): LearningStatistics {
+        val pilotLessonIds = catalog.lessons.mapTo(mutableSetOf()) { it.id }
+        val topicNames = catalog.topics.associate { it.id to it.name }
+        val topicsWithErrors = errorOccurrencesByTopic.mapNotNull { (topicId, occurrenceCount) ->
+            val topicName = topicNames[topicId] ?: return@mapNotNull null
+            if (occurrenceCount <= 0L) return@mapNotNull null
+            TopicErrorSummary(
+                topicId = topicId,
+                topicName = topicName,
+                occurrenceCount = occurrenceCount.coerceAtMost(Int.MAX_VALUE.toLong()).toInt(),
+            )
+        }.sortedWith(
+            compareByDescending<TopicErrorSummary> { it.occurrenceCount }
+                .thenBy { it.topicName },
+        )
+
+        return LearningStatistics(
+            completedLessons = pilotLessonIds.count { it in completedLessonIds },
+            totalLessons = pilotLessonIds.size,
+            xpTotal = xpTotal.coerceAtLeast(0L),
+            topicsWithErrors = topicsWithErrors,
+        )
+    }
+}
+
 data class LessonResult(
     val lessonId: String,
     val correctAnswers: Int,

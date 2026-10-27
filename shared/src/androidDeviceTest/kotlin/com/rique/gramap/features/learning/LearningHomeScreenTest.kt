@@ -4,10 +4,14 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.hasContentDescription
+import androidx.compose.ui.test.hasScrollAction
+import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.v2.runComposeUiTest
 import com.rique.gramap.features.learning.data.catalog.PilotCatalog
 import com.rique.gramap.features.learning.domain.model.LessonAvailability
@@ -65,8 +69,13 @@ class LearningHomeScreenTest {
         onNodeWithText("110 XP").assertIsDisplayed()
         onNodeWithText("Concluída").assertIsDisplayed()
         onNodeWithText("Atual").assertIsDisplayed()
+        val lessonList = onNode(hasScrollAction())
+        lessonList.performScrollToNode(hasText("Bloqueada"))
         onNodeWithText("Bloqueada").assertIsDisplayed()
-        lessons.forEach { onNodeWithText(it.title).assertIsDisplayed() }
+        lessons.forEach { lesson ->
+            lessonList.performScrollToNode(hasText(lesson.title))
+            onNodeWithText(lesson.title).assertIsDisplayed()
+        }
         onAllNodesWithText("Bloco 1").assertCountEquals(0)
         onAllNodesWithText("Ir para a fase atual").assertCountEquals(0)
         onAllNodesWithText("Mundo 5").assertCountEquals(0)
@@ -105,6 +114,8 @@ class LearningHomeScreenTest {
             }
         }
 
+        val lockedLesson = hasContentDescription("${lessons.last().title}, Bloqueada")
+        onNode(hasScrollAction()).performScrollToNode(lockedLesson)
         onNodeWithContentDescription("${lessons.last().title}, Bloqueada").performClick()
 
         assertEquals(LearningHomeAction.SelectLockedLesson(lessons.last().id), selectedAction)

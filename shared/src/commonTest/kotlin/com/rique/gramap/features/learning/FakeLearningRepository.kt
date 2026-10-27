@@ -7,6 +7,8 @@ import com.rique.gramap.features.learning.domain.model.ConfirmedLessonAnswer
 import com.rique.gramap.features.learning.domain.model.LearnerProfile
 import com.rique.gramap.features.learning.domain.model.LearningError
 import com.rique.gramap.features.learning.domain.model.LearningHome
+import com.rique.gramap.features.learning.domain.model.LearningStatistics
+import com.rique.gramap.features.learning.domain.model.LearningStatisticsPolicy
 import com.rique.gramap.features.learning.domain.model.LearningProgressionPolicy
 import com.rique.gramap.features.learning.domain.model.LessonAnswerFeedback
 import com.rique.gramap.features.learning.domain.model.LessonAvailability
@@ -30,8 +32,11 @@ class FakeLearningRepository : LearningRepository {
     private val attempts = mutableMapOf<String, Attempt>()
     private val completedLessonIds = mutableSetOf<String>()
     private val firstCompletionCorrectAnswers = mutableMapOf<String, Int>()
+    private val errorOccurrencesByTopic = mutableMapOf<String, Long>()
     private var activeAttemptId: String? = null
     private var attemptNumber = 0
+
+    var statisticsError: LearningError? = null
 
     override suspend fun getHome(): Result<LearningHome, LearningError> {
         val active = activeAttemptId?.let(attempts::get)
@@ -46,6 +51,18 @@ class FakeLearningRepository : LearningRepository {
                 profile = profile,
                 stages = stages,
                 continueLessonId = LearningProgressionPolicy.continuationLessonId(stages, active?.lessonId),
+            ),
+        )
+    }
+
+    override suspend fun getStatistics(): Result<LearningStatistics, LearningError> {
+        statisticsError?.let { return Result.Failure(it) }
+        return Result.Success(
+            LearningStatisticsPolicy.build(
+                catalog = PilotCatalog.content,
+                completedLessonIds = completedLessonIds,
+                xpTotal = profile?.xpTotal ?: 0L,
+                errorOccurrencesByTopic = errorOccurrencesByTopic,
             ),
         )
     }
@@ -116,6 +133,9 @@ class FakeLearningRepository : LearningRepository {
             is Result.Failure -> return result
         }
         attempt.answers += ConfirmedLessonAnswer(questionId, selectedOptionIndex, feedback.isCorrect)
+        if (!feedback.isCorrect) {
+            errorOccurrencesByTopic[question.topicId] = (errorOccurrencesByTopic[question.topicId] ?: 0L) + 1L
+        }
         return Result.Success(feedback)
     }
 
