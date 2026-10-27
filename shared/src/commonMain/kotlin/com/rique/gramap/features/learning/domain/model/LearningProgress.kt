@@ -17,6 +17,7 @@ data class LessonStage(
     val lesson: PilotLesson,
     val availability: LessonAvailability,
     val correctAnswers: Int,
+    val answeredQuestions: Int = 0,
 )
 
 data class LearningHome(
@@ -27,7 +28,7 @@ data class LearningHome(
 
 data class ConfirmedLessonAnswer(
     val questionId: String,
-    val selectedOptionIndex: Int,
+    val answer: LessonAnswer,
     val isCorrect: Boolean,
 )
 
@@ -41,9 +42,9 @@ data class LessonSession(
 
 data class LessonAnswerFeedback(
     val questionId: String,
-    val selectedOptionIndex: Int,
+    val answer: LessonAnswer,
     val isCorrect: Boolean,
-    val correctOptionIndex: Int,
+    val correctAnswer: String,
     val explanation: String,
 )
 

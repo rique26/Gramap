@@ -11,6 +11,8 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.v2.runComposeUiTest
 import com.rique.gramap.features.learning.data.catalog.PilotCatalog
+import com.rique.gramap.features.learning.domain.model.CatalogQuestion
+import com.rique.gramap.features.learning.domain.model.LessonAnswer
 import com.rique.gramap.features.learning.domain.model.LessonAnswerFeedback
 import com.rique.gramap.features.learning.domain.model.LessonResult
 import com.rique.gramap.features.learning.domain.model.LessonSession
@@ -23,7 +25,7 @@ import kotlin.test.assertEquals
 /** UI break vectors: hidden feedback before confirmation, immutable answered options, and replay result rendering. */
 class LessonPracticeScreenTest {
     private val lesson = PilotCatalog.content.lessons.first()
-    private val question = lesson.questions.first()
+    private val question = lesson.questions.first() as CatalogQuestion
     private val session = LessonSession(
         lesson = lesson,
         topicNames = PilotCatalog.content.topics.associate { it.id to it.name },
@@ -57,16 +59,16 @@ class LessonPracticeScreenTest {
         val wrongIndex = (question.correctOptionIndex + 1) % question.options.size
         val feedback = LessonAnswerFeedback(
             questionId = question.id,
-            selectedOptionIndex = wrongIndex,
+            answer = LessonAnswer.Choice(wrongIndex),
             isCorrect = false,
-            correctOptionIndex = question.correctOptionIndex,
+            correctAnswer = question.options[question.correctOptionIndex],
             explanation = question.explanation,
         )
         val state = LessonPracticeState(
             lessonId = lesson.id,
             isLoading = false,
             session = session,
-            selectedOptionIndex = wrongIndex,
+            selectedAnswer = LessonAnswer.Choice(wrongIndex),
             feedback = feedback,
         )
         setContent {
@@ -87,16 +89,16 @@ class LessonPracticeScreenTest {
     fun correctFeedbackShowsTheExplanationAndKeepsOptionsLocked() = runComposeUiTest {
         val feedback = LessonAnswerFeedback(
             questionId = question.id,
-            selectedOptionIndex = question.correctOptionIndex,
+            answer = LessonAnswer.Choice(question.correctOptionIndex),
             isCorrect = true,
-            correctOptionIndex = question.correctOptionIndex,
+            correctAnswer = question.options[question.correctOptionIndex],
             explanation = question.explanation,
         )
         val state = LessonPracticeState(
             lessonId = lesson.id,
             isLoading = false,
             session = session,
-            selectedOptionIndex = question.correctOptionIndex,
+            selectedAnswer = LessonAnswer.Choice(question.correctOptionIndex),
             feedback = feedback,
         )
         setContent {

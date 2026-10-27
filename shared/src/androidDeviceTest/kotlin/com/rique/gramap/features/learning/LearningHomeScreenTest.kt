@@ -22,11 +22,11 @@ import com.rique.gramap.features.learning.presentation.viewmodel.LessonStageUi
 import kotlin.test.Test
 import kotlin.test.assertEquals
 
-/** UI break vectors: completed/current/locked labels, locked taps, and stale map/future-pilot content. */
+/** UI break vectors: map entry point, profile data, and stale future-pilot content on the Home screen. */
 class LearningHomeScreenTest {
     @OptIn(ExperimentalTestApi::class)
     @Test
-    fun homeListsOnlyPilotPhasesAndShowsTheirProgressStates() = runComposeUiTest {
+    fun homeOpensMapInsteadOfListingPhases() = runComposeUiTest {
         val lessons = PilotCatalog.content.lessons
         val state = LearningHomeState(
             isLoading = false,
@@ -46,12 +46,14 @@ class LearningHomeScreenTest {
                         else -> LessonAvailability.LOCKED
                     },
                     correctAnswers = if (index == 0) 3 else 0,
+                    answeredQuestions = if (index == 0) lesson.questions.size else 0,
                     totalQuestions = lesson.questions.size,
                 )
             },
             continueLessonId = lessons[1].id,
         )
 
+        var openedMap = false
         setContent {
             MaterialTheme {
                 LearningHomeScreen(
@@ -60,6 +62,7 @@ class LearningHomeScreenTest {
                     onOpenLesson = {},
                     onOpenReview = {},
                     onOpenTextCorrection = {},
+                    onOpenMap = { openedMap = true },
                 )
             }
         }
@@ -67,15 +70,12 @@ class LearningHomeScreenTest {
         onNodeWithText("Olá, Marta").assertIsDisplayed()
         onNodeWithText("Nível 2").assertIsDisplayed()
         onNodeWithText("110 XP").assertIsDisplayed()
-        onNodeWithText("Concluída").assertIsDisplayed()
-        onNodeWithText("Atual").assertIsDisplayed()
-        val lessonList = onNode(hasScrollAction())
-        lessonList.performScrollToNode(hasText("Bloqueada"))
-        onNodeWithText("Bloqueada").assertIsDisplayed()
-        lessons.forEach { lesson ->
-            lessonList.performScrollToNode(hasText(lesson.title))
-            onNodeWithText(lesson.title).assertIsDisplayed()
-        }
+        val scroll = onNode(hasScrollAction())
+        scroll.performScrollToNode(hasText("Abrir mapa de fases"))
+        onNodeWithText("Abrir mapa de fases").assertIsDisplayed().performClick()
+        assertEquals(true, openedMap)
+        onAllNodesWithText("Bloqueada").assertCountEquals(0)
+        lessons.forEach { lesson -> onAllNodesWithText(lesson.title).assertCountEquals(0) }
         onAllNodesWithText("Bloco 1").assertCountEquals(0)
         onAllNodesWithText("Ir para a fase atual").assertCountEquals(0)
         onAllNodesWithText("Mundo 5").assertCountEquals(0)
@@ -83,9 +83,9 @@ class LearningHomeScreenTest {
 
     @OptIn(ExperimentalTestApi::class)
     @Test
-    fun tappingLockedPhaseDispatchesItsPrerequisiteAction() = runComposeUiTest {
+    fun homeContinueShortcutOpensMap() = runComposeUiTest {
         val lessons = PilotCatalog.content.lessons
-        var selectedAction: LearningHomeAction? = null
+        var openedMap = false
         val state = LearningHomeState(
             isLoading = false,
             isProfileStarted = true,
@@ -96,6 +96,7 @@ class LearningHomeScreenTest {
                     theme = lesson.theme,
                     availability = if (index == 0) LessonAvailability.CURRENT else LessonAvailability.LOCKED,
                     correctAnswers = 0,
+                    answeredQuestions = 0,
                     totalQuestions = lesson.questions.size,
                 )
             },
@@ -106,24 +107,23 @@ class LearningHomeScreenTest {
             MaterialTheme {
                 LearningHomeScreen(
                     state = state,
-                    onAction = { selectedAction = it },
+                    onAction = {},
                     onOpenLesson = {},
                     onOpenReview = {},
                     onOpenTextCorrection = {},
+                    onOpenMap = { openedMap = true },
                 )
             }
         }
 
-        val lockedLesson = hasContentDescription("${lessons.last().title}, Bloqueada")
-        onNode(hasScrollAction()).performScrollToNode(lockedLesson)
-        onNodeWithContentDescription("${lessons.last().title}, Bloqueada").performClick()
-
-        assertEquals(LearningHomeAction.SelectLockedLesson(lessons.last().id), selectedAction)
+        onNode(hasScrollAction()).performScrollToNode(hasText("Continuar"))
+        onNodeWithText("Continuar").performClick()
+        assertEquals(true, openedMap)
     }
 
     @OptIn(ExperimentalTestApi::class)
     @Test
-    fun continueButtonOpensTheLessonSelectedByProgression() = runComposeUiTest {
+    fun legacyContinueCallbackStillTargetsTheCurrentLessonWhenNoMapCallbackIsPassed() = runComposeUiTest {
         val lessonId = PilotCatalog.content.lessons[1].id
         var openedLessonId: String? = null
         val state = LearningHomeState(

@@ -73,6 +73,7 @@ import org.koin.compose.viewmodel.koinViewModel
 
 @Composable
 fun LearningHomeRoot(
+    onOpenMap: () -> Unit,
     onOpenLesson: (String) -> Unit,
     onOpenReview: () -> Unit,
     onOpenStatistics: () -> Unit,
@@ -84,6 +85,7 @@ fun LearningHomeRoot(
         state = state,
         onAction = viewModel::onAction,
         onOpenLesson = onOpenLesson,
+        onOpenMap = onOpenMap,
         onOpenReview = onOpenReview,
         onOpenStatistics = onOpenStatistics,
         onOpenTextCorrection = onOpenTextCorrection,
@@ -99,6 +101,7 @@ fun LearningHomeScreen(
     onOpenReview: () -> Unit,
     onOpenTextCorrection: () -> Unit,
     onOpenStatistics: () -> Unit = {},
+    onOpenMap: () -> Unit = { state.continueLessonId?.let(onOpenLesson) },
     modifier: Modifier = Modifier,
 ) {
     Scaffold(
@@ -155,21 +158,15 @@ fun LearningHomeScreen(
                         Text(stringResource(Res.string.pilot_subtitle), style = MaterialTheme.typography.bodyMedium)
                     }
                 }
-                items(state.stages, key = LessonStageUi::id) { stage ->
-                    PhaseCard(
-                        stage = stage,
-                        onClick = {
-                            when (stage.availability) {
-                                LessonAvailability.LOCKED -> onAction(LearningHomeAction.SelectLockedLesson(stage.id))
-                                LessonAvailability.CURRENT, LessonAvailability.COMPLETED -> onOpenLesson(stage.id)
-                            }
-                        },
-                    )
+                item {
+                    Button(onClick = onOpenMap, modifier = Modifier.fillMaxWidth()) {
+                        Text("Abrir mapa de fases")
+                    }
                 }
                 if (state.continueLessonId != null) {
                     item {
                         Button(
-                            onClick = { onOpenLesson(state.continueLessonId) },
+                            onClick = onOpenMap,
                             modifier = Modifier.fillMaxWidth(),
                         ) { Text(stringResource(Res.string.action_continue_learning)) }
                     }

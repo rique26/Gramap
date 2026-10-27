@@ -19,6 +19,7 @@ data class LessonStageUi(
     val theme: String,
     val availability: LessonAvailability,
     val correctAnswers: Int,
+    val answeredQuestions: Int,
     val totalQuestions: Int,
 )
 
@@ -122,6 +123,7 @@ class LearningHomeViewModel(
         theme = lesson.theme,
         availability = availability,
         correctAnswers = correctAnswers,
+        answeredQuestions = answeredQuestions,
         totalQuestions = lesson.questions.size,
     )
 }

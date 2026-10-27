@@ -2,6 +2,11 @@ package com.rique.gramap.features.learning
 
 import com.rique.gramap.core.domain.Result
 import com.rique.gramap.features.learning.data.catalog.PilotCatalog
+import com.rique.gramap.features.learning.domain.model.CatalogQuestion
+import com.rique.gramap.features.learning.domain.model.ErrorHuntExercise
+import com.rique.gramap.features.learning.domain.model.LessonAnswer
+import com.rique.gramap.features.learning.domain.model.LessonExercise
+import com.rique.gramap.features.learning.domain.model.PhraseBuildingExercise
 import com.rique.gramap.features.learning.presentation.viewmodel.LessonPracticeAction
 import com.rique.gramap.features.learning.presentation.viewmodel.LessonPracticeViewModel
 import kotlinx.coroutines.Dispatchers
@@ -28,12 +33,12 @@ class LessonPracticeViewModelTest {
             val repository = startedRepository()
             val lesson = PilotCatalog.content.lessons.first()
             val viewModel = LessonPracticeViewModel(repository, lesson.id)
-            val firstQuestion = lesson.questions.first()
+            val firstQuestion = lesson.questions.first() as CatalogQuestion
 
             viewModel.onAction(LessonPracticeAction.ConfirmAnswer)
             assertNull(viewModel.state.value.feedback)
             viewModel.onAction(LessonPracticeAction.SelectOption(99))
-            assertNull(viewModel.state.value.selectedOptionIndex)
+            assertNull(viewModel.state.value.selectedAnswer)
 
             viewModel.onAction(LessonPracticeAction.SelectOption(firstQuestion.correctOptionIndex))
             assertNull(viewModel.state.value.feedback)
@@ -43,7 +48,7 @@ class LessonPracticeViewModelTest {
 
             viewModel.onAction(LessonPracticeAction.SelectOption((firstQuestion.correctOptionIndex + 1) % firstQuestion.options.size))
             assertEquals(confirmed, viewModel.state.value.feedback)
-            assertEquals(firstQuestion.correctOptionIndex, viewModel.state.value.selectedOptionIndex)
+            assertEquals(LessonAnswer.Choice(firstQuestion.correctOptionIndex), viewModel.state.value.selectedAnswer)
         } finally {
             Dispatchers.resetMain()
         }
@@ -56,19 +61,19 @@ class LessonPracticeViewModelTest {
             val repository = startedRepository()
             val lesson = PilotCatalog.content.lessons.first()
             val viewModel = LessonPracticeViewModel(repository, lesson.id)
-            val question = lesson.questions.first()
+            val question = lesson.questions.first() as CatalogQuestion
             val wrongIndex = (question.correctOptionIndex + 1) % question.options.size
 
             viewModel.onAction(LessonPracticeAction.SelectOption(wrongIndex))
             viewModel.onAction(LessonPracticeAction.ConfirmAnswer)
 
             assertFalse(viewModel.state.value.feedback!!.isCorrect)
-            assertEquals(question.correctOptionIndex, viewModel.state.value.feedback!!.correctOptionIndex)
+            assertEquals(question.options[question.correctOptionIndex], viewModel.state.value.feedback!!.correctAnswer)
             assertEquals(question.explanation, viewModel.state.value.feedback!!.explanation)
             viewModel.onAction(LessonPracticeAction.Continue)
             assertEquals(1, viewModel.state.value.questionIndex)
             assertNull(viewModel.state.value.feedback)
-            assertNull(viewModel.state.value.selectedOptionIndex)
+            assertNull(viewModel.state.value.selectedAnswer)
         } finally {
             Dispatchers.resetMain()
         }
@@ -81,7 +86,7 @@ class LessonPracticeViewModelTest {
             val repository = startedRepository()
             val lesson = PilotCatalog.content.lessons.first()
             val firstViewModel = LessonPracticeViewModel(repository, lesson.id)
-            answerAndContinue(firstViewModel, lesson.questions.first().correctOptionIndex)
+            answerCorrectAndContinue(firstViewModel, lesson.questions.first())
 
             val resumed = LessonPracticeViewModel(repository, lesson.id)
             assertEquals(1, resumed.state.value.questionIndex)
@@ -90,9 +95,7 @@ class LessonPracticeViewModelTest {
             while (resumed.state.value.result == null) {
                 val index = resumed.state.value.questionIndex
                 val question = lesson.questions[index]
-                resumed.onAction(LessonPracticeAction.SelectOption(question.correctOptionIndex))
-                resumed.onAction(LessonPracticeAction.ConfirmAnswer)
-                resumed.onAction(LessonPracticeAction.Continue)
+                answerCorrectAndContinue(resumed, question)
             }
             val result = resumed.state.value.result!!
             assertEquals(lesson.questions.size, result.correctAnswers)
@@ -110,7 +113,7 @@ class LessonPracticeViewModelTest {
             val repository = startedRepository()
             val lesson = PilotCatalog.content.lessons.first()
             val beforeClose = LessonPracticeViewModel(repository, lesson.id)
-            val answeredQuestion = lesson.questions.first()
+            val answeredQuestion = lesson.questions.first() as CatalogQuestion
 
             beforeClose.onAction(LessonPracticeAction.SelectOption(answeredQuestion.correctOptionIndex))
             beforeClose.onAction(LessonPracticeAction.ConfirmAnswer)
@@ -157,12 +160,69 @@ class LessonPracticeViewModelTest {
         }
     }
 
+    @Test
+    fun phrasePiecesCanBeRemovedBeforeConfirmationAndFreezeAfterFeedback() = runTest {
+        Dispatchers.setMain(UnconfinedTestDispatcher(testScheduler))
+        try {
+            val repository = startedRepository()
+            val lesson = PilotCatalog.content.lessons.first()
+            val viewModel = LessonPracticeViewModel(repository, lesson.id)
+            val phraseIndex = lesson.questions.indexOfFirst { it is PhraseBuildingExercise }
+            repeat(phraseIndex) { answerCorrectAndContinue(viewModel, lesson.questions[viewModel.state.value.questionIndex]) }
+            val phrase = lesson.questions[viewModel.state.value.questionIndex] as PhraseBuildingExercise
+
+            phrase.correctPieceIds.forEach { viewModel.onAction(LessonPracticeAction.TogglePhrasePiece(it)) }
+            viewModel.onAction(LessonPracticeAction.TogglePhrasePiece(phrase.correctPieceIds.first()))
+            assertEquals(phrase.correctPieceIds.drop(1), (viewModel.state.value.selectedAnswer as LessonAnswer.Phrase).pieceIds)
+            phrase.correctPieceIds.drop(1).forEach { viewModel.onAction(LessonPracticeAction.TogglePhrasePiece(it)) }
+            phrase.correctPieceIds.forEach { viewModel.onAction(LessonPracticeAction.TogglePhrasePiece(it)) }
+            viewModel.onAction(LessonPracticeAction.ConfirmAnswer)
+            val feedback = viewModel.state.value.feedback
+
+            assertTrue(feedback?.isCorrect == true)
+            viewModel.onAction(LessonPracticeAction.TogglePhrasePiece(phrase.correctPieceIds.first()))
+            assertEquals(feedback, viewModel.state.value.feedback)
+            assertEquals(phrase.correctPieceIds, (viewModel.state.value.selectedAnswer as LessonAnswer.Phrase).pieceIds)
+        } finally {
+            Dispatchers.resetMain()
+        }
+    }
+
+    @Test
+    fun errorHuntShowsCorrectionForWrongSpanAndFreezesTheConfirmedSelection() = runTest {
+        Dispatchers.setMain(UnconfinedTestDispatcher(testScheduler))
+        try {
+            val repository = startedRepository()
+            val lesson = PilotCatalog.content.lessons.first()
+            val viewModel = LessonPracticeViewModel(repository, lesson.id)
+            val huntIndex = lesson.questions.indexOfFirst { it is ErrorHuntExercise }
+            repeat(huntIndex) { answerCorrectAndContinue(viewModel, lesson.questions[viewModel.state.value.questionIndex]) }
+            val hunt = lesson.questions[viewModel.state.value.questionIndex] as ErrorHuntExercise
+            val wrongSpan = hunt.spans.first { it.id != hunt.targetSpanId }
+
+            viewModel.onAction(LessonPracticeAction.SelectErrorSpan(wrongSpan.id))
+            viewModel.onAction(LessonPracticeAction.ConfirmAnswer)
+            val feedback = viewModel.state.value.feedback
+            assertFalse(feedback!!.isCorrect)
+            assertEquals(hunt.correction, feedback.correctAnswer)
+            viewModel.onAction(LessonPracticeAction.SelectErrorSpan(hunt.targetSpanId))
+            assertEquals(feedback, viewModel.state.value.feedback)
+            assertEquals(LessonAnswer.ErrorSpan(wrongSpan.id), viewModel.state.value.selectedAnswer)
+        } finally {
+            Dispatchers.resetMain()
+        }
+    }
+
     private suspend fun startedRepository(): FakeLearningRepository = FakeLearningRepository().also {
         it.startProfile(null)
     }
 
-    private fun answerAndContinue(viewModel: LessonPracticeViewModel, optionIndex: Int) {
-        viewModel.onAction(LessonPracticeAction.SelectOption(optionIndex))
+    private fun answerCorrectAndContinue(viewModel: LessonPracticeViewModel, exercise: LessonExercise) {
+        when (exercise) {
+            is CatalogQuestion -> viewModel.onAction(LessonPracticeAction.SelectOption(exercise.correctOptionIndex))
+            is PhraseBuildingExercise -> exercise.correctPieceIds.forEach { viewModel.onAction(LessonPracticeAction.TogglePhrasePiece(it)) }
+            is ErrorHuntExercise -> viewModel.onAction(LessonPracticeAction.SelectErrorSpan(exercise.targetSpanId))
+        }
         viewModel.onAction(LessonPracticeAction.ConfirmAnswer)
         viewModel.onAction(LessonPracticeAction.Continue)
     }
@@ -175,9 +235,7 @@ class LessonPracticeViewModelTest {
             if (viewModel.state.value.result == null) {
                 val question = lesson.questions.getOrNull(viewModel.state.value.questionIndex)
                 if (question != null) {
-                    viewModel.onAction(LessonPracticeAction.SelectOption(question.correctOptionIndex))
-                    viewModel.onAction(LessonPracticeAction.ConfirmAnswer)
-                    viewModel.onAction(LessonPracticeAction.Continue)
+                    answerCorrectAndContinue(viewModel, question)
                 }
             }
         }

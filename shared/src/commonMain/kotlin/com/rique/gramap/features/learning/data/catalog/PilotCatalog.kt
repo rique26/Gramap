@@ -4,6 +4,10 @@ import com.rique.gramap.features.learning.domain.model.CatalogQuestion
 import com.rique.gramap.features.learning.domain.model.GrammarTopic
 import com.rique.gramap.features.learning.domain.model.LearningCatalog
 import com.rique.gramap.features.learning.domain.model.PilotLesson
+import com.rique.gramap.features.learning.domain.model.PhraseBuildingExercise
+import com.rique.gramap.features.learning.domain.model.PhrasePiece
+import com.rique.gramap.features.learning.domain.model.ErrorHuntExercise
+import com.rique.gramap.features.learning.domain.model.ErrorHuntSpan
 
 /** Catálogo fixo e empacotado do piloto; nenhuma questão é gerada durante o uso. */
 object PilotCatalog {
@@ -51,6 +55,19 @@ object PilotCatalog {
                         topicId = "acentuacao",
                         explanation = "O verbo “pôr” recebe acento para se distinguir da preposição “por”.",
                     ),
+                    PhraseBuildingExercise(
+                        id = "acentuacao-frase-01",
+                        prompt = "Monte a frase com a forma verbal que indica passado.",
+                        pieces = listOf(PhrasePiece("sujeito", "Ela"), PhrasePiece("verbo", "pôde"), PhrasePiece("complemento", "participar ontem.")),
+                        correctPieceIds = listOf("sujeito", "verbo", "complemento"), topicId = "acentuacao",
+                        explanation = "“Pôde” é a forma do passado do verbo poder.",
+                    ),
+                    ErrorHuntExercise(
+                        id = "acentuacao-erro-01", prompt = "Toque no trecho com erro de acentuação.",
+                        spans = listOf(ErrorHuntSpan("inicio", "O"), ErrorHuntSpan("erro", "vôo"), ErrorHuntSpan("fim", "do avião atrasou por causa da chuva.")),
+                        targetSpanId = "erro", correction = "voo", topicId = "acentuacao",
+                        explanation = "“Voo” perdeu o acento circunflexo com o Acordo Ortográfico.",
+                    ),
                 ),
             ),
             PilotLesson(
@@ -95,6 +112,18 @@ object PilotCatalog {
                         topicId = "crase",
                         explanation = "“Voltar” rege a preposição a e “escola” admite o artigo a; a contração é à.",
                     ),
+                    PhraseBuildingExercise(
+                        id = "crase-frase-01", prompt = "Monte a frase com a indicação correta de horário.",
+                        pieces = listOf(PhrasePiece("a", "A reunião"), PhrasePiece("b", "começa"), PhrasePiece("c", "às 8h.")),
+                        correctPieceIds = listOf("a", "b", "c"), topicId = "crase",
+                        explanation = "Em horas determinadas, usa-se crase: “às 8h”.",
+                    ),
+                    ErrorHuntExercise(
+                        id = "crase-erro-01", prompt = "Toque no trecho com uso indevido da crase.",
+                        spans = listOf(ErrorHuntSpan("inicio", "Entreguei o documento"), ErrorHuntSpan("erro", "à ele"), ErrorHuntSpan("fim", "ontem.")),
+                        targetSpanId = "erro", correction = "a ele", topicId = "crase",
+                        explanation = "Não ocorre crase antes de pronome pessoal: o correto é “a ele”.",
+                    ),
                 ),
             ),
             PilotLesson(
@@ -138,6 +167,18 @@ object PilotCatalog {
                         correctOptionIndex = 2,
                         topicId = "concordancia-verbal",
                         explanation = "O sujeito “nós” e o verbo “revisamos” estão ambos na 1ª pessoa do plural.",
+                    ),
+                    PhraseBuildingExercise(
+                        id = "concordancia-frase-01", prompt = "Monte a frase com a concordância adequada.",
+                        pieces = listOf(PhrasePiece("sujeito", "Os relatórios"), PhrasePiece("verbo", "estão"), PhrasePiece("predicativo", "prontos.")),
+                        correctPieceIds = listOf("sujeito", "verbo", "predicativo"), topicId = "concordancia-verbal",
+                        explanation = "O sujeito plural “os relatórios” pede o verbo “estão” no plural.",
+                    ),
+                    ErrorHuntExercise(
+                        id = "concordancia-erro-01", prompt = "Toque no trecho em que o verbo não concorda com o sujeito.",
+                        spans = listOf(ErrorHuntSpan("inicio", "As mensagens"), ErrorHuntSpan("erro", "foi enviada"), ErrorHuntSpan("fim", "ontem.")),
+                        targetSpanId = "erro", correction = "foram enviadas", topicId = "concordancia-verbal",
+                        explanation = "O sujeito plural “as mensagens” exige “foram enviadas”.",
                     ),
                 ),
             ),

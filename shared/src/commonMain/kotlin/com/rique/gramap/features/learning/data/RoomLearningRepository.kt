@@ -23,12 +23,18 @@ import com.rique.gramap.features.learning.domain.model.LessonSession
 import com.rique.gramap.features.learning.domain.model.LessonStage
 import com.rique.gramap.features.learning.domain.model.TopicErrorSummary
 import com.rique.gramap.features.learning.domain.model.LearningCatalog
+import com.rique.gramap.features.learning.domain.model.LessonAnswer
+import com.rique.gramap.features.learning.domain.model.CatalogQuestion
 import com.rique.gramap.features.learning.domain.model.SpacedReviewAnswerFeedback
 import com.rique.gramap.features.learning.domain.model.SpacedReviewItem
 import com.rique.gramap.features.learning.domain.model.SpacedReviewPolicy
 import com.rique.gramap.features.learning.domain.repository.LearningRepository
 import com.rique.gramap.features.learning.domain.repository.SpacedReviewRepository
 import kotlinx.coroutines.CancellationException
+import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.JsonArray
+import kotlinx.serialization.json.JsonPrimitive
+import kotlinx.serialization.json.int
 import kotlinx.datetime.TimeZone
 import kotlin.random.Random
 import kotlin.time.Clock
@@ -70,9 +76,19 @@ class RoomLearningRepository(
             completedLessonIds = completedIds,
             activeLessonId = activeLessonId,
             correctAnswersByLesson = correctAnswers,
+            answeredQuestionsByLesson = progressRows.associate { row ->
+                row.lessonId to row.currentQuestionIndex.coerceIn(0, catalog.lessons.firstOrNull { it.id == row.lessonId }?.questions?.size ?: 0)
+            },
         ).map { stage ->
             val progress = progressById[stage.lesson.id]
             stage.copy(
+                answeredQuestions = if (progress?.completedAtEpochMillis != null) {
+                    // Older local progress can mark completion without retaining the final cursor.
+                    // Completion itself guarantees that every exercise was answered.
+                    stage.lesson.questions.size
+                } else {
+                    progress?.currentQuestionIndex?.coerceIn(0, stage.lesson.questions.size) ?: stage.answeredQuestions
+                },
                 correctAnswers = if (progress?.completedAtEpochMillis != null) {
                     // The durable answer history is retained; the first attempt score is the stable
                     // profile summary shown for a completed phase.
@@ -172,22 +188,18 @@ class RoomLearningRepository(
         lessonId: String,
         attemptId: String,
         questionId: String,
-        selectedOptionIndex: Int,
+        answer: LessonAnswer,
     ): Result<LessonAnswerFeedback, LearningError> = safely {
         val lesson = catalog.lessons.firstOrNull { it.id == lessonId }
             ?: return@safely Result.Failure(LearningError.UNKNOWN_LESSON)
         val questionIndex = lesson.questions.indexOfFirst { it.id == questionId }
         val question = lesson.questions.getOrNull(questionIndex)
             ?: return@safely Result.Failure(LearningError.INVALID_OPTION)
-        if (selectedOptionIndex !in question.options.indices) {
-            return@safely Result.Failure(LearningError.INVALID_OPTION)
-        }
-
         val alreadySaved = dao.getAnswer(attemptId, questionId)
-        if (alreadySaved != null) return@safely LessonPracticePolicy.feedback(question, alreadySaved.selectedOptionIndex)
+        if (alreadySaved != null) return@safely LessonPracticePolicy.feedback(question, alreadySaved.toLessonAnswer())
 
         val now = clock.now()
-        val answerFeedback = when (val validation = LessonPracticePolicy.feedback(question, selectedOptionIndex)) {
+        val answerFeedback = when (val validation = LessonPracticePolicy.feedback(question, answer)) {
             is Result.Success -> validation.data
             is Result.Failure -> return@safely validation
         }
@@ -207,7 +219,8 @@ class RoomLearningRepository(
                 attemptId = attemptId,
                 lessonId = lessonId,
                 questionId = question.id,
-                selectedOptionIndex = selectedOptionIndex,
+                answerType = answer.typeName(),
+                answerPayload = answer.toPayload(),
                 isCorrect = isCorrect,
                 answeredAtEpochMillis = now,
             ),
@@ -219,7 +232,7 @@ class RoomLearningRepository(
                 TimeZone.currentSystemDefault(),
             ).dueAtEpochMillis,
         ) ?: return@safely Result.Failure(LearningError.LESSON_NOT_IN_PROGRESS)
-        LessonPracticePolicy.feedback(question, saved.selectedOptionIndex)
+        LessonPracticePolicy.feedback(question, saved.toLessonAnswer())
     }
 
     override suspend fun completeLesson(
@@ -319,7 +332,7 @@ class RoomLearningRepository(
         Result.Success(
             SpacedReviewAnswerFeedback(
                 isCorrect = feedback.isCorrect,
-                correctOptionIndex = feedback.correctOptionIndex,
+                correctOptionIndex = question.correctOptionIndex,
                 explanation = feedback.explanation,
             ),
         )
@@ -374,9 +387,28 @@ class RoomLearningRepository(
 
     private fun AnswerEntity.toConfirmedAnswer() = ConfirmedLessonAnswer(
         questionId = questionId,
-        selectedOptionIndex = selectedOptionIndex,
+        answer = toLessonAnswer(),
         isCorrect = isCorrect,
     )
+
+    private fun AnswerEntity.toLessonAnswer(): LessonAnswer = when (answerType) {
+        "CHOICE" -> LessonAnswer.Choice(Json.parseToJsonElement(answerPayload).let { (it as JsonPrimitive).int })
+        "PHRASE" -> LessonAnswer.Phrase((Json.parseToJsonElement(answerPayload) as JsonArray).map { (it as JsonPrimitive).content })
+        "ERROR_SPAN" -> LessonAnswer.ErrorSpan((Json.parseToJsonElement(answerPayload) as JsonPrimitive).content)
+        else -> error("Unknown persisted answer type")
+    }
+
+    private fun LessonAnswer.typeName(): String = when (this) {
+        is LessonAnswer.Choice -> "CHOICE"
+        is LessonAnswer.Phrase -> "PHRASE"
+        is LessonAnswer.ErrorSpan -> "ERROR_SPAN"
+    }
+
+    private fun LessonAnswer.toPayload(): String = when (this) {
+        is LessonAnswer.Choice -> JsonPrimitive(optionIndex).toString()
+        is LessonAnswer.Phrase -> JsonArray(pieceIds.map(::JsonPrimitive)).toString()
+        is LessonAnswer.ErrorSpan -> JsonPrimitive(spanId).toString()
+    }
 
     private companion object {
         const val LEGACY_PROFILE_ID = "local-profile"

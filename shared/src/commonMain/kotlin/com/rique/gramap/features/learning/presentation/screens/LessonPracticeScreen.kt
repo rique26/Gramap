@@ -41,6 +41,10 @@ import com.rique.gramap.features.learning.domain.model.LearningError
 import com.rique.gramap.features.learning.domain.model.LessonAnswerFeedback
 import com.rique.gramap.features.learning.domain.model.LessonResult
 import com.rique.gramap.features.learning.domain.model.LessonSession
+import com.rique.gramap.features.learning.domain.model.LessonAnswer
+import com.rique.gramap.features.learning.domain.model.CatalogQuestion
+import com.rique.gramap.features.learning.domain.model.PhraseBuildingExercise
+import com.rique.gramap.features.learning.domain.model.ErrorHuntExercise
 import com.rique.gramap.features.learning.presentation.viewmodel.LessonPracticeAction
 import com.rique.gramap.features.learning.presentation.viewmodel.LessonPracticeState
 import com.rique.gramap.features.learning.presentation.viewmodel.LessonPracticeViewModel
@@ -125,7 +129,7 @@ fun LessonPracticeScreen(
             state.session != null -> LessonQuestionContent(
                 session = state.session,
                 questionIndex = state.questionIndex,
-                selectedOptionIndex = state.selectedOptionIndex,
+                selectedAnswer = state.selectedAnswer,
                 feedback = state.feedback,
                 isLoading = state.isLoading,
                 error = state.error,
@@ -148,7 +152,7 @@ fun LessonPracticeScreen(
 private fun LessonQuestionContent(
     session: LessonSession,
     questionIndex: Int,
-    selectedOptionIndex: Int?,
+    selectedAnswer: LessonAnswer?,
     feedback: LessonAnswerFeedback?,
     isLoading: Boolean,
     error: LearningError?,
@@ -185,20 +189,47 @@ private fun LessonQuestionContent(
             )
         }
         item { Text(question.prompt, style = MaterialTheme.typography.headlineSmall) }
-        items(question.options.indices.toList()) { optionIndex ->
-            AnswerOption(
-                text = question.options[optionIndex],
-                index = optionIndex,
-                isSelected = selectedOptionIndex == optionIndex,
-                isEnabled = feedback == null && !isLoading,
-                isCorrectAnswer = feedback?.correctOptionIndex == optionIndex,
-                isSelectedWrongAnswer = feedback?.selectedOptionIndex == optionIndex && feedback?.isCorrect == false,
-                onSelect = { onAction(LessonPracticeAction.SelectOption(optionIndex)) },
-            )
+        when (question) {
+            is CatalogQuestion -> items(question.options.indices.toList()) { optionIndex ->
+                AnswerOption(
+                    text = question.options[optionIndex], index = optionIndex,
+                    isSelected = (selectedAnswer as? LessonAnswer.Choice)?.optionIndex == optionIndex,
+                    isEnabled = feedback == null && !isLoading,
+                    isCorrectAnswer = feedback != null && optionIndex == question.correctOptionIndex,
+                    isSelectedWrongAnswer = (selectedAnswer as? LessonAnswer.Choice)?.optionIndex == optionIndex && feedback?.isCorrect == false,
+                    onSelect = { onAction(LessonPracticeAction.SelectOption(optionIndex)) },
+                )
+            }
+            is PhraseBuildingExercise -> {
+                item { Text("Toque nas peças para montar a frase. Toque novamente para remover.", style = MaterialTheme.typography.bodyMedium) }
+                items(question.pieces) { piece ->
+                    val answer = selectedAnswer as? LessonAnswer.Phrase
+                    val selected = piece.id in answer?.pieceIds.orEmpty()
+                    AnswerOption(
+                        text = piece.text, index = question.pieces.indexOf(piece) + 1,
+                        isSelected = selected, isEnabled = feedback == null && !isLoading,
+                        isCorrectAnswer = feedback?.isCorrect == true && piece.id in question.correctPieceIds,
+                        isSelectedWrongAnswer = selected && feedback?.isCorrect == false,
+                        controlRole = Role.Button,
+                        onSelect = { onAction(LessonPracticeAction.TogglePhrasePiece(piece.id)) },
+                    )
+                }
+                item { Text("Sua frase: ${answerText(question, selectedAnswer)}", style = MaterialTheme.typography.titleMedium) }
+            }
+            is ErrorHuntExercise -> items(question.spans) { span ->
+                AnswerOption(
+                    text = span.text, index = question.spans.indexOf(span) + 1,
+                    isSelected = (selectedAnswer as? LessonAnswer.ErrorSpan)?.spanId == span.id,
+                    isEnabled = feedback == null && !isLoading,
+                    isCorrectAnswer = feedback != null && span.id == question.targetSpanId,
+                    isSelectedWrongAnswer = (selectedAnswer as? LessonAnswer.ErrorSpan)?.spanId == span.id && feedback?.isCorrect == false,
+                    onSelect = { onAction(LessonPracticeAction.SelectErrorSpan(span.id)) },
+                )
+            }
         }
         if (feedback != null) {
             item {
-                FeedbackPanel(feedback = feedback, correctAnswer = question.options[feedback.correctOptionIndex])
+                FeedbackPanel(feedback = feedback, correctAnswer = feedback.correctAnswer)
             }
         }
         if (error != null) {
@@ -210,7 +241,7 @@ private fun LessonQuestionContent(
                 onClick = {
                     onAction(if (feedback == null) LessonPracticeAction.ConfirmAnswer else LessonPracticeAction.Continue)
                 },
-                enabled = if (feedback == null) selectedOptionIndex != null && !isLoading else !isLoading,
+                enabled = if (feedback == null) canConfirm(question, selectedAnswer) && !isLoading else !isLoading,
                 modifier = Modifier.fillMaxWidth(),
             ) {
                 Text(
@@ -227,6 +258,15 @@ private fun LessonQuestionContent(
     }
 }
 
+private fun canConfirm(question: com.rique.gramap.features.learning.domain.model.LessonExercise, answer: LessonAnswer?): Boolean = when (question) {
+    is CatalogQuestion -> (answer as? LessonAnswer.Choice)?.optionIndex?.let { it in question.options.indices } ?: false
+    is PhraseBuildingExercise -> (answer as? LessonAnswer.Phrase)?.pieceIds?.size == question.pieces.size
+    is ErrorHuntExercise -> (answer as? LessonAnswer.ErrorSpan)?.spanId?.let { id -> question.spans.any { it.id == id } } ?: false
+}
+
+private fun answerText(question: PhraseBuildingExercise, answer: LessonAnswer?): String =
+    (answer as? LessonAnswer.Phrase)?.pieceIds.orEmpty().mapNotNull { id -> question.pieces.firstOrNull { it.id == id }?.text }.joinToString(" ")
+
 @Composable
 private fun AnswerOption(
     text: String,
@@ -235,6 +275,7 @@ private fun AnswerOption(
     isEnabled: Boolean,
     isCorrectAnswer: Boolean,
     isSelectedWrongAnswer: Boolean,
+    controlRole: Role = Role.RadioButton,
     onSelect: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -249,7 +290,7 @@ private fun AnswerOption(
         enabled = isEnabled,
         modifier = modifier.fillMaxWidth().semantics(mergeDescendants = true) {
             selected = isSelected
-            role = Role.RadioButton
+            role = controlRole
             contentDescription = "Alternativa ${index + 1}: $text"
         },
         colors = CardDefaults.cardColors(containerColor = background),

@@ -26,7 +26,7 @@ import com.rique.gramap.core.data.local.database.entity.ValidQuotaUseEntity
         ReviewItemEntity::class,
         ValidQuotaUseEntity::class,
     ],
-    version = 1,
+    version = 2,
     exportSchema = true,
 )
 @ConstructedBy(GramapDatabaseConstructor::class)

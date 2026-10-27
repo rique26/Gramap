@@ -14,6 +14,7 @@ import com.rique.gramap.features.learning.domain.model.LessonAnswerFeedback
 import com.rique.gramap.features.learning.domain.model.LessonAvailability
 import com.rique.gramap.features.learning.domain.model.LessonCompletionPolicy
 import com.rique.gramap.features.learning.domain.model.LessonPracticePolicy
+import com.rique.gramap.features.learning.domain.model.LessonAnswer
 import com.rique.gramap.features.learning.domain.model.LessonResult
 import com.rique.gramap.features.learning.domain.model.LessonSession
 import com.rique.gramap.features.learning.domain.model.TopicErrorSummary
@@ -116,7 +117,7 @@ class FakeLearningRepository : LearningRepository {
         lessonId: String,
         attemptId: String,
         questionId: String,
-        selectedOptionIndex: Int,
+        answer: LessonAnswer,
     ): Result<LessonAnswerFeedback, LearningError> {
         val attempt = attempts[attemptId]?.takeIf { it.lessonId == lessonId }
             ?: return Result.Failure(LearningError.LESSON_NOT_IN_PROGRESS)
@@ -124,15 +125,15 @@ class FakeLearningRepository : LearningRepository {
             .firstOrNull { it.id == questionId }
             ?: return Result.Failure(LearningError.INVALID_OPTION)
         val existing = attempt.answers.firstOrNull { it.questionId == questionId }
-        if (existing != null) return LessonPracticePolicy.feedback(question, existing.selectedOptionIndex)
+        if (existing != null) return LessonPracticePolicy.feedback(question, existing.answer)
         if (activeAttemptId != attemptId || attempt.answers.size != questionIndex(lessonId, questionId)) {
             return Result.Failure(LearningError.LESSON_NOT_IN_PROGRESS)
         }
-        val feedback = when (val result = LessonPracticePolicy.feedback(question, selectedOptionIndex)) {
+        val feedback = when (val result = LessonPracticePolicy.feedback(question, answer)) {
             is Result.Success -> result.data
             is Result.Failure -> return result
         }
-        attempt.answers += ConfirmedLessonAnswer(questionId, selectedOptionIndex, feedback.isCorrect)
+        attempt.answers += ConfirmedLessonAnswer(questionId, answer, feedback.isCorrect)
         if (!feedback.isCorrect) {
             errorOccurrencesByTopic[question.topicId] = (errorOccurrencesByTopic[question.topicId] ?: 0L) + 1L
         }

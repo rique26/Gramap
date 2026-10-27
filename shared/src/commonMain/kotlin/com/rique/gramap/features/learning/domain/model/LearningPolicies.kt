@@ -9,6 +9,7 @@ object LearningProgressionPolicy {
         completedLessonIds: Set<String>,
         activeLessonId: String?,
         correctAnswersByLesson: Map<String, Int> = emptyMap(),
+        answeredQuestionsByLesson: Map<String, Int> = emptyMap(),
     ): List<LessonStage> {
         val firstIncompleteIndex = lessons.indexOfFirst { it.id !in completedLessonIds }
         return lessons.mapIndexed { index, lesson ->
@@ -21,6 +22,7 @@ object LearningProgressionPolicy {
                 lesson = lesson,
                 availability = availability,
                 correctAnswers = correctAnswersByLesson[lesson.id] ?: 0,
+                answeredQuestions = answeredQuestionsByLesson[lesson.id] ?: if (availability == LessonAvailability.COMPLETED) lesson.questions.size else 0,
             )
         }
     }
@@ -68,18 +70,34 @@ object LessonCompletionPolicy {
 }
 
 object LessonPracticePolicy {
-    fun feedback(question: CatalogQuestion, selectedOptionIndex: Int): Result<LessonAnswerFeedback, LearningError> {
-        if (selectedOptionIndex !in question.options.indices) {
-            return Result.Failure(LearningError.INVALID_OPTION)
+    fun feedback(question: CatalogQuestion, selectedOptionIndex: Int): Result<LessonAnswerFeedback, LearningError> =
+        feedback(question, LessonAnswer.Choice(selectedOptionIndex))
+
+    fun feedback(question: LessonExercise, answer: LessonAnswer): Result<LessonAnswerFeedback, LearningError> {
+        val isCorrect: Boolean
+        val correct: String
+        when (question) {
+            is CatalogQuestion -> {
+                val choice = answer as? LessonAnswer.Choice ?: return Result.Failure(LearningError.INVALID_OPTION)
+                if (choice.optionIndex !in question.options.indices) return Result.Failure(LearningError.INVALID_OPTION)
+                isCorrect = choice.optionIndex == question.correctOptionIndex
+                correct = question.options[question.correctOptionIndex]
+            }
+            is PhraseBuildingExercise -> {
+                val phrase = answer as? LessonAnswer.Phrase ?: return Result.Failure(LearningError.INVALID_OPTION)
+                if (phrase.pieceIds.size != question.pieces.size || phrase.pieceIds.toSet() != question.pieces.map { it.id }.toSet()) {
+                    return Result.Failure(LearningError.INVALID_OPTION)
+                }
+                isCorrect = phrase.pieceIds == question.correctPieceIds
+                correct = question.correctPieceIds.mapNotNull { id -> question.pieces.firstOrNull { it.id == id }?.text }.joinToString(" ")
+            }
+            is ErrorHuntExercise -> {
+                val span = answer as? LessonAnswer.ErrorSpan ?: return Result.Failure(LearningError.INVALID_OPTION)
+                if (question.spans.none { it.id == span.spanId }) return Result.Failure(LearningError.INVALID_OPTION)
+                isCorrect = span.spanId == question.targetSpanId
+                correct = question.correction
+            }
         }
-        return Result.Success(
-            LessonAnswerFeedback(
-                questionId = question.id,
-                selectedOptionIndex = selectedOptionIndex,
-                isCorrect = selectedOptionIndex == question.correctOptionIndex,
-                correctOptionIndex = question.correctOptionIndex,
-                explanation = question.explanation,
-            ),
-        )
+        return Result.Success(LessonAnswerFeedback(question.id, answer, isCorrect, correct, question.explanation))
     }
 }

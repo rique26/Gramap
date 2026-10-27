@@ -13,7 +13,8 @@ data class AnswerEntity(
     val attemptId: String,
     val lessonId: String,
     val questionId: String,
-    val selectedOptionIndex: Int,
+    val answerType: String,
+    val answerPayload: String,
     val isCorrect: Boolean,
     val answeredAtEpochMillis: Long,
 )
