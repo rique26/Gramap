@@ -29,11 +29,11 @@ O sistema DEVE (MUST) criar ou atualizar o item de revisão correspondente a um 
 - **THEN** o sistema reabre o item existente no primeiro intervalo sem criar outro item
 
 ### Requirement: Revisar erros de texto livre com questão fixa
-Cada erro encontrado pelo "Corrige meu zap" DEVE (MUST) originar um item vinculado ao tópico e ser revisado por meio de uma questão fixa e revisada desse tópico, sem usar o texto enviado como questão.
+Cada erro encontrado pelo “Corrige meu zap” DEVE (MUST) originar item vinculado ao tópico e à sua questão fixa preferencial, aprovada explicitamente no catálogo. O texto enviado não é armazenado nem usado como questão.
 
 #### Scenario: Revisar um erro do "Corrige meu zap"
-- **WHEN** a pessoa inicia uma revisão de um item criado pela correção de texto
-- **THEN** o sistema apresenta uma questão fixa e revisada do tópico associado
+- **WHEN** a pessoa inicia uma revisão de item criado pela correção de texto
+- **THEN** o sistema apresenta a questão fixa aprovada vinculada ao item, mesmo após mudança na ordem do catálogo
 
 ### Requirement: Agendar revisões espaçadas
 O sistema DEVE (MUST) agendar o primeiro retorno para 1 dia após o erro e, a cada acerto consecutivo, avançar para os intervalos de 3, 7 e 14 dias; o próximo retorno é calculado a partir da data da resposta de revisão.
@@ -117,3 +117,10 @@ A área Revisar DEVE (MUST) oferecer acesso a Revisões de hoje, com a fila de i
 #### Scenario: Usar revisão por assunto com fila vazia
 - **WHEN** a pessoa abre Revisar sem itens vencidos
 - **THEN** pode escolher um assunto e também consultar a fila agendada
+
+### Requirement: Associar prática à revisão da habilidade
+Cada lição da edição completa DEVE (MUST) ter uma questão de revisão inédita em relação à prática. Ao registrar erro, o sistema DEVE (MUST) usar a questão de revisão editorialmente vinculada à habilidade da lição, com deduplicação pelo par de tópico e ID de revisão.
+
+#### Scenario: Duas lições aprofundam o mesmo tópico
+- **WHEN** a pessoa erra em duas lições do mesmo tópico com questões de revisão distintas
+- **THEN** os dois itens são identificados pelo vínculo próprio, e reincidir na mesma questão atualiza o item correspondente

@@ -4,6 +4,7 @@ import com.rique.gramap.features.learning.data.catalog.ChoiceContent
 import com.rique.gramap.features.learning.data.catalog.CurriculumBatch
 import com.rique.gramap.features.learning.data.catalog.CurriculumManifest
 import com.rique.gramap.features.learning.data.catalog.EditorialApproval
+import com.rique.gramap.features.learning.data.catalog.PilotCatalog
 import com.rique.gramap.features.learning.data.catalog.curriculumJson
 import com.rique.gramap.features.learning.data.catalog.toCatalog
 import com.rique.gramap.features.learning.domain.model.CatalogQuestion
@@ -125,7 +126,7 @@ class CurriculumPublicationTest {
         val rejected = assertFailsWith<IllegalArgumentException> { pendingRelease.toCatalog() }
         assertTrue(rejected.message.orEmpty().contains("o-imperio-das-palavras: lote sem aprovação editorial"))
 
-        val expanded = release.toCatalog()
+        val expanded = release.copy(batches = release.batches.filter { it.world.order <= publishedBatch.world.order }).toCatalog()
         val alicerce = firstRelease.worlds.single()
         val nextWorld = expanded.worlds.single { it.id == secondBatch.id }
         val nextPhase = nextWorld.phases.first()
@@ -158,6 +159,67 @@ class CurriculumPublicationTest {
         assertEquals(100, before.completionPercent)
         assertEquals(57, after.totalLessons)
         assertEquals(47, after.completionPercent)
+    }
+
+    @Test
+    fun completeCurriculumPreservesThePilotAcrossPublicationSteps() {
+        val release = readManifest("src/commonMain/composeResources/files/curriculum/release.json")
+        val complete = release.toCatalog()
+        val expectedLessons = listOf(27, 30, 36, 27, 30)
+        val expectedPhases = listOf(9, 10, 12, 9, 10)
+        val pilotCompleted = setOf("alicerce-crase", "alicerce-concordancia-verbal")
+        val pending = "alicerce-acentuacao"
+
+        assertEquals(expectedPhases, complete.worlds.map { it.phases.size })
+        assertEquals(expectedLessons, complete.worlds.map { world -> world.phases.sumOf { it.lessonIds.size } })
+        assertEquals(900, complete.lessons.sumOf { it.questions.size })
+        assertEquals(150, complete.lessons.mapNotNull { it.reviewQuestionId }.distinct().size)
+        assertTrue(complete.lessons.all { it.introduction != null })
+
+        // An old progress row and its review IDs must resolve against each shipped catalogue.
+        for (batchCount in 0..release.batches.size) {
+            val catalog = release.copy(batches = release.batches.take(batchCount)).toCatalog()
+            val stats = LearningStatisticsPolicy.build(catalog, pilotCompleted, 90L, emptyMap())
+            assertEquals(90L, stats.xpTotal)
+            assertEquals(if (batchCount == 0) 3 else expectedLessons.take(batchCount).sum(), stats.totalLessons)
+            assertEquals(if (batchCount in 1..2) 0 else 2, stats.completedLessons)
+            assertEquals(if (batchCount in 1..2) 2 else 0, stats.pilotHistory.size)
+            val stages = LearningProgressionPolicy.stages(catalog.lessons, pilotCompleted, pending)
+            assertEquals(pending, LearningProgressionPolicy.continuationLessonId(stages, pending))
+
+            for (legacy in PilotCatalog.content.lessons) {
+                val original = assertNotNull(catalog.lessonVersion(legacy.id, 1))
+                assertEquals(legacy.questions, original.questions)
+                val topic = legacy.questions.first().topicId
+                assertEquals(PilotCatalog.content.preferredReview(topic), catalog.preferredReview(topic))
+                assertEquals(catalog.preferredReview(topic), catalog.practiceReview(original, original.questions.first()))
+            }
+        }
+    }
+
+    @Test
+    fun completeCurriculumUsesNewSyntaxExercisesAndUnlocksEachWorldInSequence() {
+        val release = readManifest("src/commonMain/composeResources/files/curriculum/release.json")
+        val catalog = release.toCatalog()
+        val concordance = assertNotNull(catalog.publishedLesson("alicerce-concordancia-verbal"))
+        val crase = assertNotNull(catalog.publishedLesson("alicerce-crase"))
+        assertEquals(listOf(2, 2), listOf(concordance.version, crase.version))
+        assertTrue(catalog.lessons.flatMap { it.questions }.none { it.id == "concordancia-03" })
+        assertTrue(catalog.lessons.flatMap { it.questions }.filterIsInstance<ErrorHuntExercise>().any {
+            it.spans.any { span -> span.id == it.targetSpanId && span.text == "houveram" } && it.correction == "houve."
+        })
+        assertEquals(crase.reviewQuestionId, catalog.practiceReview(crase, crase.questions.first())?.id)
+        assertEquals(concordance.reviewQuestionId, catalog.practiceReview(concordance, concordance.questions.first())?.id)
+
+        val completeIds = mutableSetOf<String>()
+        for (world in catalog.worlds) {
+            val first = world.phases.first().lessonIds.first()
+            val stages = LearningProgressionPolicy.stages(catalog.lessons, completeIds, null)
+            assertEquals(first, LearningProgressionPolicy.continuationLessonId(stages, null))
+            completeIds.addAll(world.phases.flatMap { it.lessonIds })
+        }
+        val finished = LearningProgressionPolicy.stages(catalog.lessons, completeIds, null)
+        assertEquals(null, LearningProgressionPolicy.continuationLessonId(finished, null))
     }
 
     private fun simulatedRelease() = draft.copy(batches = listOf(draftBatch.withTestApproval()))

@@ -7,15 +7,19 @@ Definir a prática de lições curtas com conteúdo revisado, feedback imediato,
 ## Requirements
 
 ### Requirement: Lições com questões fixas
-Cada lição DEVE (MUST) conter de 3 a 6 exercícios fixos e revisados no total. Cada exercício DEVE estar associado a um tópico gramatical, a uma resposta correta e a uma explicação curta; exercícios de múltipla escolha mantêm quatro alternativas e uma correta.
+Cada lição DEVE (MUST) conter exercícios fixos, revisados e associados a tópico, gabarito e explicação. As lições da edição completa têm seis exercícios no total, considerando todos os formatos. Cada múltipla escolha oferece quatro alternativas distintas e uma correta. A combinação de formatos segue o objetivo editorial.
 
 #### Scenario: Abrir uma questão
 - **WHEN** a pessoa inicia ou retoma uma lição
-- **THEN** o sistema mostra o enunciado, o tópico, a posição do exercício sobre o total e a interação correspondente ao formato
+- **THEN** o sistema mostra enunciado, tópico, posição e interação do formato correspondente
 
 #### Scenario: Contar os exercícios da lição
-- **WHEN** a pessoa abre uma lição com mais de um formato de exercício
-- **THEN** o progresso considera de 3 a 6 exercícios no total, sem aplicar esse limite separadamente a cada formato
+- **WHEN** a pessoa abre uma lição com mais de um formato
+- **THEN** o progresso considera os seis exercícios no total
+
+#### Scenario: Lição de análise de texto
+- **WHEN** todos os seis exercícios de uma lição de análise são de múltipla escolha e foram aprovados
+- **THEN** o catálogo pode publicá-la como lição completa
 
 ### Requirement: Confirmar resposta e receber feedback
 O sistema DEVE (MUST) exigir que a pessoa confirme a resposta montada ou selecionada antes de revelar o feedback e, após a confirmação, mostrar acerto ou erro, a resposta correta e uma explicação curta.
@@ -103,3 +107,17 @@ Uma resposta incorreta confirmada em qualquer formato DEVE (MUST) ser registrada
 #### Scenario: Revisar um erro de formato novo
 - **WHEN** a pessoa erra um exercício de montagem de frase ou de caça ao erro
 - **THEN** o erro fica associado ao tópico do exercício e aparece no resultado da lição como enviado para revisão
+
+### Requirement: Ensinar antes da prática
+Cada lição da edição completa DEVE (MUST) exibir objetivo, teoria curta e exemplo comentado antes de iniciar a prática, mantendo-os disponíveis para consulta.
+
+#### Scenario: Iniciar uma lição nova
+- **WHEN** a pessoa abre uma lição ainda não iniciada
+- **THEN** pode ler a explicação e o exemplo antes de responder e consultar essa seção sem registrar resposta nem mudar sua posição
+
+### Requirement: Acessar a revisão pelo resultado
+A tela de resultado DEVE (MUST) oferecer acesso à área de revisão quando a lição enviar itens para a fila. A disponibilidade do item respeita seu vencimento.
+
+#### Scenario: Concluir uma lição com erros hoje
+- **WHEN** a pessoa aciona o atalho de revisão no resultado
+- **THEN** abre a área de revisão, que informa a situação da fila e mantém os prazos programados

@@ -46,8 +46,10 @@ class LearningPersistenceTest {
             assertTrue(repository.getDueReviewItems().successOrThrow().isEmpty())
             assertTrue(repository.getReviewTopics().successOrThrow().any { it.id == topicId })
 
-            val legacySession = repository.getTopicReviewSession("crase").successOrThrow()
-            assertEquals("revisao-crase-01", legacySession.questions.single().id)
+            val craseSession = repository.getTopicReviewSession("crase").successOrThrow()
+            assertEquals(5, craseSession.questions.size)
+            assertTrue(craseSession.questions.all { it.topicId == "crase" })
+            assertEquals("revisao-crase-01", catalog.preferredReview("crase")?.id)
             val session = repository.getTopicReviewSession(topicId).successOrThrow()
             assertEquals(5, session.questions.size)
             assertEquals(session.questions.size, session.questions.distinctBy { it.id }.size)

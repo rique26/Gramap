@@ -26,9 +26,11 @@
 
 - [x] 4.1 Revisar O Alicerce e montar o primeiro lote de 27 lições com 162 exercícios e 27 revisões. Conferir contagens, gabaritos, feedback, versão aprovada e carregamento offline.
 - [x] 4.2 Revisar O Império das Palavras e montar o lote de 30 lições com 180 exercícios e 30 revisões. Conferir pré-requisitos e passagem para o segundo mundo.
-- [ ] 4.3 Revisar A Engenharia da Frase e montar o lote de 36 lições com 216 exercícios e 36 revisões. Conferir reaproveitamento de crase e concordância e substituir o item legado ambíguo sobre existência em novas tentativas.
-- [ ] 4.4 Revisar A Teia das Orações e montar o lote de 27 lições com 162 exercícios e 27 revisões. Conferir que as questões distinguem classificações e efeitos de pontuação em contexto.
-- [ ] 4.5 Revisar O Mestrado e montar o lote de 30 lições com 180 exercícios e 30 revisões. Conferir os microtextos, os exemplos de variação e o vínculo entre redação, critérios e propostas de referência.
-- [ ] 4.6 Verificar a atualização de uma versão piloto para a primeira expansão e da primeira expansão para a edição completa. Conferir 5 mundos, 50 fases, 150 lições, 900 exercícios e 150 revisões, preservação de dados e prática offline.
+- [x] 4.3 Revisar A Engenharia da Frase e montar o lote de 36 lições com 216 exercícios e 36 revisões. Conferir reaproveitamento de crase e concordância e substituir o item legado ambíguo sobre existência em novas tentativas.
+- [x] 4.4 Revisar A Teia das Orações e montar o lote de 27 lições com 162 exercícios e 27 revisões. Conferir que as questões distinguem classificações e efeitos de pontuação em contexto.
+- [x] 4.5 Revisar O Mestrado e montar o lote de 30 lições com 180 exercícios e 30 revisões. Conferir os microtextos, os exemplos de variação e o vínculo entre redação, critérios e propostas de referência.
+- [x] 4.6 Verificar a atualização de uma versão piloto para a primeira expansão e da primeira expansão para a edição completa. Conferir 5 mundos, 50 fases, 150 lições, 900 exercícios e 150 revisões, preservação de dados e prática offline.
 
-Os rascunhos e o guia de revisão estão no [currículo](../../../docs/curriculo/README.md). Estas tarefas acompanham aprovação, conversão, integração e distribuição.
+A compilação offline e os testes de host da tarefa 4.6 conferiram os cinco lotes, a progressão entre mundos, os vínculos do piloto e as contagens do catálogo incluído no APK. O responsável pela validação confirmou a atualização sobre uma instalação anterior e a prática em modo avião.
+
+Os rascunhos e o guia de revisão estão no [currículo](../../../../docs/curriculo/README.md). Estas tarefas acompanham aprovação, conversão, integração e distribuição.
