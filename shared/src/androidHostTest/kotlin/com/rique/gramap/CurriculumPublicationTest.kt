@@ -13,6 +13,8 @@ import com.rique.gramap.features.learning.domain.model.LearningProgressionPolicy
 import com.rique.gramap.features.learning.domain.model.LearningStatisticsPolicy
 import com.rique.gramap.features.learning.domain.model.LessonAvailability
 import com.rique.gramap.features.learning.domain.model.PhraseBuildingExercise
+import com.rique.gramap.features.learning.presentation.model.ReviewCategory
+import com.rique.gramap.features.learning.presentation.model.reviewCategoryFor
 import java.io.File
 import kotlinx.datetime.LocalDate
 import kotlin.test.Test
@@ -195,6 +197,16 @@ class CurriculumPublicationTest {
                 assertEquals(catalog.preferredReview(topic), catalog.practiceReview(original, original.questions.first()))
             }
         }
+    }
+
+    @Test
+    fun bundledReviewTopicsAreAssignedToTheSixSubjectCategories() {
+        val catalog = readManifest("src/commonMain/composeResources/files/curriculum/release.json").toCatalog()
+        val grouped = catalog.topicReviewQuestions.keys.groupBy(::reviewCategoryFor)
+
+        assertEquals(ReviewCategory.entries.toSet() - ReviewCategory.OTHER, grouped.keys)
+        assertTrue("crase" in grouped.getValue(ReviewCategory.AGREEMENT_AND_GOVERNMENT))
+        assertTrue("teia-pontuacao-avancada" in grouped.getValue(ReviewCategory.PUNCTUATION))
     }
 
     @Test

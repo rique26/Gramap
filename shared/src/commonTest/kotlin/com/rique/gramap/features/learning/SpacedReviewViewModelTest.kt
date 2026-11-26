@@ -2,7 +2,9 @@ package com.rique.gramap.features.learning
 
 import androidx.lifecycle.SavedStateHandle
 import com.rique.gramap.features.learning.data.catalog.PilotCatalog
+import com.rique.gramap.features.learning.domain.model.GrammarTopic
 import com.rique.gramap.features.learning.domain.model.TopicReviewSession
+import com.rique.gramap.features.learning.presentation.model.ReviewCategory
 import com.rique.gramap.features.learning.presentation.viewmodel.ReviewQuestionKey
 import com.rique.gramap.features.learning.presentation.viewmodel.ReviewTopicsAction
 import com.rique.gramap.features.learning.presentation.viewmodel.ReviewTopicsViewModel
@@ -120,6 +122,40 @@ class SpacedReviewViewModelTest {
 
             restored.onAction(ReviewTopicsAction.QueryChanged("xyz😀"))
             assertTrue(restored.state.value.matchingTopics.isEmpty())
+        } finally {
+            Dispatchers.resetMain()
+        }
+    }
+
+    @Test
+    fun topicCatalogRestoresTheOpenCategoryAndSearchCanFindNewTopics() = runTest {
+        Dispatchers.setMain(UnconfinedTestDispatcher(testScheduler))
+        try {
+            val topics = listOf(
+                GrammarTopic("acentuacao", "Acentuação"),
+                GrammarTopic("crase", "Crase"),
+                GrammarTopic("novo-topico", "Assunto novo"),
+            )
+            val repository = FakeSpacedReviewRepository(
+                dueItems = emptyList(),
+                topicSessions = topics.map { TopicReviewSession(it, emptyList()) },
+            )
+            val savedState = SavedStateHandle()
+            val viewModel = ReviewTopicsViewModel(repository, savedState)
+            assertEquals(ReviewCategory.OTHER, viewModel.state.value.topics.single { it.id == "novo-topico" }.category)
+
+            viewModel.onAction(ReviewTopicsAction.ToggleCategory(ReviewCategory.SPELLING))
+            viewModel.onAction(ReviewTopicsAction.ToggleCategory(ReviewCategory.AGREEMENT_AND_GOVERNMENT))
+            viewModel.onAction(ReviewTopicsAction.QueryChanged("novo"))
+
+            val restored = ReviewTopicsViewModel(repository, savedState)
+            assertEquals(ReviewCategory.AGREEMENT_AND_GOVERNMENT, restored.state.value.expandedCategory)
+            assertEquals(listOf("novo-topico"), restored.state.value.matchingTopics.map { it.id })
+
+            restored.onAction(ReviewTopicsAction.QueryChanged(""))
+            assertEquals(ReviewCategory.AGREEMENT_AND_GOVERNMENT, restored.state.value.expandedCategory)
+            restored.onAction(ReviewTopicsAction.ToggleCategory(ReviewCategory.AGREEMENT_AND_GOVERNMENT))
+            assertEquals(null, ReviewTopicsViewModel(repository, savedState).state.value.expandedCategory)
         } finally {
             Dispatchers.resetMain()
         }

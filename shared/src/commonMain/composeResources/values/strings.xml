@@ -94,10 +94,33 @@
     <string name="action_next_review_question">Próxima questão</string>
     <string name="action_finish_review_session">Concluir sessão</string>
     <string name="review_queue_title">Revisões de hoje</string>
-    <string name="review_topics_heading">Escolher assunto</string>
+    <string name="review_topics_heading">Praticar por assunto</string>
     <string name="review_topics_search">Buscar assunto</string>
     <string name="review_topics_empty">Nenhum assunto disponível para revisão.</string>
     <string name="review_topics_no_match">Nenhum assunto encontrado.</string>
+    <string name="review_start_today">Começar revisão</string>
+    <string name="review_open_queue">Ver fila</string>
+    <string name="review_back_to_catalog">Voltar para Revisar</string>
+    <string name="review_today_clear">Você está em dia</string>
+    <string name="review_today_unavailable">Não foi possível consultar a fila.</string>
+    <string name="review_category_spelling">Ortografia e acentuação</string>
+    <string name="review_category_word_classes">Classes de palavras</string>
+    <string name="review_category_syntax">Sintaxe</string>
+    <string name="review_category_agreement">Concordância e regência</string>
+    <string name="review_category_punctuation">Pontuação</string>
+    <string name="review_category_writing">Texto e redação</string>
+    <string name="review_category_other">Outros assuntos</string>
+    <string name="review_category_expanded">Expandida</string>
+    <string name="review_category_collapsed">Recolhida</string>
+    <string name="review_clear_search">Limpar busca</string>
+    <plurals name="review_pending_questions">
+        <item quantity="one">%1$d questão pendente</item>
+        <item quantity="other">%1$d questões pendentes</item>
+    </plurals>
+    <plurals name="review_category_topics">
+        <item quantity="one">%1$d assunto</item>
+        <item quantity="other">%1$d assuntos</item>
+    </plurals>
     <string name="review_topic_session_complete">Sessão concluída. Você acertou %1$d de %2$d.</string>
     <string name="action_back_to_review_topics">Voltar aos assuntos</string>
     <string name="action_back_to_scheduled_reviews">Voltar às revisões de hoje</string>

@@ -53,6 +53,7 @@ import gramap.shared.generated.resources.action_back_to_scheduled_reviews
 import gramap.shared.generated.resources.review_topic_session_complete
 import gramap.shared.generated.resources.review_due_count
 import gramap.shared.generated.resources.review_empty
+import gramap.shared.generated.resources.review_back_to_catalog
 import gramap.shared.generated.resources.review_empty_session
 import gramap.shared.generated.resources.review_item_due
 import gramap.shared.generated.resources.review_queue_title
@@ -181,9 +182,10 @@ fun SpacedReviewSessionRoot(
     topicId: String?,
     onBack: () -> Unit,
     viewModel: SpacedReviewSessionViewModel = koinViewModel { parametersOf(topicId) },
+    fromCatalog: Boolean = false,
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
-    SpacedReviewSessionScreen(state = state, onAction = viewModel::onAction, onBack = onBack)
+    SpacedReviewSessionScreen(state = state, onAction = viewModel::onAction, onBack = onBack, fromCatalog = fromCatalog)
 }
 
 @Composable
@@ -192,7 +194,9 @@ fun SpacedReviewSessionScreen(
     onAction: (SpacedReviewSessionAction) -> Unit,
     onBack: () -> Unit,
     modifier: Modifier = Modifier,
+    fromCatalog: Boolean = false,
 ) {
+    val scheduledBackLabel = if (fromCatalog) Res.string.review_back_to_catalog else Res.string.action_back_to_scheduled_reviews
     Scaffold(
         modifier = modifier.fillMaxSize(),
         topBar = { GramapTopBar(state.topicName ?: stringResource(Res.string.review_session_title), onBack) },
@@ -216,7 +220,7 @@ fun SpacedReviewSessionScreen(
 
             state.isComplete && state.items.isEmpty() -> CenteredReviewMessage(
                 message = stringResource(Res.string.review_empty_session),
-                backLabel = stringResource(Res.string.action_back_to_scheduled_reviews),
+                backLabel = stringResource(scheduledBackLabel),
                 padding = padding,
                 onBack = onBack,
             )
@@ -228,7 +232,7 @@ fun SpacedReviewSessionScreen(
                     stringResource(Res.string.review_topic_session_complete, state.correctCount, state.items.size)
                 },
                 backLabel = stringResource(
-                    if (state.topicName == null) Res.string.action_back_to_scheduled_reviews
+                    if (state.topicName == null) scheduledBackLabel
                     else Res.string.action_back_to_review_topics,
                 ),
                 padding = padding,

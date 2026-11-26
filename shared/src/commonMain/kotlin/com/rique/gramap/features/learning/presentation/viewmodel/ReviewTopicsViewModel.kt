@@ -6,19 +6,24 @@ import androidx.lifecycle.viewModelScope
 import com.rique.gramap.core.domain.Result
 import com.rique.gramap.features.learning.domain.model.LearningError
 import com.rique.gramap.features.learning.domain.repository.SpacedReviewRepository
+import com.rique.gramap.features.learning.presentation.model.ReviewCategory
+import com.rique.gramap.features.learning.presentation.model.reviewCategoryFor
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
-data class ReviewTopicUi(val id: String, val name: String)
+internal data class ReviewTopicUi(val id: String, val name: String, val category: ReviewCategory)
 
-data class ReviewTopicsState(
+internal data class ReviewTopicsState(
     val isLoading: Boolean = true,
     val query: String = "",
     val topics: List<ReviewTopicUi> = emptyList(),
     val error: LearningError? = null,
+    val expandedCategory: ReviewCategory? = null,
 ) {
+    val isSearching: Boolean get() = query.isNotBlank()
+
     val matchingTopics: List<ReviewTopicUi>
         get() {
             val term = query.trim().searchKey()
@@ -26,16 +31,22 @@ data class ReviewTopicsState(
         }
 }
 
-sealed interface ReviewTopicsAction {
+internal sealed interface ReviewTopicsAction {
     data class QueryChanged(val query: String) : ReviewTopicsAction
+    data class ToggleCategory(val category: ReviewCategory) : ReviewTopicsAction
     data object RetryLoad : ReviewTopicsAction
 }
 
-class ReviewTopicsViewModel(
+internal class ReviewTopicsViewModel(
     private val repository: SpacedReviewRepository,
     private val savedStateHandle: SavedStateHandle,
 ) : ViewModel() {
-    private val _state = MutableStateFlow(ReviewTopicsState(query = savedStateHandle[QUERY] ?: ""))
+    private val _state = MutableStateFlow(
+        ReviewTopicsState(
+            query = savedStateHandle[QUERY] ?: "",
+            expandedCategory = ReviewCategory.entries.firstOrNull { it.name == savedStateHandle.get<String>(CATEGORY) },
+        ),
+    )
     val state = _state.asStateFlow()
 
     init {
@@ -48,6 +59,11 @@ class ReviewTopicsViewModel(
                 savedStateHandle[QUERY] = action.query
                 _state.update { it.copy(query = action.query) }
             }
+            is ReviewTopicsAction.ToggleCategory -> {
+                val expandedCategory = action.category.takeUnless { it == _state.value.expandedCategory }
+                savedStateHandle[CATEGORY] = expandedCategory?.name
+                _state.update { it.copy(expandedCategory = expandedCategory) }
+            }
             ReviewTopicsAction.RetryLoad -> load()
         }
     }
@@ -58,7 +74,7 @@ class ReviewTopicsViewModel(
             when (val result = repository.getReviewTopics()) {
                 is Result.Success -> {
                     val topics = result.data.sortedBy { it.name.searchKey() }
-                        .map { ReviewTopicUi(it.id, it.name) }
+                        .map { ReviewTopicUi(it.id, it.name, reviewCategoryFor(it.id)) }
                     _state.update { it.copy(isLoading = false, topics = topics) }
                 }
                 is Result.Failure -> _state.update { it.copy(isLoading = false, error = result.error) }
@@ -68,6 +84,7 @@ class ReviewTopicsViewModel(
 
     private companion object {
         const val QUERY = "reviewTopicQuery"
+        const val CATEGORY = "reviewExpandedCategory"
     }
 }
 

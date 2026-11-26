@@ -25,7 +25,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.material3.Card
+import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -65,7 +65,6 @@ import gramap.shared.generated.resources.action_text_correction
 import gramap.shared.generated.resources.action_save_name
 import gramap.shared.generated.resources.action_start_learning
 import gramap.shared.generated.resources.app_title
-import gramap.shared.generated.resources.action_open_stage_map
 import gramap.shared.generated.resources.home_profile_title
 import gramap.shared.generated.resources.home_learning_title
 import gramap.shared.generated.resources.home_tools_title
@@ -172,6 +171,15 @@ fun LearningHomeScreen(
                         xpTotal = state.xpTotal,
                     )
                 }
+                state.continueLessonId?.let { lessonId ->
+                    item {
+                        GramapButton(
+                            onClick = { onOpenLesson(lessonId) },
+                            modifier = Modifier.fillMaxWidth(),
+                            label = stringResource(Res.string.action_continue_learning),
+                        )
+                    }
+                }
                 item {
                     HomeShortcut(
                         label = stringResource(Res.string.action_open_review),
@@ -179,76 +187,20 @@ fun LearningHomeScreen(
                         onClick = onOpenReview,
                     )
                 }
-                if (worlds.isNotEmpty()) {
-                    item {
-                        Text(
-                            stringResource(Res.string.home_learning_title),
-                            modifier = Modifier.semantics { heading() },
-                            style = MaterialTheme.typography.titleLarge,
-                        )
-                    }
+                item {
+                    Text(
+                        stringResource(Res.string.home_learning_title),
+                        modifier = Modifier.padding(top = 8.dp).semantics { heading() },
+                        style = MaterialTheme.typography.titleLarge,
+                    )
                 }
-                worlds.forEachIndexed { index, world ->
-                    item(key = world.id) {
-                        Card(
-                            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer),
-                        ) {
-                            Column(
-                                Modifier.fillMaxWidth().padding(16.dp),
-                                verticalArrangement = Arrangement.spacedBy(12.dp),
-                            ) {
-                                Row(
-                                    horizontalArrangement = Arrangement.spacedBy(12.dp),
-                                    verticalAlignment = Alignment.CenterVertically,
-                                ) {
-                                    HomeIcon(Icons.AutoMirrored.Outlined.MenuBook)
-                                    Column(Modifier.weight(1f)) {
-                                        Text(world.title, style = MaterialTheme.typography.titleLarge)
-                                        Text(world.theme, style = MaterialTheme.typography.bodyMedium)
-                                    }
-                                }
-                                if (world.totalPhases > 0) {
-                                    LinearProgressIndicator(
-                                        progress = { world.completedPhases.toFloat() / world.totalPhases },
-                                        modifier = Modifier.fillMaxWidth(),
-                                        trackColor = MaterialTheme.colorScheme.surfaceContainerLowest,
-                                    )
-                                    Text(
-                                        stringResource(Res.string.stage_world_progress, world.completedPhases, world.totalPhases),
-                                        style = MaterialTheme.typography.labelMedium,
-                                    )
-                                }
-                                val continueLessonId = state.continueLessonId.takeIf { index == 0 }
-                                if (continueLessonId != null) {
-                                    GramapButton(
-                                        onClick = { onOpenLesson(continueLessonId) },
-                                        modifier = Modifier.fillMaxWidth(),
-                                        label = stringResource(Res.string.action_continue_learning),
-                                    )
-                                    TextButton(
-                                        onClick = { onOpenMap(world.id) },
-                                        modifier = Modifier.align(Alignment.CenterHorizontally),
-                                    ) {
-                                        Text(stringResource(Res.string.action_open_stage_map))
-                                    }
-                                } else {
-                                    if (world.isPilot && world.totalPhases > 0 && world.completedPhases == world.totalPhases) {
-                                        Text(stringResource(Res.string.pilot_complete), style = MaterialTheme.typography.bodyMedium)
-                                    }
-                                    GramapButton(
-                                        onClick = { onOpenMap(world.id) },
-                                        modifier = Modifier.fillMaxWidth(),
-                                        label = stringResource(Res.string.action_open_stage_map),
-                                    )
-                                }
-                            }
-                        }
-                    }
+                items(worlds, key = { it.id }) { world ->
+                    WorldCard(world = world, onClick = { onOpenMap(world.id) })
                 }
                 item {
                     Text(
                         stringResource(Res.string.home_tools_title),
-                        modifier = Modifier.padding(top = 4.dp).semantics { heading() },
+                        modifier = Modifier.padding(top = 8.dp).semantics { heading() },
                         style = MaterialTheme.typography.titleLarge,
                     )
                 }
@@ -286,6 +238,56 @@ fun LearningHomeScreen(
                 state.error?.let { error ->
                     item { Text(learningErrorText(error), color = MaterialTheme.colorScheme.error) }
                 }
+            }
+        }
+    }
+}
+
+@Composable
+private fun WorldCard(
+    world: WorldProgressUi,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val colors = MaterialTheme.colorScheme
+    OutlinedCard(
+        onClick = onClick,
+        modifier = modifier.fillMaxWidth(),
+        shape = MaterialTheme.shapes.large,
+        colors = CardDefaults.outlinedCardColors(containerColor = colors.surfaceContainerLowest),
+    ) {
+        Column(Modifier.fillMaxWidth().padding(14.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            Row(
+                horizontalArrangement = Arrangement.spacedBy(12.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                HomeIcon(Icons.AutoMirrored.Outlined.MenuBook)
+                Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                    Text(world.title, style = MaterialTheme.typography.titleMedium)
+                    Text(world.theme, color = colors.onSurfaceVariant, style = MaterialTheme.typography.bodyMedium)
+                }
+                Icon(
+                    Icons.AutoMirrored.Outlined.ArrowForward,
+                    contentDescription = null,
+                    tint = colors.primary,
+                    modifier = Modifier.size(20.dp),
+                )
+            }
+            if (world.totalPhases > 0) {
+                LinearProgressIndicator(
+                    progress = { world.completedPhases.toFloat() / world.totalPhases },
+                    modifier = Modifier.fillMaxWidth(),
+                    trackColor = colors.surfaceContainerHigh,
+                )
+                Text(
+                    text = if (world.isPilot && world.completedPhases == world.totalPhases) {
+                        stringResource(Res.string.pilot_complete)
+                    } else {
+                        stringResource(Res.string.stage_world_progress, world.completedPhases, world.totalPhases)
+                    },
+                    color = colors.onSurfaceVariant,
+                    style = MaterialTheme.typography.labelMedium,
+                )
             }
         }
     }
@@ -352,15 +354,22 @@ private fun HomeGreeting(
     xpTotal: Long,
     modifier: Modifier = Modifier,
 ) {
-    Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        Text(
-            stringResource(Res.string.profile_welcome, displayName),
-            modifier = Modifier.semantics { heading() },
-            style = MaterialTheme.typography.headlineMedium,
-        )
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            ProfileMetric(stringResource(Res.string.profile_level, level), Modifier.weight(1f))
-            ProfileMetric(stringResource(Res.string.profile_xp, xpTotal), Modifier.weight(1f))
+    Surface(
+        modifier = modifier.fillMaxWidth(),
+        shape = MaterialTheme.shapes.large,
+        color = MaterialTheme.colorScheme.secondaryContainer,
+        contentColor = MaterialTheme.colorScheme.onSecondaryContainer,
+    ) {
+        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            Text(
+                stringResource(Res.string.profile_welcome, displayName),
+                modifier = Modifier.semantics { heading() },
+                style = MaterialTheme.typography.headlineMedium,
+            )
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                ProfileMetric(stringResource(Res.string.profile_level, level), Modifier.weight(1f))
+                ProfileMetric(stringResource(Res.string.profile_xp, xpTotal), Modifier.weight(1f))
+            }
         }
     }
 }
@@ -373,7 +382,7 @@ private fun ProfileMetric(label: String, modifier: Modifier = Modifier) {
         color = MaterialTheme.colorScheme.surfaceContainerLowest,
         border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
     ) {
-        Text(label, Modifier.padding(12.dp), style = MaterialTheme.typography.titleMedium, textAlign = TextAlign.Center)
+        Text(label, Modifier.padding(8.dp), style = MaterialTheme.typography.labelLarge, textAlign = TextAlign.Center)
     }
 }
 
@@ -449,11 +458,43 @@ private fun HomeIcon(icon: ImageVector, modifier: Modifier = Modifier) {
 private fun LearningHomePreview() {
     GramapTheme {
         LearningHomeScreen(
-            state = LearningHomeState(isLoading = false, isProfileStarted = true, displayName = "Lucas", xpTotal = 120, continueLessonId = "sample"),
+            state = LearningHomeState(
+                isLoading = false,
+                isProfileStarted = true,
+                displayName = "Lucas",
+                xpTotal = 120,
+                continueLessonId = "sample",
+                worlds = listOf(
+                    WorldProgressUi(FOUNDATION_WORLD_ID, "O Alicerce", "Fonética e ortografia", 4, 9, isPilot = false),
+                    WorldProgressUi("o-imperio-das-palavras", "O Império das Palavras", "Classes de palavras", 0, 10, isPilot = false),
+                ),
+            ),
             onAction = {},
             onOpenLesson = {},
             onOpenReview = {},
             onOpenTextCorrection = {},
+        )
+    }
+}
+
+@Preview(name = "Piloto concluído", widthDp = 320)
+@Composable
+private fun CompletedPilotCardPreview() {
+    GramapTheme {
+        WorldCard(
+            world = WorldProgressUi(FOUNDATION_WORLD_ID, "O Alicerce", "Fonética e ortografia", 3, 3, isPilot = true),
+            onClick = {},
+        )
+    }
+}
+
+@Preview(name = "Mundo sem fases", widthDp = 320)
+@Composable
+private fun WorldWithoutPhasesCardPreview() {
+    GramapTheme {
+        WorldCard(
+            world = WorldProgressUi(FOUNDATION_WORLD_ID, "O Alicerce", "Fonética e ortografia", 0, 0, isPilot = true),
+            onClick = {},
         )
     }
 }

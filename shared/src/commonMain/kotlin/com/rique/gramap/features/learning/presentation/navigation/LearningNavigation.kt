@@ -31,7 +31,7 @@ data object ReviewTopicsRoute
 data object SpacedReviewQueueRoute
 
 @Serializable
-data class SpacedReviewSessionRoute(val topicId: String? = null)
+data class SpacedReviewSessionRoute(val topicId: String? = null, val fromCatalog: Boolean = false)
 
 @Serializable
 data object TextCorrectionRoute
@@ -81,6 +81,9 @@ fun NavGraphBuilder.learningGraph(navController: NavController) {
             onOpenScheduledReviews = {
                 navController.navigate(SpacedReviewQueueRoute) { launchSingleTop = true }
             },
+            onStartScheduledReview = {
+                navController.navigate(SpacedReviewSessionRoute(fromCatalog = true)) { launchSingleTop = true }
+            },
             onSelectTopic = { topicId ->
                 navController.navigate(SpacedReviewSessionRoute(topicId)) { launchSingleTop = true }
             },
@@ -96,7 +99,11 @@ fun NavGraphBuilder.learningGraph(navController: NavController) {
     }
     composable<SpacedReviewSessionRoute> { backStackEntry ->
         val route = backStackEntry.toRoute<SpacedReviewSessionRoute>()
-        SpacedReviewSessionRoot(topicId = route.topicId, onBack = { navController.navigateUp() })
+        SpacedReviewSessionRoot(
+            topicId = route.topicId,
+            onBack = { navController.navigateUp() },
+            fromCatalog = route.fromCatalog,
+        )
     }
     composable<TextCorrectionRoute> {
         TextCorrectionRoot(onBack = { navController.navigateUp() })
