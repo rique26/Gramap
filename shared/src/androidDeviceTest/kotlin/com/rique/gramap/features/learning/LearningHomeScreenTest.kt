@@ -18,7 +18,7 @@ import com.rique.gramap.features.learning.domain.model.LessonAvailability
 import com.rique.gramap.features.learning.presentation.screens.LearningHomeScreen
 import com.rique.gramap.features.learning.presentation.viewmodel.LearningHomeAction
 import com.rique.gramap.features.learning.presentation.viewmodel.LearningHomeState
-import com.rique.gramap.features.learning.presentation.viewmodel.LessonStageUi
+import com.rique.gramap.features.learning.presentation.model.LessonStageUi
 import kotlin.test.Test
 import kotlin.test.assertEquals
 
@@ -83,9 +83,9 @@ class LearningHomeScreenTest {
 
     @OptIn(ExperimentalTestApi::class)
     @Test
-    fun homeContinueShortcutOpensMap() = runComposeUiTest {
+    fun homeContinueShortcutOpensTheSavedLesson() = runComposeUiTest {
         val lessons = PilotCatalog.content.lessons
-        var openedMap = false
+        var openedLessonId: String? = null
         val state = LearningHomeState(
             isLoading = false,
             isProfileStarted = true,
@@ -108,17 +108,16 @@ class LearningHomeScreenTest {
                 LearningHomeScreen(
                     state = state,
                     onAction = {},
-                    onOpenLesson = {},
+                    onOpenLesson = { openedLessonId = it },
                     onOpenReview = {},
                     onOpenTextCorrection = {},
-                    onOpenMap = { openedMap = true },
                 )
             }
         }
 
         onNode(hasScrollAction()).performScrollToNode(hasText("Continuar"))
         onNodeWithText("Continuar").performClick()
-        assertEquals(true, openedMap)
+        assertEquals(lessons.first().id, openedLessonId)
     }
 
     @OptIn(ExperimentalTestApi::class)

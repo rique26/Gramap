@@ -6,22 +6,16 @@ import com.rique.gramap.core.domain.Result
 import com.rique.gramap.features.learning.domain.model.LearningError
 import com.rique.gramap.features.learning.domain.model.LearningHome
 import com.rique.gramap.features.learning.domain.model.LessonAvailability
-import com.rique.gramap.features.learning.domain.model.LessonStage
 import com.rique.gramap.features.learning.domain.repository.LearningRepository
+import com.rique.gramap.features.learning.presentation.model.LessonStageUi
+import com.rique.gramap.features.learning.presentation.model.WorldProgressUi
+import com.rique.gramap.features.learning.presentation.model.toProgressUi
+import com.rique.gramap.features.learning.presentation.model.toUi
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-
-data class LessonStageUi(
-    val id: String,
-    val title: String,
-    val theme: String,
-    val availability: LessonAvailability,
-    val correctAnswers: Int,
-    val answeredQuestions: Int,
-    val totalQuestions: Int,
-)
 
 data class LearningHomeState(
     val isLoading: Boolean = true,
@@ -31,6 +25,7 @@ data class LearningHomeState(
     val level: Int = 1,
     val xpTotal: Long = 0,
     val stages: List<LessonStageUi> = emptyList(),
+    val worlds: List<WorldProgressUi> = emptyList(),
     val continueLessonId: String? = null,
     val blockedMessage: String? = null,
     val error: LearningError? = null,
@@ -50,6 +45,7 @@ class LearningHomeViewModel(
 ) : ViewModel() {
     private val _state = MutableStateFlow(LearningHomeState())
     val state = _state.asStateFlow()
+    private var loadJob: Job? = null
 
     init {
         loadHome()
@@ -67,7 +63,8 @@ class LearningHomeViewModel(
     }
 
     private fun loadHome() {
-        viewModelScope.launch {
+        if (loadJob?.isActive == true) return
+        loadJob = viewModelScope.launch {
             _state.update { it.copy(isLoading = true, error = null) }
             when (val result = repository.getHome()) {
                 is Result.Success -> _state.update { result.data.toState() }
@@ -113,17 +110,9 @@ class LearningHomeViewModel(
             level = profile?.level ?: 1,
             xpTotal = profile?.xpTotal ?: 0,
             stages = stages.map { it.toUi() },
+            worlds = worlds.map { it.toProgressUi() },
             continueLessonId = continueLessonId,
         )
     }
 
-    private fun LessonStage.toUi() = LessonStageUi(
-        id = lesson.id,
-        title = lesson.title,
-        theme = lesson.theme,
-        availability = availability,
-        correctAnswers = correctAnswers,
-        answeredQuestions = answeredQuestions,
-        totalQuestions = lesson.questions.size,
-    )
 }

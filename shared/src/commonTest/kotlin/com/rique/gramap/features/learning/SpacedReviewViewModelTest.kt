@@ -1,6 +1,11 @@
 package com.rique.gramap.features.learning
 
+import androidx.lifecycle.SavedStateHandle
 import com.rique.gramap.features.learning.data.catalog.PilotCatalog
+import com.rique.gramap.features.learning.domain.model.TopicReviewSession
+import com.rique.gramap.features.learning.presentation.viewmodel.ReviewQuestionKey
+import com.rique.gramap.features.learning.presentation.viewmodel.ReviewTopicsAction
+import com.rique.gramap.features.learning.presentation.viewmodel.ReviewTopicsViewModel
 import com.rique.gramap.features.learning.domain.model.SpacedReviewItem
 import com.rique.gramap.features.learning.presentation.viewmodel.SpacedReviewQueueViewModel
 import com.rique.gramap.features.learning.presentation.viewmodel.SpacedReviewSessionAction
@@ -11,6 +16,9 @@ import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.runTest
 import kotlinx.coroutines.test.setMain
+import kotlinx.datetime.LocalDate
+import kotlinx.datetime.TimeZone
+import kotlinx.datetime.atStartOfDayIn
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
@@ -30,11 +38,11 @@ class SpacedReviewViewModelTest {
 
             assertEquals(12, queue.state.value.dueCount)
             assertEquals((0L until 12L).toList(), queue.state.value.items.map { it.id })
-            assertEquals((0L until 10L).toList(), session.state.value.items.map { it.id })
+            assertEquals((0L until 10L).toList(), session.state.value.items.map { (it.key as ReviewQuestionKey.Scheduled).itemId })
 
             repeat(10) {
                 val current = session.state.value.currentItem!!
-                val correctIndex = repository.dueItems.first { it.id == current.id }.question.correctOptionIndex
+                val correctIndex = repository.dueItems.first { it.id == (current.key as ReviewQuestionKey.Scheduled).itemId }.question.correctOptionIndex
                 session.onAction(SpacedReviewSessionAction.SelectOption(correctIndex))
                 session.onAction(SpacedReviewSessionAction.ConfirmAnswer)
                 assertTrue(session.state.value.feedback?.isCorrect == true)
@@ -68,6 +76,81 @@ class SpacedReviewViewModelTest {
             assertEquals(wrongIndex, viewModel.state.value.selectedOptionIndex)
             viewModel.onAction(SpacedReviewSessionAction.Continue)
             assertTrue(viewModel.state.value.isComplete)
+        } finally {
+            Dispatchers.resetMain()
+        }
+    }
+
+    @Test
+    fun openingQueueWithoutDueItemsShowsNextDateWithoutStartingAReview() = runTest {
+        Dispatchers.setMain(UnconfinedTestDispatcher(testScheduler))
+        try {
+            val date = LocalDate(2026, 11, 27)
+            val dueAt = date.atStartOfDayIn(TimeZone.currentSystemDefault()).toEpochMilliseconds()
+            val repository = FakeSpacedReviewRepository(emptyList(), dueAt)
+            val queue = SpacedReviewQueueViewModel(repository)
+
+            assertFalse(queue.state.value.isLoading)
+            assertEquals(0, queue.state.value.dueCount)
+            assertEquals(date, queue.state.value.nextDueDate)
+            assertTrue(repository.submittedItemIds.isEmpty())
+        } finally {
+            Dispatchers.resetMain()
+        }
+    }
+
+    @Test
+    fun topicSearchIgnoresCaseAndAccentAndRestoresTheQuery() = runTest {
+        Dispatchers.setMain(UnconfinedTestDispatcher(testScheduler))
+        try {
+            val catalog = PilotCatalog.content
+            val sessions = catalog.topics.map { topic ->
+                TopicReviewSession(topic, catalog.reviewQuestions.filter { it.topicId == topic.id })
+            }
+            val repository = FakeSpacedReviewRepository(emptyList(), topicSessions = sessions)
+            val savedState = SavedStateHandle()
+            val viewModel = ReviewTopicsViewModel(repository, savedState)
+
+            for (term in listOf("  ACENTUACAO  ", "acentuação")) {
+                viewModel.onAction(ReviewTopicsAction.QueryChanged(term))
+                assertEquals(listOf("acentuacao"), viewModel.state.value.matchingTopics.map { it.id })
+            }
+            val restored = ReviewTopicsViewModel(repository, savedState)
+            assertEquals(listOf("acentuacao"), restored.state.value.matchingTopics.map { it.id })
+
+            restored.onAction(ReviewTopicsAction.QueryChanged("xyz😀"))
+            assertTrue(restored.state.value.matchingTopics.isEmpty())
+        } finally {
+            Dispatchers.resetMain()
+        }
+    }
+
+    @Test
+    fun topicSessionFinishesWithoutDueItemsAndCountsEachConfirmationOnce() = runTest {
+        Dispatchers.setMain(UnconfinedTestDispatcher(testScheduler))
+        try {
+            val topic = PilotCatalog.content.topics.first { it.id == "crase" }
+            val source = PilotCatalog.content.reviewQuestions.first { it.topicId == topic.id }
+            val questions = listOf(source, source.copy(id = "second"))
+            val repository = FakeSpacedReviewRepository(
+                emptyList(),
+                topicSessions = listOf(TopicReviewSession(topic, questions)),
+            )
+            val viewModel = SpacedReviewSessionViewModel(repository, topicId = topic.id)
+            assertEquals(topic.name, viewModel.state.value.topicName)
+            val wrong = (source.correctOptionIndex + 1) % source.options.size
+            for (index in listOf(wrong, source.correctOptionIndex)) {
+                viewModel.onAction(SpacedReviewSessionAction.SelectOption(index))
+                viewModel.onAction(SpacedReviewSessionAction.ConfirmAnswer)
+                viewModel.onAction(SpacedReviewSessionAction.ConfirmAnswer)
+                assertEquals(source.explanation, viewModel.state.value.feedback?.explanation)
+                viewModel.onAction(SpacedReviewSessionAction.Continue)
+            }
+
+            assertTrue(viewModel.state.value.isComplete)
+            assertEquals(1, viewModel.state.value.correctCount)
+            assertEquals(questions.map { it.id }, repository.submittedTopicQuestionIds)
+            assertTrue(repository.submittedItemIds.isEmpty())
         } finally {
             Dispatchers.resetMain()
         }

@@ -1,12 +1,15 @@
 package com.rique.gramap.features.learning
 
 import com.rique.gramap.core.domain.Result
+import com.rique.gramap.core.domain.map
 import com.rique.gramap.features.learning.data.catalog.PilotCatalog
 import com.rique.gramap.features.learning.domain.model.CatalogQuestion
 import com.rique.gramap.features.learning.domain.model.ErrorHuntExercise
 import com.rique.gramap.features.learning.domain.model.LessonAnswer
 import com.rique.gramap.features.learning.domain.model.LessonExercise
+import com.rique.gramap.features.learning.domain.model.LessonIntroduction
 import com.rique.gramap.features.learning.domain.model.PhraseBuildingExercise
+import com.rique.gramap.features.learning.domain.repository.LearningRepository
 import com.rique.gramap.features.learning.presentation.viewmodel.LessonPracticeAction
 import com.rique.gramap.features.learning.presentation.viewmodel.LessonPracticeViewModel
 import kotlinx.coroutines.Dispatchers
@@ -26,6 +29,42 @@ import kotlin.test.assertTrue
  */
 @OptIn(ExperimentalCoroutinesApi::class)
 class LessonPracticeViewModelTest {
+    @Test
+    fun consultationKeepsTheFeedbackAndResumingSkipsTheIntroduction() = runTest {
+        Dispatchers.setMain(UnconfinedTestDispatcher(testScheduler))
+        try {
+            val store = startedRepository()
+            val lesson = PilotCatalog.content.lessons.first()
+            val repository = object : LearningRepository by store {
+                override suspend fun openLesson(lessonId: String) = store.openLesson(lessonId).map { session ->
+                    session.copy(lesson = session.lesson.copy(
+                        introduction = LessonIntroduction("Objetivo e teoria de teste", "Exemplo de teste"),
+                    ))
+                }
+            }
+            val viewModel = LessonPracticeViewModel(repository, lesson.id)
+            assertTrue(viewModel.state.value.showingIntroduction)
+
+            viewModel.onAction(LessonPracticeAction.ShowPractice)
+            val question = lesson.questions.first() as CatalogQuestion
+            viewModel.onAction(LessonPracticeAction.SelectOption(question.correctOptionIndex))
+            viewModel.onAction(LessonPracticeAction.ConfirmAnswer)
+            val feedback = viewModel.state.value.feedback
+            assertTrue(feedback?.isCorrect == true)
+
+            viewModel.onAction(LessonPracticeAction.ShowIntroduction)
+            viewModel.onAction(LessonPracticeAction.Continue)
+            assertEquals(0, viewModel.state.value.questionIndex)
+            assertEquals(feedback, viewModel.state.value.feedback)
+
+            val resumed = LessonPracticeViewModel(repository, lesson.id)
+            assertFalse(resumed.state.value.showingIntroduction)
+            assertEquals(1, resumed.state.value.questionIndex)
+        } finally {
+            Dispatchers.resetMain()
+        }
+    }
+
     @Test
     fun selectionMustBeConfirmedAndCannotChangeAfterFeedback() = runTest {
         Dispatchers.setMain(UnconfinedTestDispatcher(testScheduler))
@@ -229,7 +268,7 @@ class LessonPracticeViewModelTest {
 
     private fun finishWithAllCorrectAnswers(
         viewModel: LessonPracticeViewModel,
-        lesson: com.rique.gramap.features.learning.domain.model.PilotLesson,
+        lesson: com.rique.gramap.features.learning.domain.model.CurriculumLesson,
     ) {
         repeat(lesson.questions.size) {
             if (viewModel.state.value.result == null) {

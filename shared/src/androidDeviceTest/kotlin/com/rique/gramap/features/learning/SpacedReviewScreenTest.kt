@@ -11,6 +11,8 @@ import androidx.compose.ui.test.v2.runComposeUiTest
 import com.rique.gramap.features.learning.data.catalog.PilotCatalog
 import com.rique.gramap.features.learning.presentation.screens.SpacedReviewQueueScreen
 import com.rique.gramap.features.learning.presentation.screens.SpacedReviewSessionScreen
+import com.rique.gramap.features.learning.presentation.viewmodel.ReviewQuestionKey
+import com.rique.gramap.features.learning.presentation.viewmodel.ReviewSessionItemUi
 import com.rique.gramap.features.learning.presentation.viewmodel.SpacedReviewFeedbackUi
 import com.rique.gramap.features.learning.presentation.viewmodel.SpacedReviewItemUi
 import com.rique.gramap.features.learning.presentation.viewmodel.SpacedReviewQueueState
@@ -27,6 +29,13 @@ class SpacedReviewScreenTest {
         prompt = question.prompt,
         options = question.options,
         dueAtEpochMillis = 1L,
+    )
+
+    private val sessionItem = ReviewSessionItemUi(
+        key = ReviewQuestionKey.Scheduled(item.id),
+        topicName = item.topicName,
+        prompt = item.prompt,
+        options = item.options,
     )
 
     @OptIn(ExperimentalTestApi::class)
@@ -76,7 +85,7 @@ class SpacedReviewScreenTest {
                 SpacedReviewSessionScreen(
                     state = SpacedReviewSessionState(
                         isLoading = false,
-                        items = listOf(item),
+                        items = listOf(sessionItem),
                         selectedOptionIndex = wrongIndex,
                         feedback = SpacedReviewFeedbackUi(
                             isCorrect = false,
@@ -106,7 +115,7 @@ class SpacedReviewScreenTest {
                 SpacedReviewSessionScreen(
                     state = SpacedReviewSessionState(
                         isLoading = false,
-                        items = listOf(item),
+                        items = listOf(sessionItem),
                         selectedOptionIndex = question.correctOptionIndex,
                         feedback = SpacedReviewFeedbackUi(
                             isCorrect = true,
@@ -133,7 +142,7 @@ class SpacedReviewScreenTest {
                 SpacedReviewSessionScreen(
                     state = SpacedReviewSessionState(
                         isLoading = false,
-                        items = listOf(item),
+                        items = listOf(sessionItem),
                         isComplete = true,
                     ),
                     onAction = {},

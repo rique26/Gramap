@@ -3,7 +3,7 @@ package com.rique.gramap.features.learning.data.catalog
 import com.rique.gramap.features.learning.domain.model.CatalogQuestion
 import com.rique.gramap.features.learning.domain.model.GrammarTopic
 import com.rique.gramap.features.learning.domain.model.LearningCatalog
-import com.rique.gramap.features.learning.domain.model.PilotLesson
+import com.rique.gramap.features.learning.domain.model.CurriculumLesson
 import com.rique.gramap.features.learning.domain.model.PhraseBuildingExercise
 import com.rique.gramap.features.learning.domain.model.PhrasePiece
 import com.rique.gramap.features.learning.domain.model.ErrorHuntExercise
@@ -12,13 +12,18 @@ import com.rique.gramap.features.learning.domain.model.ErrorHuntSpan
 /** Catálogo fixo e empacotado do piloto; nenhuma questão é gerada durante o uso. */
 object PilotCatalog {
     val content = LearningCatalog(
+        preferredReviewByTopic = mapOf(
+            "acentuacao" to "revisao-acentuacao-01",
+            "crase" to "revisao-crase-01",
+            "concordancia-verbal" to "revisao-concordancia-01",
+        ),
         topics = listOf(
             GrammarTopic(id = "acentuacao", name = "Acentuação gráfica"),
             GrammarTopic(id = "crase", name = "Crase"),
             GrammarTopic(id = "concordancia-verbal", name = "Concordância verbal"),
         ),
         lessons = listOf(
-            PilotLesson(
+            CurriculumLesson(
                 id = "alicerce-acentuacao",
                 title = "Acentuação gráfica",
                 theme = "O Alicerce",
@@ -70,7 +75,7 @@ object PilotCatalog {
                     ),
                 ),
             ),
-            PilotLesson(
+            CurriculumLesson(
                 id = "alicerce-crase",
                 title = "Crase em situações comuns",
                 theme = "O Alicerce",
@@ -126,7 +131,7 @@ object PilotCatalog {
                     ),
                 ),
             ),
-            PilotLesson(
+            CurriculumLesson(
                 id = "alicerce-concordancia-verbal",
                 title = "Concordância verbal",
                 theme = "O Alicerce",

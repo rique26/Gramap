@@ -10,7 +10,7 @@ import kotlinx.coroutines.IO
 
 fun createAppDatabase(builder: RoomDatabase.Builder<AppDatabase>): AppDatabase =
     builder
-        .addMigrations(AnswerPayloadMigration)
+        .addMigrations(AnswerPayloadMigration, AttemptContentMigration)
         .setDriver(BundledSQLiteDriver())
         .setQueryCoroutineContext(Dispatchers.IO)
         .build()
@@ -22,5 +22,20 @@ private object AnswerPayloadMigration : Migration(1, 2) {
         connection.execSQL("DROP TABLE answers")
         connection.execSQL("ALTER TABLE answers_v2 RENAME TO answers")
         connection.execSQL("CREATE UNIQUE INDEX index_answers_attemptId_questionId ON answers (attemptId, questionId)")
+    }
+}
+
+
+private object AttemptContentMigration : Migration(2, 3) {
+    override fun migrate(connection: SQLiteConnection) {
+        connection.execSQL(
+            "CREATE TABLE IF NOT EXISTS attempt_content (attemptId TEXT NOT NULL PRIMARY KEY, lessonId TEXT NOT NULL, lessonVersion INTEGER NOT NULL)",
+        )
+        connection.execSQL(
+            "INSERT INTO attempt_content SELECT DISTINCT attemptId, lessonId, 1 FROM answers",
+        )
+        connection.execSQL(
+            "INSERT OR IGNORE INTO attempt_content SELECT currentAttemptId, lessonId, 1 FROM lesson_progress WHERE currentAttemptId IS NOT NULL",
+        )
     }
 }

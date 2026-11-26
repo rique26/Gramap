@@ -2,10 +2,10 @@ package com.rique.gramap.features.learning.domain.model
 
 import com.rique.gramap.core.domain.Result
 
-/** Pure progression rules for the ordered content included in the pilot. */
+/** Progression over the ordered, published lesson IDs. */
 object LearningProgressionPolicy {
     fun stages(
-        lessons: List<PilotLesson>,
+        lessons: List<CurriculumLesson>,
         completedLessonIds: Set<String>,
         activeLessonId: String?,
         correctAnswersByLesson: Map<String, Int> = emptyMap(),
@@ -27,14 +27,36 @@ object LearningProgressionPolicy {
         }
     }
 
+    fun worldStages(worlds: List<CurriculumWorld>, stages: List<LessonStage>): List<WorldStage> {
+        val lessonsById = stages.associateBy { it.lesson.id }
+        var firstIncompletePhaseTitle: String? = null
+        return worlds.map { world ->
+            WorldStage(world, world.phases.map { phase ->
+                val lessons = phase.lessonIds.map(lessonsById::getValue)
+                val availability = when {
+                    lessons.all { it.availability == LessonAvailability.COMPLETED } -> LessonAvailability.COMPLETED
+                    lessons.any { it.availability == LessonAvailability.CURRENT } -> LessonAvailability.CURRENT
+                    else -> LessonAvailability.LOCKED
+                }
+                val blockingTitle = firstIncompletePhaseTitle.takeIf { availability == LessonAvailability.LOCKED }
+                if (availability != LessonAvailability.COMPLETED && firstIncompletePhaseTitle == null) {
+                    firstIncompletePhaseTitle = phase.title
+                }
+                PhaseStage(phase, lessons, availability, blockingTitle)
+            })
+        }
+    }
+
     fun continuationLessonId(stages: List<LessonStage>, activeLessonId: String?): String? =
         activeLessonId ?: stages.firstOrNull { it.availability == LessonAvailability.CURRENT }?.lesson?.id
 
-    fun canOpen(lessonId: String, stages: List<LessonStage>): Boolean =
-        stages.firstOrNull { it.lesson.id == lessonId }
-            ?.availability
-            ?.let { it != LessonAvailability.LOCKED }
-            ?: false
+    fun canOpen(lessonId: String, stages: List<LessonStage>, worlds: List<WorldStage> = emptyList()): Boolean {
+        val lesson = stages.firstOrNull { it.lesson.id == lessonId } ?: return false
+        if (lesson.availability == LessonAvailability.LOCKED) return false
+        val phase = worlds.asSequence().flatMap { it.phases.asSequence() }
+            .firstOrNull { lessonId in it.phase.lessonIds }
+        return phase?.availability != LessonAvailability.LOCKED
+    }
 
     fun levelForXp(xpTotal: Long): Int =
         (xpTotal.coerceAtLeast(0) / XP_PER_LEVEL + 1)

@@ -31,6 +31,15 @@ data class SpacedReviewItem(
     val consecutiveCorrect: Int,
 )
 
+data class TopicReviewSession(
+    val topic: GrammarTopic,
+    val questions: List<CatalogQuestion>,
+) {
+    companion object {
+        const val QUESTION_LIMIT = 5
+    }
+}
+
 data class SpacedReviewAnswerFeedback(
     val isCorrect: Boolean,
     val correctOptionIndex: Int,

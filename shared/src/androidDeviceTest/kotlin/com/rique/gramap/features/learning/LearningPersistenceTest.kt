@@ -10,13 +10,17 @@ import com.rique.gramap.core.data.local.database.entity.LessonProgressEntity
 import com.rique.gramap.core.domain.Result
 import com.rique.gramap.features.learning.data.EpochMillisClock
 import com.rique.gramap.features.learning.data.RoomLearningRepository
+import com.rique.gramap.features.learning.data.catalog.LocalCurriculumDataSource
 import com.rique.gramap.features.learning.data.catalog.PilotCatalog
 import com.rique.gramap.features.learning.domain.model.CatalogQuestion
 import com.rique.gramap.features.learning.domain.model.ErrorHuntExercise
 import com.rique.gramap.features.learning.domain.model.LessonAnswer
 import com.rique.gramap.features.learning.domain.model.LessonExercise
+import com.rique.gramap.features.learning.domain.model.LearningCatalog
 import com.rique.gramap.features.learning.domain.model.PhraseBuildingExercise
 import com.rique.gramap.features.learning.domain.model.LearningError
+import com.rique.gramap.features.learning.domain.model.SpacedReviewPolicy
+import kotlinx.datetime.TimeZone
 import kotlinx.coroutines.runBlocking
 import kotlin.random.Random
 import kotlin.test.Test
@@ -26,6 +30,54 @@ import kotlin.test.assertTrue
 
 /** Integração Room: resposta confirmada, perfil/XP, ocorrências e revisão sobrevivem à reabertura do banco. */
 class LearningPersistenceTest {
+    @Test
+    fun freshProfileCanReviewALockedTopicAndOnlyErrorsChangeItsSchedule() = runBlocking {
+        val context = ApplicationProvider.getApplicationContext<Context>()
+        val databaseName = "gramap-topic-review-${Random.nextLong().toULong()}.db"
+        val clock = MutableEpochMillisClock(1_735_689_600_000L)
+        val database = openDatabase(context, databaseName)
+        try {
+            val catalog = LocalCurriculumDataSource().load()
+            val repository = database.learningRepository(clock, catalog)
+            repository.startProfile(null).successOrThrow()
+            val topicId = "acentuacao"
+            val lockedLessonId = "alicerce-acentuacao"
+            assertEquals(Result.Failure(LearningError.LESSON_LOCKED), repository.openLesson(lockedLessonId))
+            assertTrue(repository.getDueReviewItems().successOrThrow().isEmpty())
+            assertTrue(repository.getReviewTopics().successOrThrow().any { it.id == topicId })
+
+            val legacySession = repository.getTopicReviewSession("crase").successOrThrow()
+            assertEquals("revisao-crase-01", legacySession.questions.single().id)
+            val session = repository.getTopicReviewSession(topicId).successOrThrow()
+            assertEquals(5, session.questions.size)
+            assertEquals(session.questions.size, session.questions.distinctBy { it.id }.size)
+            val question = session.questions.first()
+            val wrong = (question.correctOptionIndex + 1) % question.options.size
+            repeat(2) {
+                assertFalse(repository.submitTopicReviewAnswer(topicId, question.id, wrong).successOrThrow().isCorrect)
+            }
+            assertEquals(2L, database.learningErrorDao().countOccurrencesForTopic(topicId))
+            assertEquals(1L, database.learningErrorDao().countReviewItemsForTopic(topicId))
+            val dueAt = SpacedReviewPolicy.afterIncorrectAnswer(clock.value, TimeZone.currentSystemDefault()).dueAtEpochMillis
+            assertEquals(dueAt, repository.getNextReviewDueAt().successOrThrow())
+
+            clock.value += 1
+            assertTrue(repository.submitTopicReviewAnswer(topicId, question.id, question.correctOptionIndex).successOrThrow().isCorrect)
+            assertEquals(dueAt, repository.getNextReviewDueAt().successOrThrow())
+            assertTrue(database.learningProgressDao().getAllProgress().isEmpty())
+            assertEquals(0L, database.learningProgressDao().getLocalProfile()?.xpTotal)
+            assertEquals(Result.Failure(LearningError.LESSON_LOCKED), repository.openLesson(lockedLessonId))
+
+            clock.value = dueAt
+            val sourceLesson = catalog.lessons.first { question in it.questions }
+            val expectedQuestion = catalog.practiceReview(sourceLesson, question)
+            assertEquals(expectedQuestion, repository.getDueReviewItems().successOrThrow().single().question)
+        } finally {
+            database.close()
+            context.deleteDatabase(databaseName)
+        }
+    }
+
     @Test
     fun completedProgressWithStaleCursorShowsEveryExerciseAsAnswered() = runBlocking {
         val context = ApplicationProvider.getApplicationContext<Context>()
@@ -81,6 +133,9 @@ class LearningPersistenceTest {
                 answer = LessonAnswer.Choice(wrongOption),
             ).successOrThrow()
             assertFalse(firstFeedback.isCorrect)
+            assertTrue(repository.getDueReviewItems().successOrThrow().isEmpty())
+            val dueAt = repository.getNextReviewDueAt().successOrThrow()
+            assertTrue(dueAt != null && dueAt > clock.value)
 
             database.close()
             database = openDatabase(context, databaseName)
@@ -118,8 +173,79 @@ class LearningPersistenceTest {
             val dueItems = repository.getDueReviewItems().successOrThrow()
             assertEquals(1, dueItems.size)
             assertEquals(firstQuestion.topicId, dueItems.single().topicId)
+            assertEquals(dueAt, dueItems.single().dueAtEpochMillis)
         } finally {
             database.close()
+            context.deleteDatabase(databaseName)
+        }
+    }
+
+    @Test
+    fun versionTwoPilotAttemptResumesWithTheBundledCurriculum() = runBlocking {
+        val context = ApplicationProvider.getApplicationContext<Context>()
+        val databaseName = "gramap-v2-migration-${Random.nextLong().toULong()}.db"
+        val clock = MutableEpochMillisClock(1_735_689_600_000L)
+        val pilotLesson = PilotCatalog.content.lessons.first()
+
+        try {
+            val pilotDatabase = openDatabase(context, databaseName)
+            val (attemptId, dueAt) = try {
+                val repository = pilotDatabase.learningRepository(clock)
+                repository.startProfile("Lia").successOrThrow()
+                val attempt = repository.openLesson(pilotLesson.id).successOrThrow()
+                val firstQuestion = pilotLesson.questions.first() as CatalogQuestion
+                val wrongAnswer = LessonAnswer.Choice((firstQuestion.correctOptionIndex + 1) % firstQuestion.options.size)
+                repository.submitAnswer(pilotLesson.id, attempt.attemptId, firstQuestion.id, wrongAnswer).successOrThrow()
+                for (question in pilotLesson.questions.drop(1).dropLast(1)) {
+                    repository.submitAnswer(pilotLesson.id, attempt.attemptId, question.id, correctAnswer(question)).successOrThrow()
+                }
+                attempt.attemptId to checkNotNull(repository.getNextReviewDueAt().successOrThrow())
+            } finally {
+                pilotDatabase.close()
+            }
+
+            // O schema v2 difere do atual apenas pela tabela que registra a versão da tentativa.
+            SQLiteDatabase.openDatabase(context.getDatabasePath(databaseName).path, null, SQLiteDatabase.OPEN_READWRITE).use { old ->
+                old.execSQL("DROP TABLE attempt_content")
+                old.execSQL("UPDATE room_master_table SET identity_hash = '3b5be99916102b13f1d1657dc6a912f8' WHERE id = 42")
+                old.version = 2
+            }
+
+            val database = openDatabase(context, databaseName)
+            try {
+                val catalog = LocalCurriculumDataSource().load()
+                val repository = database.learningRepository(clock, catalog)
+                assertEquals(2, catalog.publishedLesson(pilotLesson.id)?.version)
+                assertEquals(pilotLesson.id, repository.getHome().successOrThrow().continueLessonId)
+
+                val resumed = repository.openLesson(pilotLesson.id).successOrThrow()
+                assertEquals(attemptId, resumed.attemptId)
+                assertEquals(1, resumed.lesson.version)
+                assertEquals(pilotLesson.questions, resumed.lesson.questions)
+                assertEquals(pilotLesson.questions.lastIndex, resumed.currentQuestionIndex)
+                assertEquals(pilotLesson.questions.dropLast(1).map { it.id }, resumed.confirmedAnswers.map { it.questionId })
+                assertFalse(resumed.confirmedAnswers.first().isCorrect)
+                assertEquals(correctAnswer(pilotLesson.questions[pilotLesson.questions.lastIndex - 1]), resumed.confirmedAnswers.last().answer)
+                assertEquals(dueAt, repository.getNextReviewDueAt().successOrThrow())
+                assertTrue(repository.getDueReviewItems().successOrThrow().isEmpty())
+
+                val lastQuestion = resumed.lesson.questions.last()
+                repository.submitAnswer(pilotLesson.id, attemptId, lastQuestion.id, correctAnswer(lastQuestion)).successOrThrow()
+                val complete = repository.completeLesson(pilotLesson.id, attemptId).successOrThrow()
+                assertEquals(50L, complete.xpAwarded)
+                assertEquals(0L, repository.completeLesson(pilotLesson.id, attemptId).successOrThrow().xpAwarded)
+                val statistics = repository.getStatistics().successOrThrow()
+                assertEquals(50L, statistics.xpTotal)
+                assertEquals(1, statistics.completedLessons)
+
+                clock.value = dueAt
+                val review = repository.getDueReviewItems().successOrThrow().single()
+                assertEquals("revisao-acentuacao-01", review.question.id)
+                assertEquals(dueAt, review.dueAtEpochMillis)
+            } finally {
+                database.close()
+            }
+        } finally {
             context.deleteDatabase(databaseName)
         }
     }
@@ -136,8 +262,16 @@ class LearningPersistenceTest {
 
         val database = openDatabase(context, databaseName)
         try {
-            val repository = database.learningRepository(MutableEpochMillisClock(now))
+            val revisedQuestion = firstQuestion.copy(id = "acentuacao-v2-primeira")
+            val revised = lesson.copy(version = 2, questions = listOf(revisedQuestion) + lesson.questions.drop(1))
+            val catalog = PilotCatalog.content.copy(
+                lessons = listOf(revised) + PilotCatalog.content.lessons.drop(1),
+                historicalLessons = listOf(lesson),
+            )
+            val repository = database.learningRepository(MutableEpochMillisClock(now), catalog)
             val resumed = repository.openLesson(lesson.id).successOrThrow()
+            assertEquals(1, resumed.lesson.version)
+            assertEquals(lesson.questions, resumed.lesson.questions)
             assertEquals(1, resumed.currentQuestionIndex)
             assertEquals(LessonAnswer.Choice(firstQuestion.correctOptionIndex), resumed.confirmedAnswers.single().answer)
             assertEquals(230L, database.profileDao().getLocalProfile()?.xpTotal)
@@ -147,6 +281,23 @@ class LearningPersistenceTest {
             assertEquals(1L, database.learningErrorDao().countOccurrencesForTopic("crase"))
             assertEquals(1L, database.learningErrorDao().countReviewItemsForTopic("crase"))
             assertEquals(1L, database.validQuotaUseDao().countForLocalDate(20_076L))
+            assertEquals("revisao-crase-01", repository.getDueReviewItems().successOrThrow().single().question.id)
+
+            for (question in resumed.lesson.questions.drop(1)) {
+                repository.submitAnswer(lesson.id, attemptId, question.id, correctAnswer(question)).successOrThrow()
+            }
+            val completed = repository.completeLesson(lesson.id, attemptId).successOrThrow()
+            assertEquals(60L, completed.xpAwarded)
+            assertEquals(290L, completed.xpTotal)
+
+            val repeated = repository.openLesson(lesson.id).successOrThrow()
+            assertEquals(2, repeated.lesson.version)
+            assertEquals(revisedQuestion.id, repeated.lesson.questions.first().id)
+            for (question in repeated.lesson.questions) {
+                repository.submitAnswer(lesson.id, repeated.attemptId, question.id, correctAnswer(question)).successOrThrow()
+            }
+            assertEquals(0L, repository.completeLesson(lesson.id, repeated.attemptId).successOrThrow().xpAwarded)
+            assertEquals(290L, repository.getStatistics().successOrThrow().xpTotal)
         } finally {
             database.close()
             context.deleteDatabase(databaseName)
@@ -194,10 +345,13 @@ class LearningPersistenceTest {
         is ErrorHuntExercise -> LessonAnswer.ErrorSpan(exercise.targetSpanId)
     }
 
-    private fun AppDatabase.learningRepository(clock: EpochMillisClock) = RoomLearningRepository(
+    private fun AppDatabase.learningRepository(
+        clock: EpochMillisClock,
+        catalog: LearningCatalog = PilotCatalog.content,
+    ) = RoomLearningRepository(
         dao = learningProgressDao(),
         reviewDao = learningErrorDao(),
-        catalog = PilotCatalog.content,
+        catalogSource = { catalog },
         clock = clock,
     )
 

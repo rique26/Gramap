@@ -1,45 +1,52 @@
 package com.rique.gramap.features.learning.presentation.screens
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.material.icons.outlined.Star
+import androidx.compose.material3.OutlinedCard
+import androidx.compose.material3.Surface
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.key
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.Button
-import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
-import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.rique.gramap.core.designsystem.components.GramapButton
+import com.rique.gramap.core.designsystem.components.GramapTopBar
+import com.rique.gramap.core.designsystem.theme.GramapTheme
+import com.rique.gramap.features.learning.presentation.components.ExerciseAnswer
+import com.rique.gramap.features.learning.presentation.components.ExerciseFeedback
+import com.rique.gramap.features.learning.presentation.components.ExerciseProgress
 import com.rique.gramap.features.learning.domain.model.LearningError
 import com.rique.gramap.features.learning.domain.model.LessonAnswerFeedback
 import com.rique.gramap.features.learning.domain.model.LessonResult
+import com.rique.gramap.features.learning.domain.model.LessonIntroduction
 import com.rique.gramap.features.learning.domain.model.LessonSession
 import com.rique.gramap.features.learning.domain.model.LessonAnswer
 import com.rique.gramap.features.learning.domain.model.CatalogQuestion
@@ -49,6 +56,11 @@ import com.rique.gramap.features.learning.presentation.viewmodel.LessonPracticeA
 import com.rique.gramap.features.learning.presentation.viewmodel.LessonPracticeState
 import com.rique.gramap.features.learning.presentation.viewmodel.LessonPracticeViewModel
 import gramap.shared.generated.resources.Res
+import gramap.shared.generated.resources.review_queue_title
+import gramap.shared.generated.resources.lesson_show_introduction
+import gramap.shared.generated.resources.lesson_start_practice
+import gramap.shared.generated.resources.lesson_theory_heading
+import gramap.shared.generated.resources.lesson_example_heading
 import gramap.shared.generated.resources.action_back_to_phases
 import gramap.shared.generated.resources.action_confirm_answer
 import gramap.shared.generated.resources.action_next_question
@@ -60,9 +72,8 @@ import gramap.shared.generated.resources.error_lesson_locked
 import gramap.shared.generated.resources.error_lesson_unavailable
 import gramap.shared.generated.resources.error_profile_required
 import gramap.shared.generated.resources.error_storage
-import gramap.shared.generated.resources.feedback_correct
-import gramap.shared.generated.resources.feedback_correct_answer
-import gramap.shared.generated.resources.feedback_incorrect
+import gramap.shared.generated.resources.exercise_build_phrase
+import gramap.shared.generated.resources.exercise_your_phrase
 import gramap.shared.generated.resources.lesson_result_errors
 import gramap.shared.generated.resources.lesson_result_score
 import gramap.shared.generated.resources.lesson_result_title
@@ -70,7 +81,6 @@ import gramap.shared.generated.resources.lesson_result_xp
 import gramap.shared.generated.resources.lesson_result_xp_total
 import gramap.shared.generated.resources.lesson_review_topic_count
 import gramap.shared.generated.resources.lesson_review_topics
-import gramap.shared.generated.resources.question_counter
 import gramap.shared.generated.resources.lesson_title
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.viewmodel.koinViewModel
@@ -80,6 +90,7 @@ import org.koin.core.parameter.parametersOf
 fun LessonPracticeRoot(
     lessonId: String,
     onBack: () -> Unit,
+    onOpenReview: () -> Unit,
     viewModel: LessonPracticeViewModel = koinViewModel(parameters = { parametersOf(lessonId) }),
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
@@ -87,29 +98,23 @@ fun LessonPracticeRoot(
         state = state,
         onAction = viewModel::onAction,
         onBack = onBack,
+        onOpenReview = onOpenReview,
     )
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun LessonPracticeScreen(
     state: LessonPracticeState,
     onAction: (LessonPracticeAction) -> Unit,
     onBack: () -> Unit,
     modifier: Modifier = Modifier,
+    onOpenReview: (() -> Unit)? = null,
 ) {
     val title = state.session?.lesson?.title ?: stringResource(Res.string.lesson_title)
     Scaffold(
         modifier = modifier.fillMaxSize(),
         topBar = {
-            TopAppBar(
-                title = { Text(title) },
-                navigationIcon = {
-                    IconButton(onClick = onBack) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(Res.string.action_back_to_phases))
-                    }
-                },
-            )
+            GramapTopBar(title, onBack, backDescription = stringResource(Res.string.action_back_to_phases))
         },
     ) { padding ->
         when {
@@ -123,6 +128,13 @@ fun LessonPracticeScreen(
                 result = state.result,
                 onBack = onBack,
                 onRetry = { onAction(LessonPracticeAction.RetryLesson) },
+                onOpenReview = onOpenReview,
+                modifier = Modifier.fillMaxSize().padding(padding),
+            )
+
+            state.showingIntroduction && state.session?.lesson?.introduction != null -> LessonIntroductionContent(
+                introduction = state.session.lesson.introduction,
+                onOpenPractice = { onAction(LessonPracticeAction.ShowPractice) },
                 modifier = Modifier.fillMaxSize().padding(padding),
             )
 
@@ -149,6 +161,43 @@ fun LessonPracticeScreen(
 }
 
 @Composable
+private fun LessonIntroductionContent(
+    introduction: LessonIntroduction,
+    onOpenPractice: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    LazyColumn(
+        modifier = modifier,
+        contentPadding = PaddingValues(20.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp),
+    ) {
+        item {
+            Text(
+                stringResource(Res.string.lesson_theory_heading),
+                modifier = Modifier.semantics { heading() },
+                style = MaterialTheme.typography.titleLarge,
+            )
+        }
+        item { Text(introduction.objectiveAndTheory, style = MaterialTheme.typography.bodyLarge) }
+        item {
+            Text(
+                stringResource(Res.string.lesson_example_heading),
+                modifier = Modifier.semantics { heading() },
+                style = MaterialTheme.typography.titleLarge,
+            )
+        }
+        item { Text(introduction.example, style = MaterialTheme.typography.bodyLarge) }
+        item {
+            GramapButton(
+                onClick = onOpenPractice,
+                label = stringResource(Res.string.lesson_start_practice),
+                modifier = Modifier.fillMaxWidth(),
+            )
+        }
+    }
+}
+
+@Composable
 private fun LessonQuestionContent(
     session: LessonSession,
     questionIndex: Int,
@@ -170,16 +219,23 @@ private fun LessonQuestionContent(
         return
     }
 
+    val listState = key(questionIndex) { rememberLazyListState() }
     LazyColumn(
         modifier = modifier,
+        state = listState,
         contentPadding = PaddingValues(horizontal = 20.dp, vertical = 20.dp),
         verticalArrangement = Arrangement.spacedBy(14.dp),
     ) {
-        item {
-            Text(
-                stringResource(Res.string.question_counter, questionIndex + 1, session.lesson.questions.size),
-                style = MaterialTheme.typography.labelLarge,
-            )
+        item { ExerciseProgress(questionIndex + 1, session.lesson.questions.size) }
+        if (session.lesson.introduction != null) {
+            item {
+                TextButton(
+                    onClick = { onAction(LessonPracticeAction.ShowIntroduction) },
+                    enabled = !isLoading,
+                ) {
+                    Text(stringResource(Res.string.lesson_show_introduction))
+                }
+            }
         }
         item {
             Text(
@@ -191,7 +247,7 @@ private fun LessonQuestionContent(
         item { Text(question.prompt, style = MaterialTheme.typography.headlineSmall) }
         when (question) {
             is CatalogQuestion -> items(question.options.indices.toList()) { optionIndex ->
-                AnswerOption(
+                ExerciseAnswer(
                     text = question.options[optionIndex], index = optionIndex,
                     isSelected = (selectedAnswer as? LessonAnswer.Choice)?.optionIndex == optionIndex,
                     isEnabled = feedback == null && !isLoading,
@@ -201,12 +257,12 @@ private fun LessonQuestionContent(
                 )
             }
             is PhraseBuildingExercise -> {
-                item { Text("Toque nas peças para montar a frase. Toque novamente para remover.", style = MaterialTheme.typography.bodyMedium) }
+                item { Text(stringResource(Res.string.exercise_build_phrase), style = MaterialTheme.typography.bodyMedium) }
                 items(question.pieces) { piece ->
                     val answer = selectedAnswer as? LessonAnswer.Phrase
                     val selected = piece.id in answer?.pieceIds.orEmpty()
-                    AnswerOption(
-                        text = piece.text, index = question.pieces.indexOf(piece) + 1,
+                    ExerciseAnswer(
+                        text = piece.text, index = question.pieces.indexOf(piece),
                         isSelected = selected, isEnabled = feedback == null && !isLoading,
                         isCorrectAnswer = feedback?.isCorrect == true && piece.id in question.correctPieceIds,
                         isSelectedWrongAnswer = selected && feedback?.isCorrect == false,
@@ -214,11 +270,11 @@ private fun LessonQuestionContent(
                         onSelect = { onAction(LessonPracticeAction.TogglePhrasePiece(piece.id)) },
                     )
                 }
-                item { Text("Sua frase: ${answerText(question, selectedAnswer)}", style = MaterialTheme.typography.titleMedium) }
+                item { Text(stringResource(Res.string.exercise_your_phrase, answerText(question, selectedAnswer)), style = MaterialTheme.typography.titleMedium) }
             }
             is ErrorHuntExercise -> items(question.spans) { span ->
-                AnswerOption(
-                    text = span.text, index = question.spans.indexOf(span) + 1,
+                ExerciseAnswer(
+                    text = span.text, index = question.spans.indexOf(span),
                     isSelected = (selectedAnswer as? LessonAnswer.ErrorSpan)?.spanId == span.id,
                     isEnabled = feedback == null && !isLoading,
                     isCorrectAnswer = feedback != null && span.id == question.targetSpanId,
@@ -229,7 +285,7 @@ private fun LessonQuestionContent(
         }
         if (feedback != null) {
             item {
-                FeedbackPanel(feedback = feedback, correctAnswer = feedback.correctAnswer)
+                ExerciseFeedback(feedback.isCorrect, feedback.correctAnswer, feedback.explanation)
             }
         }
         if (error != null) {
@@ -237,23 +293,20 @@ private fun LessonQuestionContent(
         }
         item {
             val isLastQuestion = questionIndex == session.lesson.questions.lastIndex
-            Button(
+            GramapButton(
                 onClick = {
                     onAction(if (feedback == null) LessonPracticeAction.ConfirmAnswer else LessonPracticeAction.Continue)
                 },
                 enabled = if (feedback == null) canConfirm(question, selectedAnswer) && !isLoading else !isLoading,
                 modifier = Modifier.fillMaxWidth(),
-            ) {
-                Text(
-                    stringResource(
-                        when {
-                            feedback == null -> Res.string.action_confirm_answer
-                            isLastQuestion -> Res.string.action_show_result
-                            else -> Res.string.action_next_question
-                        },
-                    ),
-                )
-            }
+                label = stringResource(
+                    when {
+                        feedback == null -> Res.string.action_confirm_answer
+                        isLastQuestion -> Res.string.action_show_result
+                        else -> Res.string.action_next_question
+                    },
+                ),
+            )
         }
     }
 }
@@ -268,93 +321,117 @@ private fun answerText(question: PhraseBuildingExercise, answer: LessonAnswer?):
     (answer as? LessonAnswer.Phrase)?.pieceIds.orEmpty().mapNotNull { id -> question.pieces.firstOrNull { it.id == id }?.text }.joinToString(" ")
 
 @Composable
-private fun AnswerOption(
-    text: String,
-    index: Int,
-    isSelected: Boolean,
-    isEnabled: Boolean,
-    isCorrectAnswer: Boolean,
-    isSelectedWrongAnswer: Boolean,
-    controlRole: Role = Role.RadioButton,
-    onSelect: () -> Unit,
-    modifier: Modifier = Modifier,
-) {
-    val background = when {
-        isCorrectAnswer -> MaterialTheme.colorScheme.primaryContainer
-        isSelectedWrongAnswer -> MaterialTheme.colorScheme.errorContainer
-        isSelected -> MaterialTheme.colorScheme.secondaryContainer
-        else -> MaterialTheme.colorScheme.surface
-    }
-    Card(
-        onClick = onSelect,
-        enabled = isEnabled,
-        modifier = modifier.fillMaxWidth().semantics(mergeDescendants = true) {
-            selected = isSelected
-            role = controlRole
-            contentDescription = "Alternativa ${index + 1}: $text"
-        },
-        colors = CardDefaults.cardColors(containerColor = background),
-    ) {
-        Row(
-            Modifier.fillMaxWidth().heightIn(min = 56.dp).padding(horizontal = 16.dp, vertical = 14.dp),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            Text(text, style = MaterialTheme.typography.bodyLarge)
-        }
-    }
-}
-
-@Composable
-private fun FeedbackPanel(feedback: LessonAnswerFeedback, correctAnswer: String) {
-    Column(
-        Modifier.fillMaxWidth().padding(vertical = 4.dp),
-        verticalArrangement = Arrangement.spacedBy(6.dp),
-    ) {
-        Text(
-            stringResource(if (feedback.isCorrect) Res.string.feedback_correct else Res.string.feedback_incorrect),
-            color = if (feedback.isCorrect) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.error,
-            style = MaterialTheme.typography.titleMedium,
-        )
-        if (!feedback.isCorrect) {
-            Text(stringResource(Res.string.feedback_correct_answer, correctAnswer), style = MaterialTheme.typography.bodyMedium)
-        }
-        Text(feedback.explanation, style = MaterialTheme.typography.bodyLarge)
-    }
-}
-
-@Composable
 private fun LessonResultContent(
     result: LessonResult,
     onBack: () -> Unit,
     onRetry: () -> Unit,
     modifier: Modifier = Modifier,
+    onOpenReview: (() -> Unit)? = null,
 ) {
     LazyColumn(
         modifier = modifier,
         contentPadding = PaddingValues(24.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        item { Text(stringResource(Res.string.lesson_result_title), style = MaterialTheme.typography.headlineSmall) }
-        item { Text(stringResource(Res.string.lesson_result_score, result.correctAnswers, result.totalQuestions), style = MaterialTheme.typography.titleLarge) }
-        item { Text(stringResource(Res.string.lesson_result_errors, result.incorrectAnswers)) }
-        item { Text(stringResource(Res.string.lesson_result_xp, result.xpAwarded)) }
-        item { Text(stringResource(Res.string.lesson_result_xp_total, result.xpTotal)) }
-        if (result.errorsByTopic.isNotEmpty()) {
-            item { Text(stringResource(Res.string.lesson_review_topics), style = MaterialTheme.typography.titleMedium) }
-            items(result.errorsByTopic) { topic ->
-                Text(stringResource(Res.string.lesson_review_topic_count, topic.topicName, topic.occurrenceCount))
+        item {
+            Column(
+                Modifier.fillMaxWidth().padding(vertical = 8.dp),
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                Surface(
+                    shape = MaterialTheme.shapes.large,
+                    color = MaterialTheme.colorScheme.secondaryContainer,
+                    contentColor = MaterialTheme.colorScheme.onSecondaryContainer,
+                ) {
+                    Icon(Icons.Outlined.Star, contentDescription = null, modifier = Modifier.padding(16.dp).size(40.dp))
+                }
+                Text(
+                    stringResource(Res.string.lesson_result_title),
+                    modifier = Modifier.semantics { heading() },
+                    style = MaterialTheme.typography.headlineMedium,
+                    textAlign = TextAlign.Center,
+                )
+                Text(
+                    stringResource(Res.string.lesson_result_score, result.correctAnswers, result.totalQuestions),
+                    style = MaterialTheme.typography.titleLarge,
+                )
             }
         }
         item {
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
-                OutlinedButton(onClick = onBack, modifier = Modifier.weight(1f)) {
-                    Text(stringResource(Res.string.action_back_to_phases))
+                ResultMetric(
+                    stringResource(Res.string.lesson_result_xp, result.xpAwarded),
+                    modifier = Modifier.weight(1f),
+                )
+                ResultMetric(
+                    stringResource(Res.string.lesson_result_errors, result.incorrectAnswers),
+                    modifier = Modifier.weight(1f),
+                )
+            }
+        }
+        item {
+            Text(
+                stringResource(Res.string.lesson_result_xp_total, result.xpTotal),
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                style = MaterialTheme.typography.labelLarge,
+            )
+        }
+        if (result.errorsByTopic.isNotEmpty()) {
+            item {
+                OutlinedCard(
+                    colors = CardDefaults.outlinedCardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLowest),
+                ) {
+                    Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                        Text(
+                            stringResource(Res.string.lesson_review_topics),
+                            modifier = Modifier.semantics { heading() },
+                            style = MaterialTheme.typography.titleMedium,
+                        )
+                        result.errorsByTopic.forEach { topic ->
+                            Text(stringResource(Res.string.lesson_review_topic_count, topic.topicName, topic.occurrenceCount))
+                        }
+                    }
                 }
-                Button(onClick = onRetry, modifier = Modifier.weight(1f)) {
-                    Text(stringResource(Res.string.action_retry_lesson))
+            }
+            if (onOpenReview != null) {
+                item {
+                    OutlinedButton(onClick = onOpenReview, modifier = Modifier.fillMaxWidth()) {
+                        Text(stringResource(Res.string.review_queue_title))
+                    }
                 }
             }
         }
+        item {
+            GramapButton(
+                onClick = onBack,
+                modifier = Modifier.fillMaxWidth(),
+                label = stringResource(Res.string.action_back_to_phases),
+            )
+            TextButton(onClick = onRetry, modifier = Modifier.fillMaxWidth()) {
+                Text(stringResource(Res.string.action_retry_lesson))
+            }
+        }
+    }
+}
+
+@Composable
+private fun ResultMetric(label: String, modifier: Modifier = Modifier) {
+    Surface(
+        modifier = modifier,
+        shape = MaterialTheme.shapes.medium,
+        color = MaterialTheme.colorScheme.surfaceContainerLowest,
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+    ) {
+        Text(label, Modifier.padding(12.dp), style = MaterialTheme.typography.titleMedium, textAlign = TextAlign.Center)
+    }
+}
+
+@Preview(name = "Resultado", widthDp = 360, heightDp = 640)
+@Composable
+private fun LessonResultPreview() {
+    GramapTheme {
+        ResultMetric(stringResource(Res.string.lesson_result_xp, 40))
     }
 }
 

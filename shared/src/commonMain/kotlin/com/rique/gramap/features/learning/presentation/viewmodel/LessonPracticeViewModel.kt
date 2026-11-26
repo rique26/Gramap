@@ -20,6 +20,7 @@ data class LessonPracticeState(
     val lessonId: String,
     val isLoading: Boolean = true,
     val session: LessonSession? = null,
+    val showingIntroduction: Boolean = false,
     val questionIndex: Int = 0,
     val selectedAnswer: LessonAnswer? = null,
     val feedback: LessonAnswerFeedback? = null,
@@ -34,6 +35,8 @@ sealed interface LessonPracticeAction {
     data object ConfirmAnswer : LessonPracticeAction
     data object Continue : LessonPracticeAction
     data object RetryLesson : LessonPracticeAction
+    data object ShowIntroduction : LessonPracticeAction
+    data object ShowPractice : LessonPracticeAction
 }
 
 class LessonPracticeViewModel(
@@ -55,6 +58,10 @@ class LessonPracticeViewModel(
             LessonPracticeAction.ConfirmAnswer -> confirmAnswer()
             LessonPracticeAction.Continue -> continueLesson()
             LessonPracticeAction.RetryLesson -> loadLesson()
+            LessonPracticeAction.ShowIntroduction -> _state.update {
+                it.copy(showingIntroduction = it.session?.lesson?.introduction != null && !it.isLoading)
+            }
+            LessonPracticeAction.ShowPractice -> _state.update { it.copy(showingIntroduction = false) }
         }
     }
 
@@ -85,7 +92,7 @@ class LessonPracticeViewModel(
         val session = snapshot.session ?: return
         val question = session.lesson.questions.getOrNull(snapshot.questionIndex) ?: return
         val selected = snapshot.selectedAnswer ?: return
-        if (snapshot.feedback != null || snapshot.isLoading) return
+        if (snapshot.feedback != null || snapshot.isLoading || snapshot.showingIntroduction) return
 
         viewModelScope.launch {
             _state.update { it.copy(isLoading = true, error = null) }
@@ -104,7 +111,7 @@ class LessonPracticeViewModel(
     private fun continueLesson() {
         val snapshot = _state.value
         val session = snapshot.session ?: return
-        if (snapshot.feedback == null || snapshot.isLoading) return
+        if (snapshot.feedback == null || snapshot.isLoading || snapshot.showingIntroduction) return
         if (snapshot.questionIndex + 1 < session.lesson.questions.size) {
             _state.update {
                 it.copy(
@@ -131,6 +138,7 @@ class LessonPracticeViewModel(
                         it.copy(
                             isLoading = false,
                             session = session,
+                            showingIntroduction = session.lesson.introduction != null && session.currentQuestionIndex == 0,
                             questionIndex = session.currentQuestionIndex,
                             selectedAnswer = null,
                             feedback = null,

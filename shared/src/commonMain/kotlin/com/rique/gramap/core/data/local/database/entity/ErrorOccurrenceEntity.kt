@@ -7,6 +7,7 @@ object ErrorOccurrenceOrigin {
     const val LESSON = "LESSON"
     const val TEXT_CORRECTION = "TEXT_CORRECTION"
     const val REVIEW = "REVIEW"
+    const val TOPIC_REVIEW = "TOPIC_REVIEW"
 }
 
 /** Uma linha por erro para manter as contagens estatísticas independentes da fila deduplicada. */
@@ -15,7 +16,7 @@ data class ErrorOccurrenceEntity(
     @PrimaryKey(autoGenerate = true) val id: Long = 0,
     val origin: String,
     val lessonId: String?,
-    /** ID de questão fixa do catálogo, nunca um trecho ou derivação do texto enviado. */
+    /** ID da questão no catálogo, nunca um trecho ou derivação do texto enviado. */
     val questionId: String,
     val topicId: String,
     val occurredAtEpochMillis: Long,

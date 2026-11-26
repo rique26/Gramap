@@ -13,16 +13,19 @@ import com.rique.gramap.features.learning.data.KtorTextCorrectionRemoteDataSourc
 import com.rique.gramap.features.learning.data.RoomLearningRepository
 import com.rique.gramap.features.learning.data.RoomTextCorrectionRepository
 import com.rique.gramap.features.learning.data.createAnonymousProfileToken
+import com.rique.gramap.features.learning.data.catalog.CurriculumDataSource
+import com.rique.gramap.features.learning.data.catalog.LocalCurriculumDataSource
 import com.rique.gramap.features.learning.data.catalog.PilotCatalog
-import com.rique.gramap.features.learning.domain.model.LearningCatalog
 import com.rique.gramap.features.learning.domain.repository.LearningRepository
 import com.rique.gramap.features.learning.domain.repository.SpacedReviewRepository
 import com.rique.gramap.features.learning.domain.repository.TextCorrectionRemoteDataSource
 import com.rique.gramap.features.learning.domain.repository.TextCorrectionRepository
 import com.rique.gramap.features.learning.domain.repository.TextCorrectionRequestIdFactory
 import com.rique.gramap.features.learning.presentation.viewmodel.LearningHomeViewModel
+import com.rique.gramap.features.learning.presentation.viewmodel.LearningMapViewModel
 import com.rique.gramap.features.learning.presentation.viewmodel.LearningStatisticsViewModel
 import com.rique.gramap.features.learning.presentation.viewmodel.LessonPracticeViewModel
+import com.rique.gramap.features.learning.presentation.viewmodel.ReviewTopicsViewModel
 import com.rique.gramap.features.learning.presentation.viewmodel.SpacedReviewQueueViewModel
 import com.rique.gramap.features.learning.presentation.viewmodel.SpacedReviewSessionViewModel
 import com.rique.gramap.features.learning.presentation.viewmodel.TextCorrectionViewModel
@@ -61,7 +64,7 @@ private val coreDataModule = module {
 }
 
 private val learningDataModule = module {
-    single<LearningCatalog> { PilotCatalog.content }
+    single<CurriculumDataSource> { LocalCurriculumDataSource() }
     single<EpochMillisClock> { EpochMillisClock { Clock.System.now().toEpochMilliseconds() } }
     single<AttemptIdFactory> {
         AttemptIdFactory { lessonId, now -> "$lessonId-$now-${Random.nextLong().toULong().toString(16)}" }
@@ -83,15 +86,17 @@ private val learningDataModule = module {
 
 private val learningPresentationModule = module {
     viewModelOf(::LearningHomeViewModel)
+    viewModelOf(::LearningMapViewModel)
     viewModelOf(::LearningStatisticsViewModel)
+    viewModelOf(::ReviewTopicsViewModel)
     viewModelOf(::SpacedReviewQueueViewModel)
-    viewModelOf(::SpacedReviewSessionViewModel)
+    viewModel { parameters -> SpacedReviewSessionViewModel(get(), parameters.getOrNull<String>()) }
     viewModel { parameters -> LessonPracticeViewModel(get(), parameters.get()) }
     viewModel {
         TextCorrectionViewModel(
             repository = get(),
             requestIdFactory = get(),
-            topics = get<LearningCatalog>().topics,
+            topics = PilotCatalog.content.topics,
         )
     }
 }

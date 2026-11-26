@@ -81,6 +81,7 @@ kotlin {
 
             // Navigation & Lifecycle
             implementation(libs.androidx.lifecycle.viewmodelCompose)
+            implementation(libs.androidx.lifecycle.viewmodelSavedstate)
             implementation(libs.androidx.lifecycle.runtimeCompose)
             implementation(libs.androidx.navigation.compose)
 
@@ -123,4 +124,10 @@ dependencies {
     add("kspAndroid", libs.androidx.room.compiler)
     add("kspIosSimulatorArm64", libs.androidx.room.compiler)
     add("kspIosArm64", libs.androidx.room.compiler)
+}
+
+tasks.withType<Test>().matching { it.name == "testAndroidHostTest" }.configureEach {
+    inputs.file(layout.projectDirectory.file("src/commonMain/composeResources/files/curriculum/release.json"))
+    inputs.file(rootProject.layout.projectDirectory.file("docs/curriculo/lotes/o-alicerce-v1.rascunho.json"))
+    inputs.file(rootProject.layout.projectDirectory.file("docs/curriculo/lotes/o-imperio-das-palavras-v1.rascunho.json"))
 }

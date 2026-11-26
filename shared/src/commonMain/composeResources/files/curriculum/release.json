@@ -1,0 +1,3099 @@
+{
+  "schemaVersion": 1,
+  "batches": [
+    {
+      "id": "o-alicerce",
+      "version": 1,
+      "world": {
+        "id": "o-alicerce",
+        "title": "O Alicerce",
+        "theme": "Língua em contexto, fonética e convenções da escrita",
+        "schoolYear": 1,
+        "order": 1,
+        "phases": [
+          {
+            "id": "fase-alicerce-lingua-em-contexto",
+            "title": "Língua em contexto",
+            "order": 1,
+            "prerequisitePhaseId": null,
+            "lessons": [
+              {
+                "id": "alicerce-fala-escrita-e-situacao",
+                "version": 1,
+                "editorialCode": "m01-f01-l01",
+                "title": "Fala, escrita e situação",
+                "order": 1,
+                "objectiveAndTheory": "Distinga os usos da língua pela relação entre quem fala, para quem e com que finalidade. O mesmo pedido pode assumir formas diferentes em uma conversa, num aviso ou numa solicitação oficial.",
+                "example": "Ei, Bia, me avisa quando chegar? → Conversa informal. A linguagem aproxima os interlocutores numa troca cotidiana.",
+                "practice": [
+                  {
+                    "format": "choice",
+                    "id": "alicerce-fala-escrita-e-situacao-v1-pratica-01",
+                    "prompt": "Identifique o tipo de interlocução do trecho.\n\nSolicito a segunda via do histórico escolar.",
+                    "topicId": "alicerce-lingua-em-contexto",
+                    "explanation": "O texto pede uma providência a alguém em posição institucional.",
+                    "options": [
+                      "Solicitação formal",
+                      "Instrução",
+                      "Conversa informal",
+                      "Aviso ao público"
+                    ],
+                    "correctOptionIndex": 0
+                  },
+                  {
+                    "format": "choice",
+                    "id": "alicerce-fala-escrita-e-situacao-v1-pratica-02",
+                    "prompt": "Identifique o tipo de interlocução do trecho.\n\nA biblioteca ficará fechada na terça-feira.",
+                    "topicId": "alicerce-lingua-em-contexto",
+                    "explanation": "O texto informa um fato ou orienta um grupo amplo.",
+                    "options": [
+                      "Instrução",
+                      "Conversa informal",
+                      "Aviso ao público",
+                      "Solicitação formal"
+                    ],
+                    "correctOptionIndex": 2
+                  },
+                  {
+                    "format": "choice",
+                    "id": "alicerce-fala-escrita-e-situacao-v1-pratica-03",
+                    "prompt": "Identifique o tipo de interlocução do trecho.\n\nApós inserir o cartão, aguarde a luz verde.",
+                    "topicId": "alicerce-lingua-em-contexto",
+                    "explanation": "O trecho orienta o destinatário a realizar uma ação.",
+                    "options": [
+                      "Conversa informal",
+                      "Aviso ao público",
+                      "Solicitação formal",
+                      "Instrução"
+                    ],
+                    "correctOptionIndex": 3
+                  },
+                  {
+                    "format": "choice",
+                    "id": "alicerce-fala-escrita-e-situacao-v1-pratica-04",
+                    "prompt": "Identifique o tipo de interlocução do trecho.\n\nÔ, mãe, guardei um pedaço de bolo pra você.",
+                    "topicId": "alicerce-lingua-em-contexto",
+                    "explanation": "A linguagem aproxima os interlocutores numa troca cotidiana.",
+                    "options": [
+                      "Aviso ao público",
+                      "Solicitação formal",
+                      "Instrução",
+                      "Conversa informal"
+                    ],
+                    "correctOptionIndex": 3
+                  },
+                  {
+                    "format": "choice",
+                    "id": "alicerce-fala-escrita-e-situacao-v1-pratica-05",
+                    "prompt": "Identifique o tipo de interlocução do trecho.\n\nEncaixe a peça menor antes de apertar o parafuso.",
+                    "topicId": "alicerce-lingua-em-contexto",
+                    "explanation": "O trecho orienta o destinatário a realizar uma ação.",
+                    "options": [
+                      "Solicitação formal",
+                      "Instrução",
+                      "Conversa informal",
+                      "Aviso ao público"
+                    ],
+                    "correctOptionIndex": 1
+                  },
+                  {
+                    "format": "choice",
+                    "id": "alicerce-fala-escrita-e-situacao-v1-pratica-06",
+                    "prompt": "Identifique o tipo de interlocução do trecho.\n\nÀ direção, peço autorização para usar o auditório.",
+                    "topicId": "alicerce-lingua-em-contexto",
+                    "explanation": "O texto pede uma providência a alguém em posição institucional.",
+                    "options": [
+                      "Instrução",
+                      "Conversa informal",
+                      "Aviso ao público",
+                      "Solicitação formal"
+                    ],
+                    "correctOptionIndex": 3
+                  }
+                ],
+                "reviewQuestionId": "alicerce-fala-escrita-e-situacao-v1-revisao",
+                "review": {
+                  "id": "alicerce-fala-escrita-e-situacao-v1-revisao",
+                  "prompt": "Identifique o tipo de interlocução do trecho.\n\nO acesso à quadra está temporariamente suspenso.",
+                  "topicId": "alicerce-lingua-em-contexto",
+                  "explanation": "O texto informa um fato ou orienta um grupo amplo.",
+                  "options": [
+                    "Conversa informal",
+                    "Aviso ao público",
+                    "Solicitação formal",
+                    "Instrução"
+                  ],
+                  "correctOptionIndex": 1
+                }
+              },
+              {
+                "id": "alicerce-variedades-linguisticas",
+                "version": 1,
+                "editorialCode": "m01-f01-l02",
+                "title": "Variedades linguísticas",
+                "order": 2,
+                "objectiveAndTheory": "Reconheça variação geográfica, histórica, social e situacional. Uma mesma pessoa participa de grupos diferentes e adapta sua maneira de falar conforme a situação.",
+                "example": "Macaxeira, mandioca e aipim em diferentes regiões. → Regional. O contraste se relaciona ao lugar.",
+                "practice": [
+                  {
+                    "format": "choice",
+                    "id": "alicerce-variedades-linguisticas-v1-pratica-01",
+                    "prompt": "Identifique a dimensão realçada na situação.\n\nUm texto antigo usa “vossa mercê” onde hoje seria comum “você”.",
+                    "topicId": "alicerce-lingua-em-contexto",
+                    "explanation": "O contraste ocorre entre épocas.",
+                    "options": [
+                      "Situacional",
+                      "Regional",
+                      "Histórica",
+                      "Social ou profissional"
+                    ],
+                    "correctOptionIndex": 2
+                  },
+                  {
+                    "format": "choice",
+                    "id": "alicerce-variedades-linguisticas-v1-pratica-02",
+                    "prompt": "Identifique a dimensão realçada na situação.\n\nA mesma aluna fala de um jeito na banca e de outro entre amigos.",
+                    "topicId": "alicerce-lingua-em-contexto",
+                    "explanation": "A pessoa ajusta o modo de falar conforme a situação.",
+                    "options": [
+                      "Regional",
+                      "Histórica",
+                      "Social ou profissional",
+                      "Situacional"
+                    ],
+                    "correctOptionIndex": 3
+                  },
+                  {
+                    "format": "choice",
+                    "id": "alicerce-variedades-linguisticas-v1-pratica-03",
+                    "prompt": "Identifique a dimensão realçada na situação.\n\nMarceneiros usam “espiga” para nomear uma parte do encaixe.",
+                    "topicId": "alicerce-lingua-em-contexto",
+                    "explanation": "O contraste se relaciona à convivência ou à atividade de um grupo.",
+                    "options": [
+                      "Histórica",
+                      "Social ou profissional",
+                      "Situacional",
+                      "Regional"
+                    ],
+                    "correctOptionIndex": 1
+                  },
+                  {
+                    "format": "choice",
+                    "id": "alicerce-variedades-linguisticas-v1-pratica-04",
+                    "prompt": "Identifique a dimensão realçada na situação.\n\nMoradores de lugares diferentes dão nomes diferentes ao mesmo brinquedo.",
+                    "topicId": "alicerce-lingua-em-contexto",
+                    "explanation": "O contraste se relaciona ao lugar.",
+                    "options": [
+                      "Social ou profissional",
+                      "Situacional",
+                      "Regional",
+                      "Histórica"
+                    ],
+                    "correctOptionIndex": 2
+                  },
+                  {
+                    "format": "choice",
+                    "id": "alicerce-variedades-linguisticas-v1-pratica-05",
+                    "prompt": "Identifique a dimensão realçada na situação.\n\nUm pesquisador explica o mesmo tema com termos mais simples a uma turma iniciante.",
+                    "topicId": "alicerce-lingua-em-contexto",
+                    "explanation": "A pessoa ajusta o modo de falar conforme a situação.",
+                    "options": [
+                      "Situacional",
+                      "Regional",
+                      "Histórica",
+                      "Social ou profissional"
+                    ],
+                    "correctOptionIndex": 0
+                  },
+                  {
+                    "format": "choice",
+                    "id": "alicerce-variedades-linguisticas-v1-pratica-06",
+                    "prompt": "Identifique a dimensão realçada na situação.\n\nA comparação de jornais de 1880 e 2020 mostra mudanças de vocabulário.",
+                    "topicId": "alicerce-lingua-em-contexto",
+                    "explanation": "O contraste ocorre entre épocas.",
+                    "options": [
+                      "Regional",
+                      "Histórica",
+                      "Social ou profissional",
+                      "Situacional"
+                    ],
+                    "correctOptionIndex": 1
+                  }
+                ],
+                "reviewQuestionId": "alicerce-variedades-linguisticas-v1-revisao",
+                "review": {
+                  "id": "alicerce-variedades-linguisticas-v1-revisao",
+                  "prompt": "Identifique a dimensão realçada na situação.\n\nUma equipe de teatro usa “deixa” para indicar um sinal de entrada.",
+                  "topicId": "alicerce-lingua-em-contexto",
+                  "explanation": "O contraste se relaciona à convivência ou à atividade de um grupo.",
+                  "options": [
+                    "Histórica",
+                    "Social ou profissional",
+                    "Situacional",
+                    "Regional"
+                  ],
+                  "correctOptionIndex": 1
+                }
+              },
+              {
+                "id": "alicerce-registro-e-norma-padrao",
+                "version": 1,
+                "editorialCode": "m01-f01-l03",
+                "title": "Registro e norma-padrão",
+                "order": 3,
+                "objectiveAndTheory": "A norma-padrão serve de referência para certas situações públicas e formais. Gírias, marcas regionais e escolhas coloquiais têm funções próprias em seus contextos.",
+                "example": "Revisar a concordância de um requerimento para a diretoria. → Ajustar à norma-padrão. O gênero e o destinatário pedem convenções formais.",
+                "practice": [
+                  {
+                    "format": "choice",
+                    "id": "alicerce-registro-e-norma-padrao-v1-pratica-01",
+                    "prompt": "Escolha a decisão adequada à finalidade descrita.\n\nResponder a um amigo próximo com “Fechado, te encontro lá”.",
+                    "topicId": "alicerce-lingua-em-contexto",
+                    "explanation": "A proximidade entre interlocutores sustenta esse registro.",
+                    "options": [
+                      "Manter a informalidade",
+                      "Ajustar à norma-padrão",
+                      "Preservar a fala citada",
+                      "Explicar o termo"
+                    ],
+                    "correctOptionIndex": 0
+                  },
+                  {
+                    "format": "choice",
+                    "id": "alicerce-registro-e-norma-padrao-v1-pratica-02",
+                    "prompt": "Escolha a decisão adequada à finalidade descrita.\n\nTranscrever uma fala num trecho de entrevista que foi citado literalmente.",
+                    "topicId": "alicerce-lingua-em-contexto",
+                    "explanation": "O trecho citado registra a voz de quem falou.",
+                    "options": [
+                      "Ajustar à norma-padrão",
+                      "Preservar a fala citada",
+                      "Explicar o termo",
+                      "Manter a informalidade"
+                    ],
+                    "correctOptionIndex": 1
+                  },
+                  {
+                    "format": "choice",
+                    "id": "alicerce-registro-e-norma-padrao-v1-pratica-03",
+                    "prompt": "Escolha a decisão adequada à finalidade descrita.\n\nApresentar o termo “criptografia” num manual para iniciantes.",
+                    "topicId": "alicerce-lingua-em-contexto",
+                    "explanation": "O público precisa de uma definição para entender o conteúdo.",
+                    "options": [
+                      "Preservar a fala citada",
+                      "Explicar o termo",
+                      "Manter a informalidade",
+                      "Ajustar à norma-padrão"
+                    ],
+                    "correctOptionIndex": 1
+                  },
+                  {
+                    "format": "choice",
+                    "id": "alicerce-registro-e-norma-padrao-v1-pratica-04",
+                    "prompt": "Escolha a decisão adequada à finalidade descrita.\n\nPreparar a versão final de uma redação de prova.",
+                    "topicId": "alicerce-lingua-em-contexto",
+                    "explanation": "O gênero e o destinatário pedem convenções formais.",
+                    "options": [
+                      "Explicar o termo",
+                      "Manter a informalidade",
+                      "Ajustar à norma-padrão",
+                      "Preservar a fala citada"
+                    ],
+                    "correctOptionIndex": 2
+                  },
+                  {
+                    "format": "choice",
+                    "id": "alicerce-registro-e-norma-padrao-v1-pratica-05",
+                    "prompt": "Escolha a decisão adequada à finalidade descrita.\n\nCitar uma expressão regional de uma entrevistada num relato.",
+                    "topicId": "alicerce-lingua-em-contexto",
+                    "explanation": "O trecho citado registra a voz de quem falou.",
+                    "options": [
+                      "Manter a informalidade",
+                      "Ajustar à norma-padrão",
+                      "Preservar a fala citada",
+                      "Explicar o termo"
+                    ],
+                    "correctOptionIndex": 2
+                  },
+                  {
+                    "format": "choice",
+                    "id": "alicerce-registro-e-norma-padrao-v1-pratica-06",
+                    "prompt": "Escolha a decisão adequada à finalidade descrita.\n\nUsar a sigla “EJA” pela primeira vez em um aviso para novas famílias.",
+                    "topicId": "alicerce-lingua-em-contexto",
+                    "explanation": "O público precisa de uma definição para entender o conteúdo.",
+                    "options": [
+                      "Ajustar à norma-padrão",
+                      "Preservar a fala citada",
+                      "Explicar o termo",
+                      "Manter a informalidade"
+                    ],
+                    "correctOptionIndex": 2
+                  }
+                ],
+                "reviewQuestionId": "alicerce-registro-e-norma-padrao-v1-revisao",
+                "review": {
+                  "id": "alicerce-registro-e-norma-padrao-v1-revisao",
+                  "prompt": "Escolha a decisão adequada à finalidade descrita.\n\nEnviar “Valeu pela ajuda!” a uma colega num chat pessoal.",
+                  "topicId": "alicerce-lingua-em-contexto",
+                  "explanation": "A proximidade entre interlocutores sustenta esse registro.",
+                  "options": [
+                    "Preservar a fala citada",
+                    "Explicar o termo",
+                    "Manter a informalidade",
+                    "Ajustar à norma-padrão"
+                  ],
+                  "correctOptionIndex": 2
+                }
+              }
+            ]
+          },
+          {
+            "id": "fase-alicerce-fonetica-e-fonologia",
+            "title": "Fonética e fonologia",
+            "order": 2,
+            "prerequisitePhaseId": "fase-alicerce-lingua-em-contexto",
+            "lessons": [
+              {
+                "id": "alicerce-letras-e-fonemas",
+                "version": 1,
+                "editorialCode": "m01-f02-l01",
+                "title": "Letras e fonemas",
+                "order": 1,
+                "objectiveAndTheory": "Diferencie letra, que representa a escrita, de fonema, a unidade sonora que pode distinguir palavras. Uma letra pode representar dois sons, um som ou nenhum, conforme a palavra.",
+                "example": "O x de “táxi”, lido /ks/. → Uma letra, dois sons. O x destacado representa a sequência /ks/.",
+                "practice": [
+                  {
+                    "format": "choice",
+                    "id": "alicerce-letras-e-fonemas-v1-pratica-01",
+                    "prompt": "Classifique a relação indicada entre escrita e som.\n\nO h inicial de “hora”.",
+                    "topicId": "alicerce-fonetica-e-fonologia",
+                    "explanation": "A letra destacada não tem realização sonora própria nessa palavra.",
+                    "options": [
+                      "Duas letras, um som",
+                      "Uma letra, um som",
+                      "Uma letra, dois sons",
+                      "Letra sem som próprio"
+                    ],
+                    "correctOptionIndex": 3
+                  },
+                  {
+                    "format": "choice",
+                    "id": "alicerce-letras-e-fonemas-v1-pratica-02",
+                    "prompt": "Classifique a relação indicada entre escrita e som.\n\nO ch de “chá”.",
+                    "topicId": "alicerce-fonetica-e-fonologia",
+                    "explanation": "As duas letras representam juntas um único som.",
+                    "options": [
+                      "Uma letra, um som",
+                      "Uma letra, dois sons",
+                      "Letra sem som próprio",
+                      "Duas letras, um som"
+                    ],
+                    "correctOptionIndex": 3
+                  },
+                  {
+                    "format": "choice",
+                    "id": "alicerce-letras-e-fonemas-v1-pratica-03",
+                    "prompt": "Classifique a relação indicada entre escrita e som.\n\nO p de “pato”.",
+                    "topicId": "alicerce-fonetica-e-fonologia",
+                    "explanation": "A letra destacada corresponde a um som nesse contexto.",
+                    "options": [
+                      "Uma letra, dois sons",
+                      "Letra sem som próprio",
+                      "Duas letras, um som",
+                      "Uma letra, um som"
+                    ],
+                    "correctOptionIndex": 3
+                  },
+                  {
+                    "format": "choice",
+                    "id": "alicerce-letras-e-fonemas-v1-pratica-04",
+                    "prompt": "Classifique a relação indicada entre escrita e som.\n\nO x de “fixo”, lido /ks/.",
+                    "topicId": "alicerce-fonetica-e-fonologia",
+                    "explanation": "O x destacado representa a sequência /ks/.",
+                    "options": [
+                      "Letra sem som próprio",
+                      "Duas letras, um som",
+                      "Uma letra, um som",
+                      "Uma letra, dois sons"
+                    ],
+                    "correctOptionIndex": 3
+                  },
+                  {
+                    "format": "choice",
+                    "id": "alicerce-letras-e-fonemas-v1-pratica-05",
+                    "prompt": "Classifique a relação indicada entre escrita e som.\n\nO lh de “folha”.",
+                    "topicId": "alicerce-fonetica-e-fonologia",
+                    "explanation": "As duas letras representam juntas um único som.",
+                    "options": [
+                      "Duas letras, um som",
+                      "Uma letra, um som",
+                      "Uma letra, dois sons",
+                      "Letra sem som próprio"
+                    ],
+                    "correctOptionIndex": 0
+                  },
+                  {
+                    "format": "choice",
+                    "id": "alicerce-letras-e-fonemas-v1-pratica-06",
+                    "prompt": "Classifique a relação indicada entre escrita e som.\n\nO h inicial de “hino”.",
+                    "topicId": "alicerce-fonetica-e-fonologia",
+                    "explanation": "A letra destacada não tem realização sonora própria nessa palavra.",
+                    "options": [
+                      "Uma letra, um som",
+                      "Uma letra, dois sons",
+                      "Letra sem som próprio",
+                      "Duas letras, um som"
+                    ],
+                    "correctOptionIndex": 2
+                  }
+                ],
+                "reviewQuestionId": "alicerce-letras-e-fonemas-v1-revisao",
+                "review": {
+                  "id": "alicerce-letras-e-fonemas-v1-revisao",
+                  "prompt": "Classifique a relação indicada entre escrita e som.\n\nO f de “fita”.",
+                  "topicId": "alicerce-fonetica-e-fonologia",
+                  "explanation": "A letra destacada corresponde a um som nesse contexto.",
+                  "options": [
+                    "Uma letra, dois sons",
+                    "Letra sem som próprio",
+                    "Duas letras, um som",
+                    "Uma letra, um som"
+                  ],
+                  "correctOptionIndex": 3
+                }
+              },
+              {
+                "id": "alicerce-digrafos-e-encontros-consonantais",
+                "version": 1,
+                "editorialCode": "m01-f02-l02",
+                "title": "Dígrafos e encontros consonantais",
+                "order": 2,
+                "objectiveAndTheory": "Distinga o dígrafo, com duas letras para um som, do encontro consonantal, em que as consoantes têm sons próprios.",
+                "example": "lh em “milho”. → Dígrafo consonantal. As duas letras representam uma única consoante.",
+                "practice": [
+                  {
+                    "format": "choice",
+                    "id": "alicerce-digrafos-e-encontros-consonantais-v1-pratica-01",
+                    "prompt": "Classifique as letras indicadas.\n\npr em “prato”.",
+                    "topicId": "alicerce-fonetica-e-fonologia",
+                    "explanation": "Cada consoante tem som próprio e ambas ficam juntas na sílaba.",
+                    "options": [
+                      "Dígrafo consonantal",
+                      "Encontro na mesma sílaba",
+                      "Encontro em sílabas diferentes",
+                      "Dígrafo vocálico"
+                    ],
+                    "correctOptionIndex": 1
+                  },
+                  {
+                    "format": "choice",
+                    "id": "alicerce-digrafos-e-encontros-consonantais-v1-pratica-02",
+                    "prompt": "Classifique as letras indicadas.\n\nrt em “carta”.",
+                    "topicId": "alicerce-fonetica-e-fonologia",
+                    "explanation": "As consoantes têm sons próprios e a divisão passa entre elas.",
+                    "options": [
+                      "Encontro na mesma sílaba",
+                      "Encontro em sílabas diferentes",
+                      "Dígrafo vocálico",
+                      "Dígrafo consonantal"
+                    ],
+                    "correctOptionIndex": 1
+                  },
+                  {
+                    "format": "choice",
+                    "id": "alicerce-digrafos-e-encontros-consonantais-v1-pratica-03",
+                    "prompt": "Classifique as letras indicadas.\n\nan em “canto”.",
+                    "topicId": "alicerce-fonetica-e-fonologia",
+                    "explanation": "O conjunto assinala a nasalidade da vogal na análise escolar.",
+                    "options": [
+                      "Encontro em sílabas diferentes",
+                      "Dígrafo vocálico",
+                      "Dígrafo consonantal",
+                      "Encontro na mesma sílaba"
+                    ],
+                    "correctOptionIndex": 1
+                  },
+                  {
+                    "format": "choice",
+                    "id": "alicerce-digrafos-e-encontros-consonantais-v1-pratica-04",
+                    "prompt": "Classifique as letras indicadas.\n\nnh em “ninho”.",
+                    "topicId": "alicerce-fonetica-e-fonologia",
+                    "explanation": "As duas letras representam uma única consoante.",
+                    "options": [
+                      "Dígrafo vocálico",
+                      "Dígrafo consonantal",
+                      "Encontro na mesma sílaba",
+                      "Encontro em sílabas diferentes"
+                    ],
+                    "correctOptionIndex": 1
+                  },
+                  {
+                    "format": "choice",
+                    "id": "alicerce-digrafos-e-encontros-consonantais-v1-pratica-05",
+                    "prompt": "Classifique as letras indicadas.\n\npt em “apto”.",
+                    "topicId": "alicerce-fonetica-e-fonologia",
+                    "explanation": "As consoantes têm sons próprios e a divisão passa entre elas.",
+                    "options": [
+                      "Dígrafo consonantal",
+                      "Encontro na mesma sílaba",
+                      "Encontro em sílabas diferentes",
+                      "Dígrafo vocálico"
+                    ],
+                    "correctOptionIndex": 2
+                  },
+                  {
+                    "format": "choice",
+                    "id": "alicerce-digrafos-e-encontros-consonantais-v1-pratica-06",
+                    "prompt": "Classifique as letras indicadas.\n\nem em “tempo”.",
+                    "topicId": "alicerce-fonetica-e-fonologia",
+                    "explanation": "O conjunto assinala a nasalidade da vogal na análise escolar.",
+                    "options": [
+                      "Encontro na mesma sílaba",
+                      "Encontro em sílabas diferentes",
+                      "Dígrafo vocálico",
+                      "Dígrafo consonantal"
+                    ],
+                    "correctOptionIndex": 2
+                  }
+                ],
+                "reviewQuestionId": "alicerce-digrafos-e-encontros-consonantais-v1-revisao",
+                "review": {
+                  "id": "alicerce-digrafos-e-encontros-consonantais-v1-revisao",
+                  "prompt": "Classifique as letras indicadas.\n\nbr em “braço”.",
+                  "topicId": "alicerce-fonetica-e-fonologia",
+                  "explanation": "Cada consoante tem som próprio e ambas ficam juntas na sílaba.",
+                  "options": [
+                    "Encontro em sílabas diferentes",
+                    "Dígrafo vocálico",
+                    "Dígrafo consonantal",
+                    "Encontro na mesma sílaba"
+                  ],
+                  "correctOptionIndex": 3
+                }
+              },
+              {
+                "id": "alicerce-pronuncia-e-prosodia",
+                "version": 1,
+                "editorialCode": "m01-f02-l03",
+                "title": "Pronúncia e prosódia",
+                "order": 3,
+                "objectiveAndTheory": "Identifique tonicidade e entonação e diferencie realizações regionais de orientações sobre pronúncia em uma situação formal.",
+                "example": "O professor destaca a penúltima sílaba tônica de “recorde”: re-COR-de. → Prosódia da palavra. A observação se concentra na posição da sílaba tônica.",
+                "practice": [
+                  {
+                    "format": "choice",
+                    "id": "alicerce-pronuncia-e-prosodia-v1-pratica-01",
+                    "prompt": "Reconheça o aspecto de pronúncia observado.\n\nA elevação da voz transforma “Você veio” em pergunta.",
+                    "topicId": "alicerce-fonetica-e-fonologia",
+                    "explanation": "A curva da voz produz um efeito na frase inteira.",
+                    "options": [
+                      "Ortoépia",
+                      "Entonação",
+                      "Variação regional",
+                      "Prosódia da palavra"
+                    ],
+                    "correctOptionIndex": 1
+                  },
+                  {
+                    "format": "choice",
+                    "id": "alicerce-pronuncia-e-prosodia-v1-pratica-02",
+                    "prompt": "Reconheça o aspecto de pronúncia observado.\n\nUm ensaio de locução confere a pronúncia do grupo inicial de “pneu”.",
+                    "topicId": "alicerce-fonetica-e-fonologia",
+                    "explanation": "A observação se concentra na pronúncia de um som ou grupo de sons.",
+                    "options": [
+                      "Entonação",
+                      "Variação regional",
+                      "Prosódia da palavra",
+                      "Ortoépia"
+                    ],
+                    "correctOptionIndex": 3
+                  },
+                  {
+                    "format": "choice",
+                    "id": "alicerce-pronuncia-e-prosodia-v1-pratica-03",
+                    "prompt": "Reconheça o aspecto de pronúncia observado.\n\nO mesmo r final aparece com realizações diferentes em duas regiões.",
+                    "topicId": "alicerce-fonetica-e-fonologia",
+                    "explanation": "A diferença é observada entre falantes de regiões distintas.",
+                    "options": [
+                      "Variação regional",
+                      "Prosódia da palavra",
+                      "Ortoépia",
+                      "Entonação"
+                    ],
+                    "correctOptionIndex": 0
+                  },
+                  {
+                    "format": "choice",
+                    "id": "alicerce-pronuncia-e-prosodia-v1-pratica-04",
+                    "prompt": "Reconheça o aspecto de pronúncia observado.\n\nO grupo investiga se a força de voz recai na primeira ou na segunda sílaba.",
+                    "topicId": "alicerce-fonetica-e-fonologia",
+                    "explanation": "A observação se concentra na posição da sílaba tônica.",
+                    "options": [
+                      "Prosódia da palavra",
+                      "Ortoépia",
+                      "Entonação",
+                      "Variação regional"
+                    ],
+                    "correctOptionIndex": 0
+                  },
+                  {
+                    "format": "choice",
+                    "id": "alicerce-pronuncia-e-prosodia-v1-pratica-05",
+                    "prompt": "Reconheça o aspecto de pronúncia observado.\n\nA mesma frase soa surpresa quando a melodia sobe bruscamente.",
+                    "topicId": "alicerce-fonetica-e-fonologia",
+                    "explanation": "A curva da voz produz um efeito na frase inteira.",
+                    "options": [
+                      "Ortoépia",
+                      "Entonação",
+                      "Variação regional",
+                      "Prosódia da palavra"
+                    ],
+                    "correctOptionIndex": 1
+                  },
+                  {
+                    "format": "choice",
+                    "id": "alicerce-pronuncia-e-prosodia-v1-pratica-06",
+                    "prompt": "Reconheça o aspecto de pronúncia observado.\n\nPesquisadores comparam a pronúncia do s final em cidades diferentes.",
+                    "topicId": "alicerce-fonetica-e-fonologia",
+                    "explanation": "A diferença é observada entre falantes de regiões distintas.",
+                    "options": [
+                      "Entonação",
+                      "Variação regional",
+                      "Prosódia da palavra",
+                      "Ortoépia"
+                    ],
+                    "correctOptionIndex": 1
+                  }
+                ],
+                "reviewQuestionId": "alicerce-pronuncia-e-prosodia-v1-revisao",
+                "review": {
+                  "id": "alicerce-pronuncia-e-prosodia-v1-revisao",
+                  "prompt": "Reconheça o aspecto de pronúncia observado.\n\nAo ensaiar “psicologia”, a pessoa consulta como articular o grupo inicial de consoantes.",
+                  "topicId": "alicerce-fonetica-e-fonologia",
+                  "explanation": "A observação se concentra na pronúncia de um som ou grupo de sons.",
+                  "options": [
+                    "Variação regional",
+                    "Prosódia da palavra",
+                    "Ortoépia",
+                    "Entonação"
+                  ],
+                  "correctOptionIndex": 2
+                }
+              }
+            ]
+          },
+          {
+            "id": "fase-alicerce-encontros-vocalicos-e-silabas",
+            "title": "Encontros vocálicos e sílabas",
+            "order": 3,
+            "prerequisitePhaseId": "fase-alicerce-fonetica-e-fonologia",
+            "lessons": [
+              {
+                "id": "alicerce-ditongo-tritongo-e-hiato",
+                "version": 1,
+                "editorialCode": "m01-f03-l01",
+                "title": "Ditongo, tritongo e hiato",
+                "order": 1,
+                "objectiveAndTheory": "Observe a divisão silábica. Ditongo e tritongo ficam na mesma sílaba, e no hiato as vogais formam sílabas distintas.",
+                "example": "ai em “pai”. → Ditongo. Há uma vogal e uma semivogal na mesma sílaba.",
+                "practice": [
+                  {
+                    "format": "choice",
+                    "id": "alicerce-ditongo-tritongo-e-hiato-v1-pratica-01",
+                    "prompt": "Classifique o encontro indicado na análise escolar.\n\na-í em “saída”.",
+                    "topicId": "alicerce-encontros-vocalicos-e-silabas",
+                    "explanation": "As duas vogais pertencem a sílabas diferentes.",
+                    "options": [
+                      "Ditongo",
+                      "Tritongo",
+                      "Hiato",
+                      "Sem encontro vocálico"
+                    ],
+                    "correctOptionIndex": 2
+                  },
+                  {
+                    "format": "choice",
+                    "id": "alicerce-ditongo-tritongo-e-hiato-v1-pratica-02",
+                    "prompt": "Classifique o encontro indicado na análise escolar.\n\nuai em “Paraguai”.",
+                    "topicId": "alicerce-encontros-vocalicos-e-silabas",
+                    "explanation": "Há semivogal, vogal e semivogal na mesma sílaba.",
+                    "options": [
+                      "Tritongo",
+                      "Hiato",
+                      "Sem encontro vocálico",
+                      "Ditongo"
+                    ],
+                    "correctOptionIndex": 0
+                  },
+                  {
+                    "format": "choice",
+                    "id": "alicerce-ditongo-tritongo-e-hiato-v1-pratica-03",
+                    "prompt": "Classifique o encontro indicado na análise escolar.\n\na em “pato”.",
+                    "topicId": "alicerce-encontros-vocalicos-e-silabas",
+                    "explanation": "Não há sequência de sons vocálicos no trecho indicado.",
+                    "options": [
+                      "Hiato",
+                      "Sem encontro vocálico",
+                      "Ditongo",
+                      "Tritongo"
+                    ],
+                    "correctOptionIndex": 1
+                  },
+                  {
+                    "format": "choice",
+                    "id": "alicerce-ditongo-tritongo-e-hiato-v1-pratica-04",
+                    "prompt": "Classifique o encontro indicado na análise escolar.\n\nei em “leite”.",
+                    "topicId": "alicerce-encontros-vocalicos-e-silabas",
+                    "explanation": "Há uma vogal e uma semivogal na mesma sílaba.",
+                    "options": [
+                      "Sem encontro vocálico",
+                      "Ditongo",
+                      "Tritongo",
+                      "Hiato"
+                    ],
+                    "correctOptionIndex": 1
+                  },
+                  {
+                    "format": "choice",
+                    "id": "alicerce-ditongo-tritongo-e-hiato-v1-pratica-05",
+                    "prompt": "Classifique o encontro indicado na análise escolar.\n\nuei em “enxaguei”.",
+                    "topicId": "alicerce-encontros-vocalicos-e-silabas",
+                    "explanation": "Há semivogal, vogal e semivogal na mesma sílaba.",
+                    "options": [
+                      "Ditongo",
+                      "Tritongo",
+                      "Hiato",
+                      "Sem encontro vocálico"
+                    ],
+                    "correctOptionIndex": 1
+                  },
+                  {
+                    "format": "choice",
+                    "id": "alicerce-ditongo-tritongo-e-hiato-v1-pratica-06",
+                    "prompt": "Classifique o encontro indicado na análise escolar.\n\no em “bolo”.",
+                    "topicId": "alicerce-encontros-vocalicos-e-silabas",
+                    "explanation": "Não há sequência de sons vocálicos no trecho indicado.",
+                    "options": [
+                      "Tritongo",
+                      "Hiato",
+                      "Sem encontro vocálico",
+                      "Ditongo"
+                    ],
+                    "correctOptionIndex": 2
+                  }
+                ],
+                "reviewQuestionId": "alicerce-ditongo-tritongo-e-hiato-v1-revisao",
+                "review": {
+                  "id": "alicerce-ditongo-tritongo-e-hiato-v1-revisao",
+                  "prompt": "Classifique o encontro indicado na análise escolar.\n\no-e em “poeta”.",
+                  "topicId": "alicerce-encontros-vocalicos-e-silabas",
+                  "explanation": "As duas vogais pertencem a sílabas diferentes.",
+                  "options": [
+                    "Hiato",
+                    "Sem encontro vocálico",
+                    "Ditongo",
+                    "Tritongo"
+                  ],
+                  "correctOptionIndex": 0
+                }
+              },
+              {
+                "id": "alicerce-divisao-silabica",
+                "version": 1,
+                "editorialCode": "m01-f03-l02",
+                "title": "Divisão silábica",
+                "order": 2,
+                "objectiveAndTheory": "Separe os grupos conforme a estrutura da sílaba. Trabalhe com dígrafos que ficam juntos, rr e ss que se separam, encontros consonantais e hiatos.",
+                "example": "fi-lho, observando lh. → Dígrafo inseparável. O grupo indicado fica na mesma sílaba.",
+                "practice": [
+                  {
+                    "format": "choice",
+                    "id": "alicerce-divisao-silabica-v1-pratica-01",
+                    "prompt": "Identifique a justificativa da divisão mostrada.\n\ncar-ro, observando rr.",
+                    "topicId": "alicerce-encontros-vocalicos-e-silabas",
+                    "explanation": "A divisão passa entre as duas letras do dígrafo.",
+                    "options": [
+                      "Dígrafo separável",
+                      "Encontro mantido",
+                      "Hiato separado",
+                      "Dígrafo inseparável"
+                    ],
+                    "correctOptionIndex": 0
+                  },
+                  {
+                    "format": "choice",
+                    "id": "alicerce-divisao-silabica-v1-pratica-02",
+                    "prompt": "Identifique a justificativa da divisão mostrada.\n\nsa-ú-de, observando a e ú.",
+                    "topicId": "alicerce-encontros-vocalicos-e-silabas",
+                    "explanation": "As vogais indicadas ficam em sílabas distintas.",
+                    "options": [
+                      "Encontro mantido",
+                      "Hiato separado",
+                      "Dígrafo inseparável",
+                      "Dígrafo separável"
+                    ],
+                    "correctOptionIndex": 1
+                  },
+                  {
+                    "format": "choice",
+                    "id": "alicerce-divisao-silabica-v1-pratica-03",
+                    "prompt": "Identifique a justificativa da divisão mostrada.\n\na-bra-ço, observando br.",
+                    "topicId": "alicerce-encontros-vocalicos-e-silabas",
+                    "explanation": "O encontro consonantal indicado inicia a mesma sílaba.",
+                    "options": [
+                      "Hiato separado",
+                      "Dígrafo inseparável",
+                      "Dígrafo separável",
+                      "Encontro mantido"
+                    ],
+                    "correctOptionIndex": 3
+                  },
+                  {
+                    "format": "choice",
+                    "id": "alicerce-divisao-silabica-v1-pratica-04",
+                    "prompt": "Identifique a justificativa da divisão mostrada.\n\nni-nho, observando nh.",
+                    "topicId": "alicerce-encontros-vocalicos-e-silabas",
+                    "explanation": "O grupo indicado fica na mesma sílaba.",
+                    "options": [
+                      "Dígrafo inseparável",
+                      "Dígrafo separável",
+                      "Encontro mantido",
+                      "Hiato separado"
+                    ],
+                    "correctOptionIndex": 0
+                  },
+                  {
+                    "format": "choice",
+                    "id": "alicerce-divisao-silabica-v1-pratica-05",
+                    "prompt": "Identifique a justificativa da divisão mostrada.\n\npas-so, observando ss.",
+                    "topicId": "alicerce-encontros-vocalicos-e-silabas",
+                    "explanation": "A divisão passa entre as duas letras do dígrafo.",
+                    "options": [
+                      "Dígrafo separável",
+                      "Encontro mantido",
+                      "Hiato separado",
+                      "Dígrafo inseparável"
+                    ],
+                    "correctOptionIndex": 0
+                  },
+                  {
+                    "format": "choice",
+                    "id": "alicerce-divisao-silabica-v1-pratica-06",
+                    "prompt": "Identifique a justificativa da divisão mostrada.\n\nre-cla-ma-ção, observando cl.",
+                    "topicId": "alicerce-encontros-vocalicos-e-silabas",
+                    "explanation": "O encontro consonantal indicado inicia a mesma sílaba.",
+                    "options": [
+                      "Encontro mantido",
+                      "Hiato separado",
+                      "Dígrafo inseparável",
+                      "Dígrafo separável"
+                    ],
+                    "correctOptionIndex": 0
+                  }
+                ],
+                "reviewQuestionId": "alicerce-divisao-silabica-v1-revisao",
+                "review": {
+                  "id": "alicerce-divisao-silabica-v1-revisao",
+                  "prompt": "Identifique a justificativa da divisão mostrada.\n\npo-e-ta, observando o e e.",
+                  "topicId": "alicerce-encontros-vocalicos-e-silabas",
+                  "explanation": "As vogais indicadas ficam em sílabas distintas.",
+                  "options": [
+                    "Hiato separado",
+                    "Dígrafo inseparável",
+                    "Dígrafo separável",
+                    "Encontro mantido"
+                  ],
+                  "correctOptionIndex": 0
+                }
+              },
+              {
+                "id": "alicerce-silaba-tonica",
+                "version": 1,
+                "editorialCode": "m01-f03-l03",
+                "title": "Sílaba tônica",
+                "order": 3,
+                "objectiveAndTheory": "Conte a partir do fim para distinguir oxítonas, paroxítonas e proparoxítonas. Uma palavra de uma sílaba com força própria é um monossílabo tônico.",
+                "example": "café. → Oxítona. A última sílaba é tônica.",
+                "practice": [
+                  {
+                    "format": "choice",
+                    "id": "alicerce-silaba-tonica-v1-pratica-01",
+                    "prompt": "Classifique a palavra pela posição da sílaba tônica.\n\ncaderno.",
+                    "topicId": "alicerce-encontros-vocalicos-e-silabas",
+                    "explanation": "A penúltima sílaba é tônica.",
+                    "options": [
+                      "Proparoxítona",
+                      "Monossílabo tônico",
+                      "Oxítona",
+                      "Paroxítona"
+                    ],
+                    "correctOptionIndex": 3
+                  },
+                  {
+                    "format": "choice",
+                    "id": "alicerce-silaba-tonica-v1-pratica-02",
+                    "prompt": "Classifique a palavra pela posição da sílaba tônica.\n\nmúsica.",
+                    "topicId": "alicerce-encontros-vocalicos-e-silabas",
+                    "explanation": "A antepenúltima sílaba é tônica.",
+                    "options": [
+                      "Monossílabo tônico",
+                      "Oxítona",
+                      "Paroxítona",
+                      "Proparoxítona"
+                    ],
+                    "correctOptionIndex": 3
+                  },
+                  {
+                    "format": "choice",
+                    "id": "alicerce-silaba-tonica-v1-pratica-03",
+                    "prompt": "Classifique a palavra pela posição da sílaba tônica.\n\npé.",
+                    "topicId": "alicerce-encontros-vocalicos-e-silabas",
+                    "explanation": "Uma única sílaba é pronunciada com força própria.",
+                    "options": [
+                      "Oxítona",
+                      "Paroxítona",
+                      "Proparoxítona",
+                      "Monossílabo tônico"
+                    ],
+                    "correctOptionIndex": 3
+                  },
+                  {
+                    "format": "choice",
+                    "id": "alicerce-silaba-tonica-v1-pratica-04",
+                    "prompt": "Classifique a palavra pela posição da sílaba tônica.\n\nabacaxi.",
+                    "topicId": "alicerce-encontros-vocalicos-e-silabas",
+                    "explanation": "A última sílaba é tônica.",
+                    "options": [
+                      "Paroxítona",
+                      "Proparoxítona",
+                      "Monossílabo tônico",
+                      "Oxítona"
+                    ],
+                    "correctOptionIndex": 3
+                  },
+                  {
+                    "format": "choice",
+                    "id": "alicerce-silaba-tonica-v1-pratica-05",
+                    "prompt": "Classifique a palavra pela posição da sílaba tônica.\n\nlâmpada.",
+                    "topicId": "alicerce-encontros-vocalicos-e-silabas",
+                    "explanation": "A antepenúltima sílaba é tônica.",
+                    "options": [
+                      "Proparoxítona",
+                      "Monossílabo tônico",
+                      "Oxítona",
+                      "Paroxítona"
+                    ],
+                    "correctOptionIndex": 0
+                  },
+                  {
+                    "format": "choice",
+                    "id": "alicerce-silaba-tonica-v1-pratica-06",
+                    "prompt": "Classifique a palavra pela posição da sílaba tônica.\n\njanela.",
+                    "topicId": "alicerce-encontros-vocalicos-e-silabas",
+                    "explanation": "A penúltima sílaba é tônica.",
+                    "options": [
+                      "Monossílabo tônico",
+                      "Oxítona",
+                      "Paroxítona",
+                      "Proparoxítona"
+                    ],
+                    "correctOptionIndex": 2
+                  }
+                ],
+                "reviewQuestionId": "alicerce-silaba-tonica-v1-revisao",
+                "review": {
+                  "id": "alicerce-silaba-tonica-v1-revisao",
+                  "prompt": "Classifique a palavra pela posição da sílaba tônica.\n\nmês.",
+                  "topicId": "alicerce-encontros-vocalicos-e-silabas",
+                  "explanation": "Uma única sílaba é pronunciada com força própria.",
+                  "options": [
+                    "Oxítona",
+                    "Paroxítona",
+                    "Proparoxítona",
+                    "Monossílabo tônico"
+                  ],
+                  "correctOptionIndex": 3
+                }
+              }
+            ]
+          },
+          {
+            "id": "fase-alicerce-acentuacao",
+            "title": "Acentuação",
+            "order": 4,
+            "prerequisitePhaseId": "fase-alicerce-encontros-vocalicos-e-silabas",
+            "lessons": [
+              {
+                "id": "alicerce-monossilabos-tonicos-e-oxitonas",
+                "version": 1,
+                "editorialCode": "m01-f04-l01",
+                "title": "Monossílabos tônicos e oxítonas",
+                "order": 1,
+                "objectiveAndTheory": "Aplique as terminações usuais dos monossílabos e das oxítonas. As oxítonas terminadas em a, e, o, em e ens recebem acento nos casos previstos. Compare com palavras que terminam em i ou u.",
+                "example": "café. → Oxítona em a, e ou o. A terminação enquadra a oxítona na regra de acentuação.",
+                "practice": [
+                  {
+                    "format": "choice",
+                    "id": "alicerce-monossilabos-tonicos-e-oxitonas-v1-pratica-01",
+                    "prompt": "Selecione a explicação aplicável à grafia da palavra.\n\npá.",
+                    "topicId": "acentuacao",
+                    "explanation": "A terminação enquadra o monossílabo na regra de acentuação.",
+                    "options": [
+                      "Oxítona em a, e ou o",
+                      "Oxítona em em ou ens",
+                      "Oxítona fora dessas terminações",
+                      "Monossílabo tônico em a, e ou o"
+                    ],
+                    "correctOptionIndex": 3
+                  },
+                  {
+                    "format": "choice",
+                    "id": "alicerce-monossilabos-tonicos-e-oxitonas-v1-pratica-02",
+                    "prompt": "Selecione a explicação aplicável à grafia da palavra.\n\narmazém.",
+                    "topicId": "acentuacao",
+                    "explanation": "A terminação da oxítona pede acento.",
+                    "options": [
+                      "Oxítona em em ou ens",
+                      "Oxítona fora dessas terminações",
+                      "Monossílabo tônico em a, e ou o",
+                      "Oxítona em a, e ou o"
+                    ],
+                    "correctOptionIndex": 0
+                  },
+                  {
+                    "format": "choice",
+                    "id": "alicerce-monossilabos-tonicos-e-oxitonas-v1-pratica-03",
+                    "prompt": "Selecione a explicação aplicável à grafia da palavra.\n\nabacaxi.",
+                    "topicId": "acentuacao",
+                    "explanation": "A palavra não recebe acento por nenhuma das terminações estudadas.",
+                    "options": [
+                      "Oxítona fora dessas terminações",
+                      "Monossílabo tônico em a, e ou o",
+                      "Oxítona em a, e ou o",
+                      "Oxítona em em ou ens"
+                    ],
+                    "correctOptionIndex": 0
+                  },
+                  {
+                    "format": "choice",
+                    "id": "alicerce-monossilabos-tonicos-e-oxitonas-v1-pratica-04",
+                    "prompt": "Selecione a explicação aplicável à grafia da palavra.\n\ncipó.",
+                    "topicId": "acentuacao",
+                    "explanation": "A terminação enquadra a oxítona na regra de acentuação.",
+                    "options": [
+                      "Monossílabo tônico em a, e ou o",
+                      "Oxítona em a, e ou o",
+                      "Oxítona em em ou ens",
+                      "Oxítona fora dessas terminações"
+                    ],
+                    "correctOptionIndex": 1
+                  },
+                  {
+                    "format": "choice",
+                    "id": "alicerce-monossilabos-tonicos-e-oxitonas-v1-pratica-05",
+                    "prompt": "Selecione a explicação aplicável à grafia da palavra.\n\npós.",
+                    "topicId": "acentuacao",
+                    "explanation": "A terminação enquadra o monossílabo na regra de acentuação.",
+                    "options": [
+                      "Oxítona em a, e ou o",
+                      "Oxítona em em ou ens",
+                      "Oxítona fora dessas terminações",
+                      "Monossílabo tônico em a, e ou o"
+                    ],
+                    "correctOptionIndex": 3
+                  },
+                  {
+                    "format": "choice",
+                    "id": "alicerce-monossilabos-tonicos-e-oxitonas-v1-pratica-06",
+                    "prompt": "Selecione a explicação aplicável à grafia da palavra.\n\ncaju.",
+                    "topicId": "acentuacao",
+                    "explanation": "A palavra não recebe acento por nenhuma das terminações estudadas.",
+                    "options": [
+                      "Oxítona em em ou ens",
+                      "Oxítona fora dessas terminações",
+                      "Monossílabo tônico em a, e ou o",
+                      "Oxítona em a, e ou o"
+                    ],
+                    "correctOptionIndex": 1
+                  }
+                ],
+                "reviewQuestionId": "alicerce-monossilabos-tonicos-e-oxitonas-v1-revisao",
+                "review": {
+                  "id": "alicerce-monossilabos-tonicos-e-oxitonas-v1-revisao",
+                  "prompt": "Selecione a explicação aplicável à grafia da palavra.\n\nparabéns.",
+                  "topicId": "acentuacao",
+                  "explanation": "A terminação da oxítona pede acento.",
+                  "options": [
+                    "Oxítona fora dessas terminações",
+                    "Monossílabo tônico em a, e ou o",
+                    "Oxítona em a, e ou o",
+                    "Oxítona em em ou ens"
+                  ],
+                  "correctOptionIndex": 3
+                }
+              },
+              {
+                "id": "alicerce-paroxitonas-e-proparoxitonas",
+                "version": 1,
+                "editorialCode": "m01-f04-l02",
+                "title": "Paroxítonas e proparoxítonas",
+                "order": 2,
+                "objectiveAndTheory": "As proparoxítonas recebem acento gráfico. Entre as paroxítonas, compare terminações usuais sem acento com terminações acentuadas, como l, r, n, x, i, is e ditongos na análise escolar.",
+                "example": "médico. → Proparoxítona. A sílaba tônica é a antepenúltima, e a palavra recebe acento.",
+                "practice": [
+                  {
+                    "format": "choice",
+                    "id": "alicerce-paroxitonas-e-proparoxitonas-v1-pratica-01",
+                    "prompt": "Escolha a regra que explica a grafia.\n\ntátil.",
+                    "topicId": "acentuacao",
+                    "explanation": "A terminação da paroxítona está entre as acentuadas estudadas.",
+                    "options": [
+                      "Paroxítona com terminação sem acento",
+                      "Oxítona",
+                      "Proparoxítona",
+                      "Paroxítona com terminação acentuada"
+                    ],
+                    "correctOptionIndex": 3
+                  },
+                  {
+                    "format": "choice",
+                    "id": "alicerce-paroxitonas-e-proparoxitonas-v1-pratica-02",
+                    "prompt": "Escolha a regra que explica a grafia.\n\ncadeira.",
+                    "topicId": "acentuacao",
+                    "explanation": "A terminação da paroxítona não pede acento nesta palavra.",
+                    "options": [
+                      "Oxítona",
+                      "Proparoxítona",
+                      "Paroxítona com terminação acentuada",
+                      "Paroxítona com terminação sem acento"
+                    ],
+                    "correctOptionIndex": 3
+                  },
+                  {
+                    "format": "choice",
+                    "id": "alicerce-paroxitonas-e-proparoxitonas-v1-pratica-03",
+                    "prompt": "Escolha a regra que explica a grafia.\n\njacaré.",
+                    "topicId": "acentuacao",
+                    "explanation": "A sílaba tônica é a última, então é outra regra.",
+                    "options": [
+                      "Proparoxítona",
+                      "Paroxítona com terminação acentuada",
+                      "Paroxítona com terminação sem acento",
+                      "Oxítona"
+                    ],
+                    "correctOptionIndex": 3
+                  },
+                  {
+                    "format": "choice",
+                    "id": "alicerce-paroxitonas-e-proparoxitonas-v1-pratica-04",
+                    "prompt": "Escolha a regra que explica a grafia.\n\naçúcar.",
+                    "topicId": "acentuacao",
+                    "explanation": "A terminação da paroxítona está entre as acentuadas estudadas.",
+                    "options": [
+                      "Paroxítona com terminação acentuada",
+                      "Paroxítona com terminação sem acento",
+                      "Oxítona",
+                      "Proparoxítona"
+                    ],
+                    "correctOptionIndex": 0
+                  },
+                  {
+                    "format": "choice",
+                    "id": "alicerce-paroxitonas-e-proparoxitonas-v1-pratica-05",
+                    "prompt": "Escolha a regra que explica a grafia.\n\npássaro.",
+                    "topicId": "acentuacao",
+                    "explanation": "A sílaba tônica é a antepenúltima, e a palavra recebe acento.",
+                    "options": [
+                      "Paroxítona com terminação sem acento",
+                      "Oxítona",
+                      "Proparoxítona",
+                      "Paroxítona com terminação acentuada"
+                    ],
+                    "correctOptionIndex": 2
+                  },
+                  {
+                    "format": "choice",
+                    "id": "alicerce-paroxitonas-e-proparoxitonas-v1-pratica-06",
+                    "prompt": "Escolha a regra que explica a grafia.\n\nfarol.",
+                    "topicId": "acentuacao",
+                    "explanation": "A sílaba tônica é a última, então é outra regra.",
+                    "options": [
+                      "Oxítona",
+                      "Proparoxítona",
+                      "Paroxítona com terminação acentuada",
+                      "Paroxítona com terminação sem acento"
+                    ],
+                    "correctOptionIndex": 0
+                  }
+                ],
+                "reviewQuestionId": "alicerce-paroxitonas-e-proparoxitonas-v1-revisao",
+                "review": {
+                  "id": "alicerce-paroxitonas-e-proparoxitonas-v1-revisao",
+                  "prompt": "Escolha a regra que explica a grafia.\n\ntelefone.",
+                  "topicId": "acentuacao",
+                  "explanation": "A terminação da paroxítona não pede acento nesta palavra.",
+                  "options": [
+                    "Proparoxítona",
+                    "Paroxítona com terminação acentuada",
+                    "Paroxítona com terminação sem acento",
+                    "Oxítona"
+                  ],
+                  "correctOptionIndex": 2
+                }
+              },
+              {
+                "id": "alicerce-acentuacao",
+                "version": 2,
+                "editorialCode": "m01-f04-l03",
+                "title": "Hiatos, ditongos e acentos diferenciais",
+                "order": 3,
+                "objectiveAndTheory": "Compare a acentuação do i ou u tônico em certos hiatos, os ditongos abertos e grafias que distinguem formas como pôde e pode.",
+                "example": "saída. → I ou U tônico em hiato. O i ou u tônico está em sílaba própria nas condições da regra.",
+                "practice": [
+                  {
+                    "format": "choice",
+                    "id": "alicerce-acentuacao-v2-pratica-01",
+                    "prompt": "Escolha o motivo da grafia mostrada.\n\nOntem ele pôde sair.",
+                    "topicId": "acentuacao",
+                    "explanation": "O acento distingue a forma de outra com grafia semelhante.",
+                    "options": [
+                      "Acento diferencial",
+                      "I ou U tônico em hiato",
+                      "Ditongo aberto em oxítona",
+                      "Ditongo aberto em paroxítona"
+                    ],
+                    "correctOptionIndex": 0
+                  },
+                  {
+                    "format": "choice",
+                    "id": "alicerce-acentuacao-v2-pratica-02",
+                    "prompt": "Escolha o motivo da grafia mostrada.\n\nideia.",
+                    "topicId": "acentuacao",
+                    "explanation": "O ditongo aberto não recebe acento nessa classe de palavras.",
+                    "options": [
+                      "I ou U tônico em hiato",
+                      "Ditongo aberto em oxítona",
+                      "Ditongo aberto em paroxítona",
+                      "Acento diferencial"
+                    ],
+                    "correctOptionIndex": 2
+                  },
+                  {
+                    "format": "choice",
+                    "id": "alicerce-acentuacao-v2-pratica-03",
+                    "prompt": "Escolha o motivo da grafia mostrada.\n\nherói.",
+                    "topicId": "acentuacao",
+                    "explanation": "O ditongo aberto tônico no final da palavra recebe acento.",
+                    "options": [
+                      "Ditongo aberto em oxítona",
+                      "Ditongo aberto em paroxítona",
+                      "Acento diferencial",
+                      "I ou U tônico em hiato"
+                    ],
+                    "correctOptionIndex": 0
+                  },
+                  {
+                    "format": "choice",
+                    "id": "alicerce-acentuacao-v2-pratica-04",
+                    "prompt": "Escolha o motivo da grafia mostrada.\n\nsaúde.",
+                    "topicId": "acentuacao",
+                    "explanation": "O i ou u tônico está em sílaba própria nas condições da regra.",
+                    "options": [
+                      "Ditongo aberto em paroxítona",
+                      "Acento diferencial",
+                      "I ou U tônico em hiato",
+                      "Ditongo aberto em oxítona"
+                    ],
+                    "correctOptionIndex": 2
+                  },
+                  {
+                    "format": "choice",
+                    "id": "alicerce-acentuacao-v2-pratica-05",
+                    "prompt": "Escolha o motivo da grafia mostrada.\n\nchapéu.",
+                    "topicId": "acentuacao",
+                    "explanation": "O ditongo aberto tônico no final da palavra recebe acento.",
+                    "options": [
+                      "Acento diferencial",
+                      "I ou U tônico em hiato",
+                      "Ditongo aberto em oxítona",
+                      "Ditongo aberto em paroxítona"
+                    ],
+                    "correctOptionIndex": 2
+                  },
+                  {
+                    "format": "choice",
+                    "id": "alicerce-acentuacao-v2-pratica-06",
+                    "prompt": "Escolha o motivo da grafia mostrada.\n\njiboia.",
+                    "topicId": "acentuacao",
+                    "explanation": "O ditongo aberto não recebe acento nessa classe de palavras.",
+                    "options": [
+                      "I ou U tônico em hiato",
+                      "Ditongo aberto em oxítona",
+                      "Ditongo aberto em paroxítona",
+                      "Acento diferencial"
+                    ],
+                    "correctOptionIndex": 2
+                  }
+                ],
+                "reviewQuestionId": "alicerce-acentuacao-v2-revisao",
+                "review": {
+                  "id": "alicerce-acentuacao-v2-revisao",
+                  "prompt": "Escolha o motivo da grafia mostrada.\n\nVou pôr a caixa na mesa.",
+                  "topicId": "acentuacao",
+                  "explanation": "O acento distingue a forma de outra com grafia semelhante.",
+                  "options": [
+                    "Ditongo aberto em oxítona",
+                    "Ditongo aberto em paroxítona",
+                    "Acento diferencial",
+                    "I ou U tônico em hiato"
+                  ],
+                  "correctOptionIndex": 2
+                }
+              }
+            ]
+          },
+          {
+            "id": "fase-alicerce-ortografia",
+            "title": "Ortografia",
+            "order": 5,
+            "prerequisitePhaseId": "fase-alicerce-acentuacao",
+            "lessons": [
+              {
+                "id": "alicerce-s-z-ss-e-c",
+                "version": 1,
+                "editorialCode": "m01-f05-l01",
+                "title": "S, Z, SS e Ç",
+                "order": 1,
+                "objectiveAndTheory": "Distinga grafias do som /s/ pelo contexto e por famílias de palavras. Compare sufixos como -ez, bases conhecidas e a posição da letra na palavra.",
+                "example": "uma ca__a para morar. → s. A grafia dessa palavra usa s na posição indicada.",
+                "practice": [
+                  {
+                    "format": "choice",
+                    "id": "alicerce-s-z-ss-e-c-v1-pratica-01",
+                    "prompt": "Escolha a(s) letra(s) que completam a lacuna.\n\nprofe__ora de português.",
+                    "topicId": "alicerce-ortografia",
+                    "explanation": "A grafia dessa palavra usa ss entre vogais.",
+                    "options": [
+                      "ss",
+                      "ç",
+                      "s",
+                      "z"
+                    ],
+                    "correctOptionIndex": 0
+                  },
+                  {
+                    "format": "choice",
+                    "id": "alicerce-s-z-ss-e-c-v1-pratica-02",
+                    "prompt": "Escolha a(s) letra(s) que completam a lacuna.\n\na cabe__a do boneco.",
+                    "topicId": "alicerce-ortografia",
+                    "explanation": "A grafia dessa palavra usa ç antes de a, o ou u.",
+                    "options": [
+                      "ç",
+                      "s",
+                      "z",
+                      "ss"
+                    ],
+                    "correctOptionIndex": 0
+                  },
+                  {
+                    "format": "choice",
+                    "id": "alicerce-s-z-ss-e-c-v1-pratica-03",
+                    "prompt": "Escolha a(s) letra(s) que completam a lacuna.\n\na timide__ do personagem.",
+                    "topicId": "alicerce-ortografia",
+                    "explanation": "A grafia dessa palavra usa z na posição indicada.",
+                    "options": [
+                      "s",
+                      "z",
+                      "ss",
+                      "ç"
+                    ],
+                    "correctOptionIndex": 1
+                  },
+                  {
+                    "format": "choice",
+                    "id": "alicerce-s-z-ss-e-c-v1-pratica-04",
+                    "prompt": "Escolha a(s) letra(s) que completam a lacuna.\n\numa ro__a vermelha com espinhos.",
+                    "topicId": "alicerce-ortografia",
+                    "explanation": "A grafia dessa palavra usa s na posição indicada.",
+                    "options": [
+                      "z",
+                      "ss",
+                      "ç",
+                      "s"
+                    ],
+                    "correctOptionIndex": 3
+                  },
+                  {
+                    "format": "choice",
+                    "id": "alicerce-s-z-ss-e-c-v1-pratica-05",
+                    "prompt": "Escolha a(s) letra(s) que completam a lacuna.\n\na crian__a brincou.",
+                    "topicId": "alicerce-ortografia",
+                    "explanation": "A grafia dessa palavra usa ç antes de a, o ou u.",
+                    "options": [
+                      "ss",
+                      "ç",
+                      "s",
+                      "z"
+                    ],
+                    "correctOptionIndex": 1
+                  },
+                  {
+                    "format": "choice",
+                    "id": "alicerce-s-z-ss-e-c-v1-pratica-06",
+                    "prompt": "Escolha a(s) letra(s) que completam a lacuna.\n\npeguei o ônibus e paguei a pa__agem.",
+                    "topicId": "alicerce-ortografia",
+                    "explanation": "A grafia dessa palavra usa ss entre vogais.",
+                    "options": [
+                      "ç",
+                      "s",
+                      "z",
+                      "ss"
+                    ],
+                    "correctOptionIndex": 3
+                  }
+                ],
+                "reviewQuestionId": "alicerce-s-z-ss-e-c-v1-revisao",
+                "review": {
+                  "id": "alicerce-s-z-ss-e-c-v1-revisao",
+                  "prompt": "Escolha a(s) letra(s) que completam a lacuna.\n\na bele__a do entardecer.",
+                  "topicId": "alicerce-ortografia",
+                  "explanation": "A grafia dessa palavra usa z na posição indicada.",
+                  "options": [
+                    "s",
+                    "z",
+                    "ss",
+                    "ç"
+                  ],
+                  "correctOptionIndex": 1
+                }
+              },
+              {
+                "id": "alicerce-g-j-x-e-ch",
+                "version": 1,
+                "editorialCode": "m01-f05-l02",
+                "title": "G, J, X e CH",
+                "order": 2,
+                "objectiveAndTheory": "Use famílias de palavras, regularidades e consulta ao vocabulário ortográfico. O som sozinho pode admitir mais de uma grafia em palavras diferentes.",
+                "example": "uma via__em longa. → g. A palavra é grafada com g neste ponto.",
+                "practice": [
+                  {
+                    "format": "choice",
+                    "id": "alicerce-g-j-x-e-ch-v1-pratica-01",
+                    "prompt": "Escolha a grafia que completa a palavra no contexto.\n\nEspero que eles via__em bem.",
+                    "topicId": "alicerce-ortografia",
+                    "explanation": "A palavra é grafada com j neste ponto.",
+                    "options": [
+                      "ch",
+                      "g",
+                      "j",
+                      "x"
+                    ],
+                    "correctOptionIndex": 2
+                  },
+                  {
+                    "format": "choice",
+                    "id": "alicerce-g-j-x-e-ch-v1-pratica-02",
+                    "prompt": "Escolha a grafia que completa a palavra no contexto.\n\nO __uveiro quebrou.",
+                    "topicId": "alicerce-ortografia",
+                    "explanation": "A palavra é grafada com ch neste ponto.",
+                    "options": [
+                      "g",
+                      "j",
+                      "x",
+                      "ch"
+                    ],
+                    "correctOptionIndex": 3
+                  },
+                  {
+                    "format": "choice",
+                    "id": "alicerce-g-j-x-e-ch-v1-pratica-03",
+                    "prompt": "Escolha a grafia que completa a palavra no contexto.\n\nRecebi a cai__a ontem.",
+                    "topicId": "alicerce-ortografia",
+                    "explanation": "A palavra é grafada com x neste ponto.",
+                    "options": [
+                      "j",
+                      "x",
+                      "ch",
+                      "g"
+                    ],
+                    "correctOptionIndex": 1
+                  },
+                  {
+                    "format": "choice",
+                    "id": "alicerce-g-j-x-e-ch-v1-pratica-04",
+                    "prompt": "Escolha a grafia que completa a palavra no contexto.\n\nA __irafa se alimentou.",
+                    "topicId": "alicerce-ortografia",
+                    "explanation": "A palavra é grafada com g neste ponto.",
+                    "options": [
+                      "x",
+                      "ch",
+                      "g",
+                      "j"
+                    ],
+                    "correctOptionIndex": 2
+                  },
+                  {
+                    "format": "choice",
+                    "id": "alicerce-g-j-x-e-ch-v1-pratica-05",
+                    "prompt": "Escolha a grafia que completa a palavra no contexto.\n\nColoque a __ave na gaveta.",
+                    "topicId": "alicerce-ortografia",
+                    "explanation": "A palavra é grafada com ch neste ponto.",
+                    "options": [
+                      "ch",
+                      "g",
+                      "j",
+                      "x"
+                    ],
+                    "correctOptionIndex": 0
+                  },
+                  {
+                    "format": "choice",
+                    "id": "alicerce-g-j-x-e-ch-v1-pratica-06",
+                    "prompt": "Escolha a grafia que completa a palavra no contexto.\n\nO cano estava su__o.",
+                    "topicId": "alicerce-ortografia",
+                    "explanation": "A palavra é grafada com j neste ponto.",
+                    "options": [
+                      "g",
+                      "j",
+                      "x",
+                      "ch"
+                    ],
+                    "correctOptionIndex": 1
+                  }
+                ],
+                "reviewQuestionId": "alicerce-g-j-x-e-ch-v1-revisao",
+                "review": {
+                  "id": "alicerce-g-j-x-e-ch-v1-revisao",
+                  "prompt": "Escolha a grafia que completa a palavra no contexto.\n\nA professora pediu um e__emplo.",
+                  "topicId": "alicerce-ortografia",
+                  "explanation": "A palavra é grafada com x neste ponto.",
+                  "options": [
+                    "j",
+                    "x",
+                    "ch",
+                    "g"
+                  ],
+                  "correctOptionIndex": 1
+                }
+              },
+              {
+                "id": "alicerce-e-i-e-o-u",
+                "version": 1,
+                "editorialCode": "m01-f05-l03",
+                "title": "E/I e O/U",
+                "order": 3,
+                "objectiveAndTheory": "Compare a escrita com a pronúncia cotidiana. Vogais átonas podem soar parecidas, e conhecer a família ou a forma do verbo ajuda a estabelecer a grafia.",
+                "example": "É pr__ciso revisar o aviso. → e. A forma escrita usa e nessa posição.",
+                "practice": [
+                  {
+                    "format": "choice",
+                    "id": "alicerce-e-i-e-o-u-v1-pratica-01",
+                    "prompt": "Escolha a vogal que falta na grafia padrão.\n\nO técnico vai corr__gir o defeito.",
+                    "topicId": "alicerce-ortografia",
+                    "explanation": "A forma escrita usa i nessa posição.",
+                    "options": [
+                      "e",
+                      "i",
+                      "o",
+                      "u"
+                    ],
+                    "correctOptionIndex": 1
+                  },
+                  {
+                    "format": "choice",
+                    "id": "alicerce-e-i-e-o-u-v1-pratica-02",
+                    "prompt": "Escolha a vogal que falta na grafia padrão.\n\nO leite ferveu no f__gão.",
+                    "topicId": "alicerce-ortografia",
+                    "explanation": "A forma escrita usa o nessa posição.",
+                    "options": [
+                      "i",
+                      "o",
+                      "u",
+                      "e"
+                    ],
+                    "correctOptionIndex": 1
+                  },
+                  {
+                    "format": "choice",
+                    "id": "alicerce-e-i-e-o-u-v1-pratica-03",
+                    "prompt": "Escolha a vogal que falta na grafia padrão.\n\nO c__rtume funciona cedo.",
+                    "topicId": "alicerce-ortografia",
+                    "explanation": "A forma escrita usa u nessa posição.",
+                    "options": [
+                      "o",
+                      "u",
+                      "e",
+                      "i"
+                    ],
+                    "correctOptionIndex": 1
+                  },
+                  {
+                    "format": "choice",
+                    "id": "alicerce-e-i-e-o-u-v1-pratica-04",
+                    "prompt": "Escolha a vogal que falta na grafia padrão.\n\nEste é um projeto inic__al.",
+                    "topicId": "alicerce-ortografia",
+                    "explanation": "A forma escrita usa i nessa posição.",
+                    "options": [
+                      "u",
+                      "e",
+                      "i",
+                      "o"
+                    ],
+                    "correctOptionIndex": 2
+                  },
+                  {
+                    "format": "choice",
+                    "id": "alicerce-e-i-e-o-u-v1-pratica-05",
+                    "prompt": "Escolha a vogal que falta na grafia padrão.\n\nO diretor pediu que você esp__re.",
+                    "topicId": "alicerce-ortografia",
+                    "explanation": "A forma escrita usa e nessa posição.",
+                    "options": [
+                      "e",
+                      "i",
+                      "o",
+                      "u"
+                    ],
+                    "correctOptionIndex": 0
+                  },
+                  {
+                    "format": "choice",
+                    "id": "alicerce-e-i-e-o-u-v1-pratica-06",
+                    "prompt": "Escolha a vogal que falta na grafia padrão.\n\nA água estava t__rva.",
+                    "topicId": "alicerce-ortografia",
+                    "explanation": "A forma escrita usa u nessa posição.",
+                    "options": [
+                      "i",
+                      "o",
+                      "u",
+                      "e"
+                    ],
+                    "correctOptionIndex": 2
+                  }
+                ],
+                "reviewQuestionId": "alicerce-e-i-e-o-u-v1-revisao",
+                "review": {
+                  "id": "alicerce-e-i-e-o-u-v1-revisao",
+                  "prompt": "Escolha a vogal que falta na grafia padrão.\n\nO menino guardou o b__neco.",
+                  "topicId": "alicerce-ortografia",
+                  "explanation": "A forma escrita usa o nessa posição.",
+                  "options": [
+                    "o",
+                    "u",
+                    "e",
+                    "i"
+                  ],
+                  "correctOptionIndex": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "fase-alicerce-convencoes-da-escrita",
+            "title": "Convenções da escrita",
+            "order": 6,
+            "prerequisitePhaseId": "fase-alicerce-ortografia",
+            "lessons": [
+              {
+                "id": "alicerce-hifen-com-prefixos",
+                "version": 1,
+                "editorialCode": "m01-f06-l01",
+                "title": "Hífen com prefixos",
+                "order": 1,
+                "objectiveAndTheory": "Observe a letra final do prefixo e a inicial do segundo elemento. Estude h inicial, vogais iguais ou diferentes e duplicação de r e s.",
+                "example": "micro-ondas. → Hífen por vogais iguais. O prefixo termina na mesma vogal que inicia o segundo elemento.",
+                "practice": [
+                  {
+                    "format": "choice",
+                    "id": "alicerce-hifen-com-prefixos-v1-pratica-01",
+                    "prompt": "Associe a palavra à regra principal que explica sua grafia.\n\nanti-higiênico.",
+                    "topicId": "alicerce-convencoes-da-escrita",
+                    "explanation": "A presença de h no início do segundo elemento pede hífen neste caso.",
+                    "options": [
+                      "Junção com r ou s duplicado",
+                      "Hífen por vogais iguais",
+                      "Hífen antes de h",
+                      "Junção com vogais diferentes"
+                    ],
+                    "correctOptionIndex": 2
+                  },
+                  {
+                    "format": "choice",
+                    "id": "alicerce-hifen-com-prefixos-v1-pratica-02",
+                    "prompt": "Associe a palavra à regra principal que explica sua grafia.\n\nautoescola.",
+                    "topicId": "alicerce-convencoes-da-escrita",
+                    "explanation": "Vogais diferentes se unem sem hífen neste caso.",
+                    "options": [
+                      "Hífen por vogais iguais",
+                      "Hífen antes de h",
+                      "Junção com vogais diferentes",
+                      "Junção com r ou s duplicado"
+                    ],
+                    "correctOptionIndex": 2
+                  },
+                  {
+                    "format": "choice",
+                    "id": "alicerce-hifen-com-prefixos-v1-pratica-03",
+                    "prompt": "Associe a palavra à regra principal que explica sua grafia.\n\nantirracista.",
+                    "topicId": "alicerce-convencoes-da-escrita",
+                    "explanation": "Após prefixo terminado em vogal, duplica-se o r ou s inicial neste caso.",
+                    "options": [
+                      "Hífen antes de h",
+                      "Junção com vogais diferentes",
+                      "Junção com r ou s duplicado",
+                      "Hífen por vogais iguais"
+                    ],
+                    "correctOptionIndex": 2
+                  },
+                  {
+                    "format": "choice",
+                    "id": "alicerce-hifen-com-prefixos-v1-pratica-04",
+                    "prompt": "Associe a palavra à regra principal que explica sua grafia.\n\ncontra-ataque.",
+                    "topicId": "alicerce-convencoes-da-escrita",
+                    "explanation": "O prefixo termina na mesma vogal que inicia o segundo elemento.",
+                    "options": [
+                      "Junção com vogais diferentes",
+                      "Junção com r ou s duplicado",
+                      "Hífen por vogais iguais",
+                      "Hífen antes de h"
+                    ],
+                    "correctOptionIndex": 2
+                  },
+                  {
+                    "format": "choice",
+                    "id": "alicerce-hifen-com-prefixos-v1-pratica-05",
+                    "prompt": "Associe a palavra à regra principal que explica sua grafia.\n\ninfraestrutura.",
+                    "topicId": "alicerce-convencoes-da-escrita",
+                    "explanation": "Vogais diferentes se unem sem hífen neste caso.",
+                    "options": [
+                      "Junção com r ou s duplicado",
+                      "Hífen por vogais iguais",
+                      "Hífen antes de h",
+                      "Junção com vogais diferentes"
+                    ],
+                    "correctOptionIndex": 3
+                  },
+                  {
+                    "format": "choice",
+                    "id": "alicerce-hifen-com-prefixos-v1-pratica-06",
+                    "prompt": "Associe a palavra à regra principal que explica sua grafia.\n\nultrassom.",
+                    "topicId": "alicerce-convencoes-da-escrita",
+                    "explanation": "Após prefixo terminado em vogal, duplica-se o r ou s inicial neste caso.",
+                    "options": [
+                      "Hífen por vogais iguais",
+                      "Hífen antes de h",
+                      "Junção com vogais diferentes",
+                      "Junção com r ou s duplicado"
+                    ],
+                    "correctOptionIndex": 3
+                  }
+                ],
+                "reviewQuestionId": "alicerce-hifen-com-prefixos-v1-revisao",
+                "review": {
+                  "id": "alicerce-hifen-com-prefixos-v1-revisao",
+                  "prompt": "Associe a palavra à regra principal que explica sua grafia.\n\nsuper-homem.",
+                  "topicId": "alicerce-convencoes-da-escrita",
+                  "explanation": "A presença de h no início do segundo elemento pede hífen neste caso.",
+                  "options": [
+                    "Hífen antes de h",
+                    "Junção com vogais diferentes",
+                    "Junção com r ou s duplicado",
+                    "Hífen por vogais iguais"
+                  ],
+                  "correctOptionIndex": 0
+                }
+              },
+              {
+                "id": "alicerce-hifen-em-compostos",
+                "version": 1,
+                "editorialCode": "m01-f06-l02",
+                "title": "Hífen em compostos",
+                "order": 2,
+                "objectiveAndTheory": "Diferencie compostos com hífen, locuções sem hífen e formas consagradas pela escrita. Consulte o VOLP para exceções.",
+                "example": "guarda-chuva. → Composto com hífen. Os elementos mantêm sua forma e o composto é registrado com hífen.",
+                "practice": [
+                  {
+                    "format": "choice",
+                    "id": "alicerce-hifen-em-compostos-v1-pratica-01",
+                    "prompt": "Classifique o caso destacado na análise ortográfica.\n\nbeija-flor.",
+                    "topicId": "alicerce-convencoes-da-escrita",
+                    "explanation": "O composto nomeia uma espécie e é grafado com hífen.",
+                    "options": [
+                      "Composto com hífen",
+                      "Locução sem hífen",
+                      "Nome de espécie com hífen",
+                      "Palavra unida"
+                    ],
+                    "correctOptionIndex": 2
+                  },
+                  {
+                    "format": "choice",
+                    "id": "alicerce-hifen-em-compostos-v1-pratica-02",
+                    "prompt": "Classifique o caso destacado na análise ortográfica.\n\nparaquedas.",
+                    "topicId": "alicerce-convencoes-da-escrita",
+                    "explanation": "A forma é registrada em uma palavra só.",
+                    "options": [
+                      "Locução sem hífen",
+                      "Nome de espécie com hífen",
+                      "Palavra unida",
+                      "Composto com hífen"
+                    ],
+                    "correctOptionIndex": 2
+                  },
+                  {
+                    "format": "choice",
+                    "id": "alicerce-hifen-em-compostos-v1-pratica-03",
+                    "prompt": "Classifique o caso destacado na análise ortográfica.\n\nfim de semana.",
+                    "topicId": "alicerce-convencoes-da-escrita",
+                    "explanation": "A expressão é grafada com palavras separadas, sem hífen.",
+                    "options": [
+                      "Nome de espécie com hífen",
+                      "Palavra unida",
+                      "Composto com hífen",
+                      "Locução sem hífen"
+                    ],
+                    "correctOptionIndex": 3
+                  },
+                  {
+                    "format": "choice",
+                    "id": "alicerce-hifen-em-compostos-v1-pratica-04",
+                    "prompt": "Classifique o caso destacado na análise ortográfica.\n\nsegunda-feira.",
+                    "topicId": "alicerce-convencoes-da-escrita",
+                    "explanation": "Os elementos mantêm sua forma e o composto é registrado com hífen.",
+                    "options": [
+                      "Palavra unida",
+                      "Composto com hífen",
+                      "Locução sem hífen",
+                      "Nome de espécie com hífen"
+                    ],
+                    "correctOptionIndex": 1
+                  },
+                  {
+                    "format": "choice",
+                    "id": "alicerce-hifen-em-compostos-v1-pratica-05",
+                    "prompt": "Classifique o caso destacado na análise ortográfica.\n\ngirassol.",
+                    "topicId": "alicerce-convencoes-da-escrita",
+                    "explanation": "A forma é registrada em uma palavra só.",
+                    "options": [
+                      "Composto com hífen",
+                      "Locução sem hífen",
+                      "Nome de espécie com hífen",
+                      "Palavra unida"
+                    ],
+                    "correctOptionIndex": 3
+                  },
+                  {
+                    "format": "choice",
+                    "id": "alicerce-hifen-em-compostos-v1-pratica-06",
+                    "prompt": "Classifique o caso destacado na análise ortográfica.\n\nsala de jantar.",
+                    "topicId": "alicerce-convencoes-da-escrita",
+                    "explanation": "A expressão é grafada com palavras separadas, sem hífen.",
+                    "options": [
+                      "Locução sem hífen",
+                      "Nome de espécie com hífen",
+                      "Palavra unida",
+                      "Composto com hífen"
+                    ],
+                    "correctOptionIndex": 0
+                  }
+                ],
+                "reviewQuestionId": "alicerce-hifen-em-compostos-v1-revisao",
+                "review": {
+                  "id": "alicerce-hifen-em-compostos-v1-revisao",
+                  "prompt": "Classifique o caso destacado na análise ortográfica.\n\ncouve-flor.",
+                  "topicId": "alicerce-convencoes-da-escrita",
+                  "explanation": "O composto nomeia uma espécie e é grafado com hífen.",
+                  "options": [
+                    "Nome de espécie com hífen",
+                    "Palavra unida",
+                    "Composto com hífen",
+                    "Locução sem hífen"
+                  ],
+                  "correctOptionIndex": 0
+                }
+              },
+              {
+                "id": "alicerce-maiusculas-siglas-e-abreviaturas",
+                "version": 1,
+                "editorialCode": "m01-f06-l03",
+                "title": "Maiúsculas, siglas e abreviaturas",
+                "order": 3,
+                "objectiveAndTheory": "Use maiúsculas e formas abreviadas de acordo com a função: individuar um nome, iniciar frase, resumir iniciais ou encurtar uma palavra.",
+                "example": "“Recife” aparece no roteiro da viagem. → Nome próprio. A maiúscula identifica um nome próprio.",
+                "practice": [
+                  {
+                    "format": "choice",
+                    "id": "alicerce-maiusculas-siglas-e-abreviaturas-v1-pratica-01",
+                    "prompt": "Classifique o elemento em destaque.\n\n“Hoje” inicia o trecho “Hoje não haverá aula”.",
+                    "topicId": "alicerce-convencoes-da-escrita",
+                    "explanation": "A maiúscula marca o início do enunciado.",
+                    "options": [
+                      "Início de frase",
+                      "Sigla",
+                      "Abreviatura",
+                      "Nome próprio"
+                    ],
+                    "correctOptionIndex": 0
+                  },
+                  {
+                    "format": "choice",
+                    "id": "alicerce-maiusculas-siglas-e-abreviaturas-v1-pratica-02",
+                    "prompt": "Classifique o elemento em destaque.\n\n“Prof.” aparece antes do nome da orientadora.",
+                    "topicId": "alicerce-convencoes-da-escrita",
+                    "explanation": "A forma encurta uma palavra conforme uma convenção.",
+                    "options": [
+                      "Sigla",
+                      "Abreviatura",
+                      "Nome próprio",
+                      "Início de frase"
+                    ],
+                    "correctOptionIndex": 1
+                  },
+                  {
+                    "format": "choice",
+                    "id": "alicerce-maiusculas-siglas-e-abreviaturas-v1-pratica-03",
+                    "prompt": "Classifique o elemento em destaque.\n\n“UFPE” representa o nome de uma universidade.",
+                    "topicId": "alicerce-convencoes-da-escrita",
+                    "explanation": "A forma reúne iniciais de um nome ou expressão.",
+                    "options": [
+                      "Abreviatura",
+                      "Nome próprio",
+                      "Início de frase",
+                      "Sigla"
+                    ],
+                    "correctOptionIndex": 3
+                  },
+                  {
+                    "format": "choice",
+                    "id": "alicerce-maiusculas-siglas-e-abreviaturas-v1-pratica-04",
+                    "prompt": "Classifique o elemento em destaque.\n\n“Rafaela” assina a carta.",
+                    "topicId": "alicerce-convencoes-da-escrita",
+                    "explanation": "A maiúscula identifica um nome próprio.",
+                    "options": [
+                      "Nome próprio",
+                      "Início de frase",
+                      "Sigla",
+                      "Abreviatura"
+                    ],
+                    "correctOptionIndex": 0
+                  },
+                  {
+                    "format": "choice",
+                    "id": "alicerce-maiusculas-siglas-e-abreviaturas-v1-pratica-05",
+                    "prompt": "Classifique o elemento em destaque.\n\n“ONU” identifica a Organização das Nações Unidas.",
+                    "topicId": "alicerce-convencoes-da-escrita",
+                    "explanation": "A forma reúne iniciais de um nome ou expressão.",
+                    "options": [
+                      "Início de frase",
+                      "Sigla",
+                      "Abreviatura",
+                      "Nome próprio"
+                    ],
+                    "correctOptionIndex": 1
+                  },
+                  {
+                    "format": "choice",
+                    "id": "alicerce-maiusculas-siglas-e-abreviaturas-v1-pratica-06",
+                    "prompt": "Classifique o elemento em destaque.\n\n“pág.” indica a palavra “página”.",
+                    "topicId": "alicerce-convencoes-da-escrita",
+                    "explanation": "A forma encurta uma palavra conforme uma convenção.",
+                    "options": [
+                      "Sigla",
+                      "Abreviatura",
+                      "Nome próprio",
+                      "Início de frase"
+                    ],
+                    "correctOptionIndex": 1
+                  }
+                ],
+                "reviewQuestionId": "alicerce-maiusculas-siglas-e-abreviaturas-v1-revisao",
+                "review": {
+                  "id": "alicerce-maiusculas-siglas-e-abreviaturas-v1-revisao",
+                  "prompt": "Classifique o elemento em destaque.\n\n“Todos” abre o enunciado “Todos chegaram cedo”.",
+                  "topicId": "alicerce-convencoes-da-escrita",
+                  "explanation": "A maiúscula marca o início do enunciado.",
+                  "options": [
+                    "Abreviatura",
+                    "Nome próprio",
+                    "Início de frase",
+                    "Sigla"
+                  ],
+                  "correctOptionIndex": 2
+                }
+              }
+            ]
+          },
+          {
+            "id": "fase-alicerce-palavras-que-confundem",
+            "title": "Palavras que confundem",
+            "order": 7,
+            "prerequisitePhaseId": "fase-alicerce-convencoes-da-escrita",
+            "lessons": [
+              {
+                "id": "alicerce-os-quatro-porques",
+                "version": 1,
+                "editorialCode": "m01-f07-l01",
+                "title": "Os quatro porquês",
+                "order": 1,
+                "objectiveAndTheory": "Diferencie a pergunta, a explicação, o termo tônico no fim e o substantivo. A posição e a função na frase orientam a grafia.",
+                "example": "___ você faltou? → por que. Introduz uma pergunta direta ou indireta neste caso.",
+                "practice": [
+                  {
+                    "format": "choice",
+                    "id": "alicerce-os-quatro-porques-v1-pratica-01",
+                    "prompt": "Complete a lacuna de acordo com o contexto.\n\nA sala fechou ___ faltou energia.",
+                    "topicId": "alicerce-palavras-que-confundem",
+                    "explanation": "Introduz a causa ou a explicação.",
+                    "options": [
+                      "por que",
+                      "porque",
+                      "por quê",
+                      "porquê"
+                    ],
+                    "correctOptionIndex": 1
+                  },
+                  {
+                    "format": "choice",
+                    "id": "alicerce-os-quatro-porques-v1-pratica-02",
+                    "prompt": "Complete a lacuna de acordo com o contexto.\n\nNinguém entendeu o ___ do adiamento.",
+                    "topicId": "alicerce-palavras-que-confundem",
+                    "explanation": "O termo funciona como substantivo e significa motivo.",
+                    "options": [
+                      "porque",
+                      "por quê",
+                      "porquê",
+                      "por que"
+                    ],
+                    "correctOptionIndex": 2
+                  },
+                  {
+                    "format": "choice",
+                    "id": "alicerce-os-quatro-porques-v1-pratica-03",
+                    "prompt": "Complete a lacuna de acordo com o contexto.\n\nVocê saiu cedo ___?",
+                    "topicId": "alicerce-palavras-que-confundem",
+                    "explanation": "A expressão está tônica junto ao fim da oração.",
+                    "options": [
+                      "por quê",
+                      "porquê",
+                      "por que",
+                      "porque"
+                    ],
+                    "correctOptionIndex": 0
+                  },
+                  {
+                    "format": "errorHunt",
+                    "id": "alicerce-os-quatro-porques-v1-pratica-04",
+                    "prompt": "Toque no trecho com grafia inadequada do porquê.",
+                    "topicId": "alicerce-palavras-que-confundem",
+                    "explanation": "O trecho apresenta a causa, não uma pergunta.",
+                    "spans": [
+                      {
+                        "id": "inicio",
+                        "text": "Ela ficou em casa"
+                      },
+                      {
+                        "id": "conector",
+                        "text": "por que"
+                      },
+                      {
+                        "id": "fim",
+                        "text": "a chuva alagou a rua."
+                      }
+                    ],
+                    "targetSpanId": "conector",
+                    "correction": "porque"
+                  },
+                  {
+                    "format": "choice",
+                    "id": "alicerce-os-quatro-porques-v1-pratica-05",
+                    "prompt": "Complete a lacuna de acordo com o contexto.\n\nO relatório precisa explicar o ___ da demora.",
+                    "topicId": "alicerce-palavras-que-confundem",
+                    "explanation": "O termo funciona como substantivo e significa motivo.",
+                    "options": [
+                      "por que",
+                      "porque",
+                      "por quê",
+                      "porquê"
+                    ],
+                    "correctOptionIndex": 3
+                  },
+                  {
+                    "format": "choice",
+                    "id": "alicerce-os-quatro-porques-v1-pratica-06",
+                    "prompt": "Complete a lacuna de acordo com o contexto.\n\nCheguei cedo ___ o ônibus passou na hora.",
+                    "topicId": "alicerce-palavras-que-confundem",
+                    "explanation": "Introduz a causa ou a explicação.",
+                    "options": [
+                      "porque",
+                      "por quê",
+                      "porquê",
+                      "por que"
+                    ],
+                    "correctOptionIndex": 0
+                  }
+                ],
+                "reviewQuestionId": "alicerce-os-quatro-porques-v1-revisao",
+                "review": {
+                  "id": "alicerce-os-quatro-porques-v1-revisao",
+                  "prompt": "Complete a lacuna de acordo com o contexto.\n\nO evento foi adiado e ninguém explicou ___.",
+                  "topicId": "alicerce-palavras-que-confundem",
+                  "explanation": "A expressão está tônica junto ao fim da oração.",
+                  "options": [
+                    "por quê",
+                    "porquê",
+                    "por que",
+                    "porque"
+                  ],
+                  "correctOptionIndex": 0
+                }
+              },
+              {
+                "id": "alicerce-ha-a-mal-mau-e-mas-mais",
+                "version": 1,
+                "editorialCode": "m01-f07-l02",
+                "title": "Há/a, mal/mau e mas/mais",
+                "order": 2,
+                "objectiveAndTheory": "Relacione há a tempo decorrido e a a tempo futuro. Compare mal com bem, mau com bom, mas com porém e mais com quantidade ou intensidade.",
+                "example": "Menção a dois anos decorridos: “Cheguei ___ dois anos.” → há/a. A dúvida depende da relação temporal.",
+                "practice": [
+                  {
+                    "format": "choice",
+                    "id": "alicerce-ha-a-mal-mau-e-mas-mais-v1-pratica-01",
+                    "prompt": "Identifique a dupla de palavras que resolve a dúvida mostrada.\n\nOposição: “Fui cedo, ___ a loja fechou.”",
+                    "topicId": "alicerce-palavras-que-confundem",
+                    "explanation": "A dúvida exige distinguir oposição de quantidade.",
+                    "options": [
+                      "mal/mau",
+                      "mas/mais",
+                      "Nenhuma dessas duplas",
+                      "há/a"
+                    ],
+                    "correctOptionIndex": 1
+                  },
+                  {
+                    "format": "choice",
+                    "id": "alicerce-ha-a-mal-mau-e-mas-mais-v1-pratica-02",
+                    "prompt": "Identifique a dupla de palavras que resolve a dúvida mostrada.\n\nQualidade: “O texto é um ___ exemplo.”",
+                    "topicId": "alicerce-palavras-que-confundem",
+                    "explanation": "A dúvida exige distinguir estado ou modo de uma qualidade.",
+                    "options": [
+                      "mas/mais",
+                      "Nenhuma dessas duplas",
+                      "há/a",
+                      "mal/mau"
+                    ],
+                    "correctOptionIndex": 3
+                  },
+                  {
+                    "format": "choice",
+                    "id": "alicerce-ha-a-mal-mau-e-mas-mais-v1-pratica-03",
+                    "prompt": "Identifique a dupla de palavras que resolve a dúvida mostrada.\n\nDúvida entre “viajem” e “viagem”.",
+                    "topicId": "alicerce-palavras-que-confundem",
+                    "explanation": "O trecho envolve outra dúvida de escrita.",
+                    "options": [
+                      "Nenhuma dessas duplas",
+                      "há/a",
+                      "mal/mau",
+                      "mas/mais"
+                    ],
+                    "correctOptionIndex": 0
+                  },
+                  {
+                    "format": "choice",
+                    "id": "alicerce-ha-a-mal-mau-e-mas-mais-v1-pratica-04",
+                    "prompt": "Identifique a dupla de palavras que resolve a dúvida mostrada.\n\nTempo futuro: “A prova começa daqui ___ uma hora.”",
+                    "topicId": "alicerce-palavras-que-confundem",
+                    "explanation": "A dúvida depende da relação temporal.",
+                    "options": [
+                      "há/a",
+                      "mal/mau",
+                      "mas/mais",
+                      "Nenhuma dessas duplas"
+                    ],
+                    "correctOptionIndex": 0
+                  },
+                  {
+                    "format": "choice",
+                    "id": "alicerce-ha-a-mal-mau-e-mas-mais-v1-pratica-05",
+                    "prompt": "Identifique a dupla de palavras que resolve a dúvida mostrada.\n\nModo: “Ele dormiu ___ ontem.”",
+                    "topicId": "alicerce-palavras-que-confundem",
+                    "explanation": "A dúvida exige distinguir estado ou modo de uma qualidade.",
+                    "options": [
+                      "mal/mau",
+                      "mas/mais",
+                      "Nenhuma dessas duplas",
+                      "há/a"
+                    ],
+                    "correctOptionIndex": 0
+                  },
+                  {
+                    "format": "choice",
+                    "id": "alicerce-ha-a-mal-mau-e-mas-mais-v1-pratica-06",
+                    "prompt": "Identifique a dupla de palavras que resolve a dúvida mostrada.\n\nDúvida entre “sessão” e “seção”.",
+                    "topicId": "alicerce-palavras-que-confundem",
+                    "explanation": "O trecho envolve outra dúvida de escrita.",
+                    "options": [
+                      "mas/mais",
+                      "Nenhuma dessas duplas",
+                      "há/a",
+                      "mal/mau"
+                    ],
+                    "correctOptionIndex": 1
+                  }
+                ],
+                "reviewQuestionId": "alicerce-ha-a-mal-mau-e-mas-mais-v1-revisao",
+                "review": {
+                  "id": "alicerce-ha-a-mal-mau-e-mas-mais-v1-revisao",
+                  "prompt": "Identifique a dupla de palavras que resolve a dúvida mostrada.\n\nIntensidade: “A segunda versão está ___ clara.”",
+                  "topicId": "alicerce-palavras-que-confundem",
+                  "explanation": "A dúvida exige distinguir oposição de quantidade.",
+                  "options": [
+                    "Nenhuma dessas duplas",
+                    "há/a",
+                    "mal/mau",
+                    "mas/mais"
+                  ],
+                  "correctOptionIndex": 3
+                }
+              },
+              {
+                "id": "alicerce-onde-aonde-homonimos-e-paronimos",
+                "version": 1,
+                "editorialCode": "m01-f07-l03",
+                "title": "Onde/aonde, homônimos e parônimos",
+                "order": 3,
+                "objectiveAndTheory": "Relacione onde a localização e aonde à ideia de destino com verbo que rege a. Diferencie homônimos de palavras semelhantes com sentidos distintos.",
+                "example": "___ você vai depois da aula? → Aonde, destino. A oração envolve destino com verbo que pede a preposição a.",
+                "practice": [
+                  {
+                    "format": "choice",
+                    "id": "alicerce-onde-aonde-homonimos-e-paronimos-v1-pratica-01",
+                    "prompt": "Identifique a natureza da dúvida de escrita indicada.\n\n___ fica a secretaria?",
+                    "topicId": "alicerce-palavras-que-confundem",
+                    "explanation": "A oração pergunta ou indica o lugar em que algo está ou acontece.",
+                    "options": [
+                      "Homônimos",
+                      "Parônimos",
+                      "Onde, localização",
+                      "Aonde, destino"
+                    ],
+                    "correctOptionIndex": 2
+                  },
+                  {
+                    "format": "choice",
+                    "id": "alicerce-onde-aonde-homonimos-e-paronimos-v1-pratica-02",
+                    "prompt": "Identifique a natureza da dúvida de escrita indicada.\n\nEscolher “sessão” ou “seção”.",
+                    "topicId": "alicerce-palavras-que-confundem",
+                    "explanation": "As palavras têm som ou escrita em comum e sentidos diferentes.",
+                    "options": [
+                      "Parônimos",
+                      "Onde, localização",
+                      "Aonde, destino",
+                      "Homônimos"
+                    ],
+                    "correctOptionIndex": 3
+                  },
+                  {
+                    "format": "choice",
+                    "id": "alicerce-onde-aonde-homonimos-e-paronimos-v1-pratica-03",
+                    "prompt": "Identifique a natureza da dúvida de escrita indicada.\n\nDistinguir “descrição” de “discrição”.",
+                    "topicId": "alicerce-palavras-que-confundem",
+                    "explanation": "As palavras são semelhantes na forma, mas têm sentidos distintos.",
+                    "options": [
+                      "Onde, localização",
+                      "Aonde, destino",
+                      "Homônimos",
+                      "Parônimos"
+                    ],
+                    "correctOptionIndex": 3
+                  },
+                  {
+                    "format": "choice",
+                    "id": "alicerce-onde-aonde-homonimos-e-paronimos-v1-pratica-04",
+                    "prompt": "Identifique a natureza da dúvida de escrita indicada.\n\n___ este ônibus vai?",
+                    "topicId": "alicerce-palavras-que-confundem",
+                    "explanation": "A oração envolve destino com verbo que pede a preposição a.",
+                    "options": [
+                      "Aonde, destino",
+                      "Homônimos",
+                      "Parônimos",
+                      "Onde, localização"
+                    ],
+                    "correctOptionIndex": 0
+                  },
+                  {
+                    "format": "choice",
+                    "id": "alicerce-onde-aonde-homonimos-e-paronimos-v1-pratica-05",
+                    "prompt": "Identifique a natureza da dúvida de escrita indicada.\n\nDistinguir “eminente” de “iminente”.",
+                    "topicId": "alicerce-palavras-que-confundem",
+                    "explanation": "As palavras são semelhantes na forma, mas têm sentidos distintos.",
+                    "options": [
+                      "Homônimos",
+                      "Parônimos",
+                      "Onde, localização",
+                      "Aonde, destino"
+                    ],
+                    "correctOptionIndex": 1
+                  },
+                  {
+                    "format": "choice",
+                    "id": "alicerce-onde-aonde-homonimos-e-paronimos-v1-pratica-06",
+                    "prompt": "Identifique a natureza da dúvida de escrita indicada.\n\nEscolher “cela” ou “sela”.",
+                    "topicId": "alicerce-palavras-que-confundem",
+                    "explanation": "As palavras têm som ou escrita em comum e sentidos diferentes.",
+                    "options": [
+                      "Parônimos",
+                      "Onde, localização",
+                      "Aonde, destino",
+                      "Homônimos"
+                    ],
+                    "correctOptionIndex": 3
+                  }
+                ],
+                "reviewQuestionId": "alicerce-onde-aonde-homonimos-e-paronimos-v1-revisao",
+                "review": {
+                  "id": "alicerce-onde-aonde-homonimos-e-paronimos-v1-revisao",
+                  "prompt": "Identifique a natureza da dúvida de escrita indicada.\n\nLocalize ___ as chaves estão guardadas.",
+                  "topicId": "alicerce-palavras-que-confundem",
+                  "explanation": "A oração pergunta ou indica o lugar em que algo está ou acontece.",
+                  "options": [
+                    "Onde, localização",
+                    "Aonde, destino",
+                    "Homônimos",
+                    "Parônimos"
+                  ],
+                  "correctOptionIndex": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "fase-alicerce-pontuacao-inicial",
+            "title": "Pontuação inicial",
+            "order": 8,
+            "prerequisitePhaseId": "fase-alicerce-palavras-que-confundem",
+            "lessons": [
+              {
+                "id": "alicerce-ponto-interrogacao-e-exclamacao",
+                "version": 1,
+                "editorialCode": "m01-f08-l01",
+                "title": "Ponto, interrogação e exclamação",
+                "order": 1,
+                "objectiveAndTheory": "Leia o sinal em conjunto com a intenção. A mesma sequência de palavras pode afirmar, perguntar ou expressar surpresa pela pontuação e pela entonação.",
+                "example": "Você já enviou a ficha? → Formular uma pergunta direta. A interrogação indica uma pergunta feita ao interlocutor.",
+                "practice": [
+                  {
+                    "format": "choice",
+                    "id": "alicerce-ponto-interrogacao-e-exclamacao-v1-pratica-01",
+                    "prompt": "Escolha a função predominante do sinal em destaque.\n\nA turma sai às oito.",
+                    "topicId": "alicerce-pontuacao-inicial",
+                    "explanation": "O ponto final encerra uma afirmação ou comunicação.",
+                    "options": [
+                      "Formular uma pergunta direta",
+                      "Destacar emoção ou ênfase",
+                      "Indicar fala suspensa",
+                      "Encerrar uma declaração"
+                    ],
+                    "correctOptionIndex": 3
+                  },
+                  {
+                    "format": "choice",
+                    "id": "alicerce-ponto-interrogacao-e-exclamacao-v1-pratica-02",
+                    "prompt": "Escolha a função predominante do sinal em destaque.\n\nQue susto!",
+                    "topicId": "alicerce-pontuacao-inicial",
+                    "explanation": "A exclamação reforça surpresa, pedido ou outra emoção.",
+                    "options": [
+                      "Destacar emoção ou ênfase",
+                      "Indicar fala suspensa",
+                      "Encerrar uma declaração",
+                      "Formular uma pergunta direta"
+                    ],
+                    "correctOptionIndex": 0
+                  },
+                  {
+                    "format": "choice",
+                    "id": "alicerce-ponto-interrogacao-e-exclamacao-v1-pratica-03",
+                    "prompt": "Escolha a função predominante do sinal em destaque.\n\nEu até pensei em sair, mas…",
+                    "topicId": "alicerce-pontuacao-inicial",
+                    "explanation": "As reticências indicam suspensão ou continuação sugerida.",
+                    "options": [
+                      "Indicar fala suspensa",
+                      "Encerrar uma declaração",
+                      "Formular uma pergunta direta",
+                      "Destacar emoção ou ênfase"
+                    ],
+                    "correctOptionIndex": 0
+                  },
+                  {
+                    "format": "choice",
+                    "id": "alicerce-ponto-interrogacao-e-exclamacao-v1-pratica-04",
+                    "prompt": "Escolha a função predominante do sinal em destaque.\n\nQuem assina o aviso?",
+                    "topicId": "alicerce-pontuacao-inicial",
+                    "explanation": "A interrogação indica uma pergunta feita ao interlocutor.",
+                    "options": [
+                      "Encerrar uma declaração",
+                      "Formular uma pergunta direta",
+                      "Destacar emoção ou ênfase",
+                      "Indicar fala suspensa"
+                    ],
+                    "correctOptionIndex": 1
+                  },
+                  {
+                    "format": "choice",
+                    "id": "alicerce-ponto-interrogacao-e-exclamacao-v1-pratica-05",
+                    "prompt": "Escolha a função predominante do sinal em destaque.\n\nParabéns pela apresentação!",
+                    "topicId": "alicerce-pontuacao-inicial",
+                    "explanation": "A exclamação reforça surpresa, pedido ou outra emoção.",
+                    "options": [
+                      "Formular uma pergunta direta",
+                      "Destacar emoção ou ênfase",
+                      "Indicar fala suspensa",
+                      "Encerrar uma declaração"
+                    ],
+                    "correctOptionIndex": 1
+                  },
+                  {
+                    "format": "choice",
+                    "id": "alicerce-ponto-interrogacao-e-exclamacao-v1-pratica-06",
+                    "prompt": "Escolha a função predominante do sinal em destaque.\n\nO portão abre amanhã.",
+                    "topicId": "alicerce-pontuacao-inicial",
+                    "explanation": "O ponto final encerra uma afirmação ou comunicação.",
+                    "options": [
+                      "Destacar emoção ou ênfase",
+                      "Indicar fala suspensa",
+                      "Encerrar uma declaração",
+                      "Formular uma pergunta direta"
+                    ],
+                    "correctOptionIndex": 2
+                  }
+                ],
+                "reviewQuestionId": "alicerce-ponto-interrogacao-e-exclamacao-v1-revisao",
+                "review": {
+                  "id": "alicerce-ponto-interrogacao-e-exclamacao-v1-revisao",
+                  "prompt": "Escolha a função predominante do sinal em destaque.\n\nSe você soubesse…",
+                  "topicId": "alicerce-pontuacao-inicial",
+                  "explanation": "As reticências indicam suspensão ou continuação sugerida.",
+                  "options": [
+                    "Indicar fala suspensa",
+                    "Encerrar uma declaração",
+                    "Formular uma pergunta direta",
+                    "Destacar emoção ou ênfase"
+                  ],
+                  "correctOptionIndex": 0
+                }
+              },
+              {
+                "id": "alicerce-virgula-em-listas-e-chamamentos",
+                "version": 1,
+                "editorialCode": "m01-f08-l02",
+                "title": "Vírgula em listas e chamamentos",
+                "order": 2,
+                "objectiveAndTheory": "Use vírgulas para separar itens de uma lista e isolar vocativos. Evite separar sujeito do verbo ou verbo de objeto em uma ordem simples.",
+                "example": "Ana, feche a janela. → Isolar vocativo. A vírgula destaca a pessoa a quem se dirige a fala.",
+                "practice": [
+                  {
+                    "format": "choice",
+                    "id": "alicerce-virgula-em-listas-e-chamamentos-v1-pratica-01",
+                    "prompt": "Identifique por que a vírgula aparece ou foi evitada.\n\nComprei maçã, pera e uva.",
+                    "topicId": "alicerce-pontuacao-inicial",
+                    "explanation": "A vírgula separa elementos com a mesma função numa lista.",
+                    "options": [
+                      "Manter sujeito e verbo juntos",
+                      "Manter verbo e objeto juntos",
+                      "Separar itens",
+                      "Isolar vocativo"
+                    ],
+                    "correctOptionIndex": 2
+                  },
+                  {
+                    "format": "choice",
+                    "id": "alicerce-virgula-em-listas-e-chamamentos-v1-pratica-02",
+                    "prompt": "Identifique por que a vírgula aparece ou foi evitada.\n\nPor que não há vírgula entre “os alunos” e “chegaram” em “Os alunos chegaram cedo”?",
+                    "topicId": "alicerce-pontuacao-inicial",
+                    "explanation": "A vírgula não deve separar o sujeito de seu verbo nessa ordem.",
+                    "options": [
+                      "Manter verbo e objeto juntos",
+                      "Separar itens",
+                      "Isolar vocativo",
+                      "Manter sujeito e verbo juntos"
+                    ],
+                    "correctOptionIndex": 3
+                  },
+                  {
+                    "format": "choice",
+                    "id": "alicerce-virgula-em-listas-e-chamamentos-v1-pratica-03",
+                    "prompt": "Identifique por que a vírgula aparece ou foi evitada.\n\nPor que não há vírgula entre “enviou” e “os convites” em “Marcos enviou os convites”?",
+                    "topicId": "alicerce-pontuacao-inicial",
+                    "explanation": "A vírgula não deve separar o verbo de seu objeto nessa ordem.",
+                    "options": [
+                      "Separar itens",
+                      "Isolar vocativo",
+                      "Manter sujeito e verbo juntos",
+                      "Manter verbo e objeto juntos"
+                    ],
+                    "correctOptionIndex": 3
+                  },
+                  {
+                    "format": "choice",
+                    "id": "alicerce-virgula-em-listas-e-chamamentos-v1-pratica-04",
+                    "prompt": "Identifique por que a vírgula aparece ou foi evitada.\n\nBoa tarde, turma!",
+                    "topicId": "alicerce-pontuacao-inicial",
+                    "explanation": "A vírgula destaca a pessoa a quem se dirige a fala.",
+                    "options": [
+                      "Isolar vocativo",
+                      "Manter sujeito e verbo juntos",
+                      "Manter verbo e objeto juntos",
+                      "Separar itens"
+                    ],
+                    "correctOptionIndex": 0
+                  },
+                  {
+                    "format": "phrase",
+                    "id": "alicerce-virgula-em-listas-e-chamamentos-v1-pratica-05",
+                    "prompt": "Comece chamando a turma e termine com o material solicitado.",
+                    "topicId": "alicerce-pontuacao-inicial",
+                    "explanation": "A vírgula isola o vocativo.",
+                    "pieces": [
+                      {
+                        "id": "material",
+                        "text": "o caderno."
+                      },
+                      {
+                        "id": "vocativo",
+                        "text": "Turma,"
+                      },
+                      {
+                        "id": "verbo",
+                        "text": "tragam"
+                      }
+                    ],
+                    "correctPieceIds": [
+                      "vocativo",
+                      "verbo",
+                      "material"
+                    ]
+                  },
+                  {
+                    "format": "choice",
+                    "id": "alicerce-virgula-em-listas-e-chamamentos-v1-pratica-06",
+                    "prompt": "Identifique por que a vírgula aparece ou foi evitada.\n\nSepare lápis, caneta, tinta e papel.",
+                    "topicId": "alicerce-pontuacao-inicial",
+                    "explanation": "A vírgula separa elementos com a mesma função numa lista.",
+                    "options": [
+                      "Manter verbo e objeto juntos",
+                      "Separar itens",
+                      "Isolar vocativo",
+                      "Manter sujeito e verbo juntos"
+                    ],
+                    "correctOptionIndex": 1
+                  }
+                ],
+                "reviewQuestionId": "alicerce-virgula-em-listas-e-chamamentos-v1-revisao",
+                "review": {
+                  "id": "alicerce-virgula-em-listas-e-chamamentos-v1-revisao",
+                  "prompt": "Identifique por que a vírgula aparece ou foi evitada.\n\nJustifique não separar “li” de “o aviso” em “Li o aviso duas vezes”.",
+                  "topicId": "alicerce-pontuacao-inicial",
+                  "explanation": "A vírgula não deve separar o verbo de seu objeto nessa ordem.",
+                  "options": [
+                    "Separar itens",
+                    "Isolar vocativo",
+                    "Manter sujeito e verbo juntos",
+                    "Manter verbo e objeto juntos"
+                  ],
+                  "correctOptionIndex": 3
+                }
+              },
+              {
+                "id": "alicerce-dois-pontos-aspas-e-travessao",
+                "version": 1,
+                "editorialCode": "m01-f08-l03",
+                "title": "Dois-pontos, aspas e travessão",
+                "order": 3,
+                "objectiveAndTheory": "Use dois-pontos para anunciar lista ou explicação, aspas para sinalizar citação direta e travessão para marcar fala em diálogos.",
+                "example": "Traga o seguinte: água, boné e lanche. → Dois-pontos para introduzir lista. O sinal anuncia os elementos a seguir.",
+                "practice": [
+                  {
+                    "format": "choice",
+                    "id": "alicerce-dois-pontos-aspas-e-travessao-v1-pratica-01",
+                    "prompt": "Identifique o recurso que expressa a função descrita.\n\nA placa dizia “Saída de emergência”.",
+                    "topicId": "alicerce-pontuacao-inicial",
+                    "explanation": "As aspas delimitam palavras citadas literalmente.",
+                    "options": [
+                      "Travessão de fala",
+                      "Dois-pontos para introduzir lista",
+                      "Dois-pontos para introduzir explicação",
+                      "Aspas para citar"
+                    ],
+                    "correctOptionIndex": 3
+                  },
+                  {
+                    "format": "choice",
+                    "id": "alicerce-dois-pontos-aspas-e-travessao-v1-pratica-02",
+                    "prompt": "Identifique o recurso que expressa a função descrita.\n\n— Consigo voltar antes das seis.",
+                    "topicId": "alicerce-pontuacao-inicial",
+                    "explanation": "O sinal marca a fala da personagem.",
+                    "options": [
+                      "Dois-pontos para introduzir lista",
+                      "Dois-pontos para introduzir explicação",
+                      "Aspas para citar",
+                      "Travessão de fala"
+                    ],
+                    "correctOptionIndex": 3
+                  },
+                  {
+                    "format": "choice",
+                    "id": "alicerce-dois-pontos-aspas-e-travessao-v1-pratica-03",
+                    "prompt": "Identifique o recurso que expressa a função descrita.\n\nDecidimos adiar: a equipe não estava completa.",
+                    "topicId": "alicerce-pontuacao-inicial",
+                    "explanation": "O sinal anuncia o esclarecimento de uma ideia anterior.",
+                    "options": [
+                      "Dois-pontos para introduzir explicação",
+                      "Aspas para citar",
+                      "Travessão de fala",
+                      "Dois-pontos para introduzir lista"
+                    ],
+                    "correctOptionIndex": 0
+                  },
+                  {
+                    "format": "choice",
+                    "id": "alicerce-dois-pontos-aspas-e-travessao-v1-pratica-04",
+                    "prompt": "Identifique o recurso que expressa a função descrita.\n\nO kit inclui três peças: cabo, base e suporte.",
+                    "topicId": "alicerce-pontuacao-inicial",
+                    "explanation": "O sinal anuncia os elementos a seguir.",
+                    "options": [
+                      "Aspas para citar",
+                      "Travessão de fala",
+                      "Dois-pontos para introduzir lista",
+                      "Dois-pontos para introduzir explicação"
+                    ],
+                    "correctOptionIndex": 2
+                  },
+                  {
+                    "format": "choice",
+                    "id": "alicerce-dois-pontos-aspas-e-travessao-v1-pratica-05",
+                    "prompt": "Identifique o recurso que expressa a função descrita.\n\n— Quem quer começar?",
+                    "topicId": "alicerce-pontuacao-inicial",
+                    "explanation": "O sinal marca a fala da personagem.",
+                    "options": [
+                      "Travessão de fala",
+                      "Dois-pontos para introduzir lista",
+                      "Dois-pontos para introduzir explicação",
+                      "Aspas para citar"
+                    ],
+                    "correctOptionIndex": 0
+                  },
+                  {
+                    "format": "choice",
+                    "id": "alicerce-dois-pontos-aspas-e-travessao-v1-pratica-06",
+                    "prompt": "Identifique o recurso que expressa a função descrita.\n\nHoje não haverá jogo: o campo alagou.",
+                    "topicId": "alicerce-pontuacao-inicial",
+                    "explanation": "O sinal anuncia o esclarecimento de uma ideia anterior.",
+                    "options": [
+                      "Dois-pontos para introduzir lista",
+                      "Dois-pontos para introduzir explicação",
+                      "Aspas para citar",
+                      "Travessão de fala"
+                    ],
+                    "correctOptionIndex": 1
+                  }
+                ],
+                "reviewQuestionId": "alicerce-dois-pontos-aspas-e-travessao-v1-revisao",
+                "review": {
+                  "id": "alicerce-dois-pontos-aspas-e-travessao-v1-revisao",
+                  "prompt": "Identifique o recurso que expressa a função descrita.\n\nA entrevistada afirmou: “A peça está encaixada.”",
+                  "topicId": "alicerce-pontuacao-inicial",
+                  "explanation": "As aspas delimitam palavras citadas literalmente.",
+                  "options": [
+                    "Dois-pontos para introduzir explicação",
+                    "Aspas para citar",
+                    "Travessão de fala",
+                    "Dois-pontos para introduzir lista"
+                  ],
+                  "correctOptionIndex": 1
+                }
+              }
+            ]
+          },
+          {
+            "id": "fase-alicerce-revisao-de-o-alicerce",
+            "title": "Revisão de O Alicerce",
+            "order": 9,
+            "prerequisitePhaseId": "fase-alicerce-pontuacao-inicial",
+            "lessons": [
+              {
+                "id": "alicerce-revisar-um-aviso-escolar",
+                "version": 1,
+                "editorialCode": "m01-f09-l01",
+                "title": "Revisar um aviso escolar",
+                "order": 1,
+                "objectiveAndTheory": "Revise em camadas. Garanta primeiro que o público entenda a ação, depois confira grafia, acentuação e pontuação na versão final.",
+                "example": "“As provas serão aplicadas no horario habitual.” → Acentuação. É necessário corrigir a marca gráfica da sílaba tônica.",
+                "practice": [
+                  {
+                    "format": "choice",
+                    "id": "alicerce-revisar-um-aviso-escolar-v1-pratica-01",
+                    "prompt": "Identifique o ajuste prioritário no trecho do aviso.\n\n“A entrega será ali depois.” O leitor precisa de sala e horário.",
+                    "topicId": "alicerce-revisao-de-o-alicerce",
+                    "explanation": "O leitor precisa de informação mais precisa para agir.",
+                    "options": [
+                      "Pontuação",
+                      "Clareza da orientação",
+                      "Acentuação",
+                      "Grafia"
+                    ],
+                    "correctOptionIndex": 1
+                  },
+                  {
+                    "format": "choice",
+                    "id": "alicerce-revisar-um-aviso-escolar-v1-pratica-02",
+                    "prompt": "Identifique o ajuste prioritário no trecho do aviso.\n\n“Traga caneta asul para a atividade.”",
+                    "topicId": "alicerce-revisao-de-o-alicerce",
+                    "explanation": "A palavra contém uma troca de letra ou uma escrita inadequada.",
+                    "options": [
+                      "Clareza da orientação",
+                      "Acentuação",
+                      "Grafia",
+                      "Pontuação"
+                    ],
+                    "correctOptionIndex": 2
+                  },
+                  {
+                    "format": "choice",
+                    "id": "alicerce-revisar-um-aviso-escolar-v1-pratica-03",
+                    "prompt": "Identifique o ajuste prioritário no trecho do aviso.\n\n“Estudantes tragam um documento.”",
+                    "topicId": "alicerce-revisao-de-o-alicerce",
+                    "explanation": "Um sinal falta ou foi usado em posição indevida.",
+                    "options": [
+                      "Acentuação",
+                      "Grafia",
+                      "Pontuação",
+                      "Clareza da orientação"
+                    ],
+                    "correctOptionIndex": 2
+                  },
+                  {
+                    "format": "choice",
+                    "id": "alicerce-revisar-um-aviso-escolar-v1-pratica-04",
+                    "prompt": "Identifique o ajuste prioritário no trecho do aviso.\n\n“O laboratório ficará disponivel na quinta.”",
+                    "topicId": "alicerce-revisao-de-o-alicerce",
+                    "explanation": "É necessário corrigir a marca gráfica da sílaba tônica.",
+                    "options": [
+                      "Grafia",
+                      "Pontuação",
+                      "Clareza da orientação",
+                      "Acentuação"
+                    ],
+                    "correctOptionIndex": 3
+                  },
+                  {
+                    "format": "choice",
+                    "id": "alicerce-revisar-um-aviso-escolar-v1-pratica-05",
+                    "prompt": "Identifique o ajuste prioritário no trecho do aviso.\n\n“A direção, divulgou o calendário.”",
+                    "topicId": "alicerce-revisao-de-o-alicerce",
+                    "explanation": "Um sinal falta ou foi usado em posição indevida.",
+                    "options": [
+                      "Pontuação",
+                      "Clareza da orientação",
+                      "Acentuação",
+                      "Grafia"
+                    ],
+                    "correctOptionIndex": 0
+                  },
+                  {
+                    "format": "choice",
+                    "id": "alicerce-revisar-um-aviso-escolar-v1-pratica-06",
+                    "prompt": "Identifique o ajuste prioritário no trecho do aviso.\n\n“A professora entregará as folhas de pesquiza.”",
+                    "topicId": "alicerce-revisao-de-o-alicerce",
+                    "explanation": "A palavra contém uma troca de letra ou uma escrita inadequada.",
+                    "options": [
+                      "Clareza da orientação",
+                      "Acentuação",
+                      "Grafia",
+                      "Pontuação"
+                    ],
+                    "correctOptionIndex": 2
+                  }
+                ],
+                "reviewQuestionId": "alicerce-revisar-um-aviso-escolar-v1-revisao",
+                "review": {
+                  "id": "alicerce-revisar-um-aviso-escolar-v1-revisao",
+                  "prompt": "Identifique o ajuste prioritário no trecho do aviso.\n\n“A segunda etapa será no mesmo lugar.” O público ainda não recebeu o endereço.",
+                  "topicId": "alicerce-revisao-de-o-alicerce",
+                  "explanation": "O leitor precisa de informação mais precisa para agir.",
+                  "options": [
+                    "Acentuação",
+                    "Grafia",
+                    "Pontuação",
+                    "Clareza da orientação"
+                  ],
+                  "correctOptionIndex": 3
+                }
+              },
+              {
+                "id": "alicerce-corrigir-uma-mensagem-digital",
+                "version": 1,
+                "editorialCode": "m01-f09-l02",
+                "title": "Corrigir uma mensagem digital",
+                "order": 2,
+                "objectiveAndTheory": "Adapte o registro sem apagar a intenção da mensagem. Preserve cordialidade e deixe explícitos horário, local ou pedido quando forem necessários.",
+                "example": "Pergunte à coordenação a que horas será a reunião. → “Poderia confirmar o horário da reunião?”. A pergunta formula um pedido cortês e especifica a informação desejada.",
+                "practice": [
+                  {
+                    "format": "choice",
+                    "id": "alicerce-corrigir-uma-mensagem-digital-v1-pratica-01",
+                    "prompt": "Escolha a versão que corresponde ao objetivo indicado.\n\nInforme à turma que a atividade será às 9h na biblioteca.",
+                    "topicId": "alicerce-revisao-de-o-alicerce",
+                    "explanation": "O aviso fornece a hora e o local que o público precisa saber.",
+                    "options": [
+                      "“Desculpe o atraso. Envio o arquivo hoje.”",
+                      "“Valeu! Te encontro lá.”",
+                      "“Poderia confirmar o horário da reunião?”",
+                      "“A atividade começará às 9h na biblioteca.”"
+                    ],
+                    "correctOptionIndex": 3
+                  },
+                  {
+                    "format": "choice",
+                    "id": "alicerce-corrigir-uma-mensagem-digital-v1-pratica-02",
+                    "prompt": "Escolha a versão que corresponde ao objetivo indicado.\n\nAvise à professora que você se atrasou e enviará o arquivo ainda hoje.",
+                    "topicId": "alicerce-revisao-de-o-alicerce",
+                    "explanation": "A mensagem reconhece o atraso e informa quando a pessoa pretende agir.",
+                    "options": [
+                      "“Valeu! Te encontro lá.”",
+                      "“Poderia confirmar o horário da reunião?”",
+                      "“A atividade começará às 9h na biblioteca.”",
+                      "“Desculpe o atraso. Envio o arquivo hoje.”"
+                    ],
+                    "correctOptionIndex": 3
+                  },
+                  {
+                    "format": "choice",
+                    "id": "alicerce-corrigir-uma-mensagem-digital-v1-pratica-03",
+                    "prompt": "Escolha a versão que corresponde ao objetivo indicado.\n\nAgradeça a um amigo que confirmou o endereço do encontro.",
+                    "topicId": "alicerce-revisao-de-o-alicerce",
+                    "explanation": "A resposta é breve e adequada a uma conversa pessoal com local já conhecido.",
+                    "options": [
+                      "“Poderia confirmar o horário da reunião?”",
+                      "“A atividade começará às 9h na biblioteca.”",
+                      "“Desculpe o atraso. Envio o arquivo hoje.”",
+                      "“Valeu! Te encontro lá.”"
+                    ],
+                    "correctOptionIndex": 3
+                  },
+                  {
+                    "format": "choice",
+                    "id": "alicerce-corrigir-uma-mensagem-digital-v1-pratica-04",
+                    "prompt": "Escolha a versão que corresponde ao objetivo indicado.\n\nPeça a um organizador que esclareça o horário da reunião.",
+                    "topicId": "alicerce-revisao-de-o-alicerce",
+                    "explanation": "A pergunta formula um pedido cortês e especifica a informação desejada.",
+                    "options": [
+                      "“A atividade começará às 9h na biblioteca.”",
+                      "“Desculpe o atraso. Envio o arquivo hoje.”",
+                      "“Valeu! Te encontro lá.”",
+                      "“Poderia confirmar o horário da reunião?”"
+                    ],
+                    "correctOptionIndex": 3
+                  },
+                  {
+                    "format": "choice",
+                    "id": "alicerce-corrigir-uma-mensagem-digital-v1-pratica-05",
+                    "prompt": "Escolha a versão que corresponde ao objetivo indicado.\n\nResponda informalmente a quem acabou de lembrar o local do encontro.",
+                    "topicId": "alicerce-revisao-de-o-alicerce",
+                    "explanation": "A resposta é breve e adequada a uma conversa pessoal com local já conhecido.",
+                    "options": [
+                      "“Desculpe o atraso. Envio o arquivo hoje.”",
+                      "“Valeu! Te encontro lá.”",
+                      "“Poderia confirmar o horário da reunião?”",
+                      "“A atividade começará às 9h na biblioteca.”"
+                    ],
+                    "correctOptionIndex": 1
+                  },
+                  {
+                    "format": "choice",
+                    "id": "alicerce-corrigir-uma-mensagem-digital-v1-pratica-06",
+                    "prompt": "Escolha a versão que corresponde ao objetivo indicado.\n\nReescreva “Vai ser de manhã lá dentro” para um grupo que precisa de hora e local: 9h, biblioteca.",
+                    "topicId": "alicerce-revisao-de-o-alicerce",
+                    "explanation": "O aviso fornece a hora e o local que o público precisa saber.",
+                    "options": [
+                      "“Valeu! Te encontro lá.”",
+                      "“Poderia confirmar o horário da reunião?”",
+                      "“A atividade começará às 9h na biblioteca.”",
+                      "“Desculpe o atraso. Envio o arquivo hoje.”"
+                    ],
+                    "correctOptionIndex": 2
+                  }
+                ],
+                "reviewQuestionId": "alicerce-corrigir-uma-mensagem-digital-v1-revisao",
+                "review": {
+                  "id": "alicerce-corrigir-uma-mensagem-digital-v1-revisao",
+                  "prompt": "Escolha a versão que corresponde ao objetivo indicado.\n\nEscreva a mensagem de quem deve entregar hoje um arquivo que já está atrasado.",
+                  "topicId": "alicerce-revisao-de-o-alicerce",
+                  "explanation": "A mensagem reconhece o atraso e informa quando a pessoa pretende agir.",
+                  "options": [
+                    "“Poderia confirmar o horário da reunião?”",
+                    "“A atividade começará às 9h na biblioteca.”",
+                    "“Desculpe o atraso. Envio o arquivo hoje.”",
+                    "“Valeu! Te encontro lá.”"
+                  ],
+                  "correctOptionIndex": 2
+                }
+              },
+              {
+                "id": "alicerce-desafio-de-ortografia-e-pontuacao",
+                "version": 1,
+                "editorialCode": "m01-f09-l03",
+                "title": "Desafio de ortografia e pontuação",
+                "order": 3,
+                "objectiveAndTheory": "Reveja o texto procurando padrões de erro. Escolha a categoria da correção antes de reescrever para evitar corrigir trechos que já estão adequados.",
+                "example": "“Rita traga a lista”, numa fala dirigida a Rita. → Vírgula de vocativo. A pessoa chamada deve ficar isolada por vírgula.",
+                "practice": [
+                  {
+                    "format": "choice",
+                    "id": "alicerce-desafio-de-ortografia-e-pontuacao-v1-pratica-01",
+                    "prompt": "Identifique o ajuste requerido nas informações apresentadas.\n\n“Vamos levar um guarda chuva.”",
+                    "topicId": "alicerce-revisao-de-o-alicerce",
+                    "explanation": "A correção se concentra na união de elementos.",
+                    "options": [
+                      "Hífen",
+                      "Acentuação",
+                      "Vírgula de vocativo",
+                      "Grafia de palavra"
+                    ],
+                    "correctOptionIndex": 0
+                  },
+                  {
+                    "format": "choice",
+                    "id": "alicerce-desafio-de-ortografia-e-pontuacao-v1-pratica-02",
+                    "prompt": "Identifique o ajuste requerido nas informações apresentadas.\n\n“O horario mudou.”",
+                    "topicId": "alicerce-revisao-de-o-alicerce",
+                    "explanation": "A correção se concentra no acento gráfico.",
+                    "options": [
+                      "Acentuação",
+                      "Vírgula de vocativo",
+                      "Grafia de palavra",
+                      "Hífen"
+                    ],
+                    "correctOptionIndex": 0
+                  },
+                  {
+                    "format": "choice",
+                    "id": "alicerce-desafio-de-ortografia-e-pontuacao-v1-pratica-03",
+                    "prompt": "Identifique o ajuste requerido nas informações apresentadas.\n\n“A caneta está na caxa.”",
+                    "topicId": "alicerce-revisao-de-o-alicerce",
+                    "explanation": "O problema está na sequência de letras da palavra.",
+                    "options": [
+                      "Vírgula de vocativo",
+                      "Grafia de palavra",
+                      "Hífen",
+                      "Acentuação"
+                    ],
+                    "correctOptionIndex": 1
+                  },
+                  {
+                    "format": "choice",
+                    "id": "alicerce-desafio-de-ortografia-e-pontuacao-v1-pratica-04",
+                    "prompt": "Identifique o ajuste requerido nas informações apresentadas.\n\n“Turma anotem o prazo.”",
+                    "topicId": "alicerce-revisao-de-o-alicerce",
+                    "explanation": "A pessoa chamada deve ficar isolada por vírgula.",
+                    "options": [
+                      "Grafia de palavra",
+                      "Hífen",
+                      "Acentuação",
+                      "Vírgula de vocativo"
+                    ],
+                    "correctOptionIndex": 3
+                  },
+                  {
+                    "format": "choice",
+                    "id": "alicerce-desafio-de-ortografia-e-pontuacao-v1-pratica-05",
+                    "prompt": "Identifique o ajuste requerido nas informações apresentadas.\n\n“O publico entrou em silêncio.”",
+                    "topicId": "alicerce-revisao-de-o-alicerce",
+                    "explanation": "A correção se concentra no acento gráfico.",
+                    "options": [
+                      "Hífen",
+                      "Acentuação",
+                      "Vírgula de vocativo",
+                      "Grafia de palavra"
+                    ],
+                    "correctOptionIndex": 1
+                  },
+                  {
+                    "format": "choice",
+                    "id": "alicerce-desafio-de-ortografia-e-pontuacao-v1-pratica-06",
+                    "prompt": "Identifique o ajuste requerido nas informações apresentadas.\n\n“O micro ondas está desligado.”",
+                    "topicId": "alicerce-revisao-de-o-alicerce",
+                    "explanation": "A correção se concentra na união de elementos.",
+                    "options": [
+                      "Acentuação",
+                      "Vírgula de vocativo",
+                      "Grafia de palavra",
+                      "Hífen"
+                    ],
+                    "correctOptionIndex": 3
+                  }
+                ],
+                "reviewQuestionId": "alicerce-desafio-de-ortografia-e-pontuacao-v1-revisao",
+                "review": {
+                  "id": "alicerce-desafio-de-ortografia-e-pontuacao-v1-revisao",
+                  "prompt": "Identifique o ajuste requerido nas informações apresentadas.\n\n“Deixe a xave na portaria.”",
+                  "topicId": "alicerce-revisao-de-o-alicerce",
+                  "explanation": "O problema está na sequência de letras da palavra.",
+                  "options": [
+                    "Vírgula de vocativo",
+                    "Grafia de palavra",
+                    "Hífen",
+                    "Acentuação"
+                  ],
+                  "correctOptionIndex": 1
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "topics": [
+        {
+          "id": "alicerce-lingua-em-contexto",
+          "name": "Língua em contexto"
+        },
+        {
+          "id": "alicerce-fonetica-e-fonologia",
+          "name": "Fonética e fonologia"
+        },
+        {
+          "id": "alicerce-encontros-vocalicos-e-silabas",
+          "name": "Encontros vocálicos e sílabas"
+        },
+        {
+          "id": "alicerce-ortografia",
+          "name": "Ortografia"
+        },
+        {
+          "id": "alicerce-convencoes-da-escrita",
+          "name": "Convenções da escrita"
+        },
+        {
+          "id": "alicerce-palavras-que-confundem",
+          "name": "Palavras que confundem"
+        },
+        {
+          "id": "alicerce-pontuacao-inicial",
+          "name": "Pontuação inicial"
+        },
+        {
+          "id": "alicerce-revisao-de-o-alicerce",
+          "name": "Revisão de O Alicerce"
+        }
+      ],
+      "approval": {
+        "version": 1,
+        "author": "Codex",
+        "reviewer": "Pedro Henrique",
+        "approver": "Pedro Henrique",
+        "date": "2026-11-26",
+        "references": [
+          "BNCC do Ensino Médio — https://www.gov.br/mec/pt-br/cne/bncc_ensino_medio.pdf",
+          "Vocabulário Ortográfico da Língua Portuguesa — https://www.academia.org.br/nossa-lingua/busca-no-vocabulario"
+        ]
+      }
+    }
+  ]
+}

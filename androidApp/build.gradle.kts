@@ -65,3 +65,7 @@ android {
         buildConfig = true
     }
 }
+
+tasks.matching { it.name == "preReleaseBuild" }.configureEach {
+    dependsOn(":shared:testAndroidHostTest")
+}

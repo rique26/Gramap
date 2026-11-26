@@ -7,6 +7,7 @@ import androidx.room.Query
 import androidx.room.Transaction
 import androidx.room.Update
 import com.rique.gramap.core.data.local.database.entity.AnswerEntity
+import com.rique.gramap.core.data.local.database.entity.AttemptContentEntity
 import com.rique.gramap.core.data.local.database.entity.ErrorOccurrenceEntity
 import com.rique.gramap.core.data.local.database.entity.LessonProgressEntity
 import com.rique.gramap.core.data.local.database.entity.ProfileEntity
@@ -60,11 +61,18 @@ interface LearningProgressDao {
     @Update
     suspend fun updateReviewItem(item: ReviewItemEntity)
 
+    @Query("SELECT * FROM attempt_content WHERE attemptId = :attemptId AND lessonId = :lessonId")
+    suspend fun getAttemptContent(attemptId: String, lessonId: String): AttemptContentEntity?
+
+    @Insert(onConflict = OnConflictStrategy.ABORT)
+    suspend fun insertAttemptContent(content: AttemptContentEntity)
+
     @Transaction
     suspend fun beginAttempt(
         lessonId: String,
         attemptId: String,
         startedAtEpochMillis: Long,
+        lessonVersion: Int = 1,
     ): LessonProgressEntity? {
         val activeProgress = getInProgress()
         if (activeProgress != null) {
@@ -84,6 +92,7 @@ interface LearningProgressDao {
             completedAtEpochMillis = null,
             firstCompletionXp = 0,
         )
+        insertAttemptContent(AttemptContentEntity(attemptId, lessonId, lessonVersion))
         saveProgress(started)
         return started
     }

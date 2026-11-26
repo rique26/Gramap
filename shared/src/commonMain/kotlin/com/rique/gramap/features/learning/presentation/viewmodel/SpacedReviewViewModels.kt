@@ -12,6 +12,10 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import kotlinx.datetime.LocalDate
+import kotlinx.datetime.TimeZone
+import kotlinx.datetime.toLocalDateTime
+import kotlin.time.Instant
 
 data class SpacedReviewItemUi(
     val id: Long,
@@ -30,12 +34,14 @@ data class SpacedReviewFeedbackUi(
 data class SpacedReviewQueueState(
     val isLoading: Boolean = true,
     val items: List<SpacedReviewItemUi> = emptyList(),
+    val nextDueDate: LocalDate? = null,
     val error: LearningError? = null,
 ) {
     val dueCount: Int get() = items.size
 }
 
 sealed interface SpacedReviewQueueAction {
+    data object Refresh : SpacedReviewQueueAction
     data object RetryLoad : SpacedReviewQueueAction
 }
 
@@ -51,6 +57,7 @@ class SpacedReviewQueueViewModel(
 
     fun onAction(action: SpacedReviewQueueAction) {
         when (action) {
+            SpacedReviewQueueAction.Refresh -> if (!_state.value.isLoading) load()
             SpacedReviewQueueAction.RetryLoad -> load()
         }
     }
@@ -59,11 +66,21 @@ class SpacedReviewQueueViewModel(
         viewModelScope.launch {
             _state.update { it.copy(isLoading = true, error = null) }
             when (val result = repository.getDueReviewItems()) {
-                is Result.Success -> _state.update {
-                    it.copy(
-                        isLoading = false,
-                        items = SpacedReviewPolicy.oldestFirst(result.data).map(SpacedReviewItem::toUi),
-                    )
+                is Result.Success -> {
+                    val items = SpacedReviewPolicy.oldestFirst(result.data).map(SpacedReviewItem::toUi)
+                    val next = if (items.isEmpty()) repository.getNextReviewDueAt() else Result.Success(null)
+                    when (next) {
+                        is Result.Success -> _state.update {
+                            it.copy(
+                                isLoading = false,
+                                items = items,
+                                nextDueDate = next.data?.let { time ->
+                                    Instant.fromEpochMilliseconds(time).toLocalDateTime(TimeZone.currentSystemDefault()).date
+                                },
+                            )
+                        }
+                        is Result.Failure -> _state.update { it.copy(isLoading = false, error = next.error) }
+                    }
                 }
                 is Result.Failure -> _state.update { it.copy(isLoading = false, error = result.error) }
             }
@@ -71,9 +88,23 @@ class SpacedReviewQueueViewModel(
     }
 }
 
+sealed interface ReviewQuestionKey {
+    data class Scheduled(val itemId: Long) : ReviewQuestionKey
+    data class Topic(val topicId: String, val questionId: String) : ReviewQuestionKey
+}
+
+data class ReviewSessionItemUi(
+    val key: ReviewQuestionKey,
+    val topicName: String,
+    val prompt: String,
+    val options: List<String>,
+)
+
 data class SpacedReviewSessionState(
     val isLoading: Boolean = true,
-    val items: List<SpacedReviewItemUi> = emptyList(),
+    val items: List<ReviewSessionItemUi> = emptyList(),
+    val topicName: String? = null,
+    val correctCount: Int = 0,
     val questionIndex: Int = 0,
     val selectedOptionIndex: Int? = null,
     val feedback: SpacedReviewFeedbackUi? = null,
@@ -81,7 +112,7 @@ data class SpacedReviewSessionState(
     val isComplete: Boolean = false,
     val error: LearningError? = null,
 ) {
-    val currentItem: SpacedReviewItemUi? get() = items.getOrNull(questionIndex)
+    val currentItem: ReviewSessionItemUi? get() = items.getOrNull(questionIndex)
 }
 
 sealed interface SpacedReviewSessionAction {
@@ -93,6 +124,7 @@ sealed interface SpacedReviewSessionAction {
 
 class SpacedReviewSessionViewModel(
     private val repository: SpacedReviewRepository,
+    private val topicId: String? = null,
 ) : ViewModel() {
     private val _state = MutableStateFlow(SpacedReviewSessionState())
     val state = _state.asStateFlow()
@@ -112,27 +144,51 @@ class SpacedReviewSessionViewModel(
 
     private fun load() {
         viewModelScope.launch {
-            _state.update { SpacedReviewSessionState(isLoading = true) }
-            when (val result = repository.getDueReviewItems()) {
-                is Result.Success -> _state.update {
-                    it.copy(
-                        isLoading = false,
-                        items = SpacedReviewPolicy.oldestFirst(result.data)
-                            .take(SpacedReviewPolicy.SESSION_LIMIT)
-                            .map(SpacedReviewItem::toUi),
-                        isComplete = result.data.isEmpty(),
-                    )
-                }
-                is Result.Failure -> _state.update {
-                    it.copy(isLoading = false, error = result.error)
-                }
-            }
+            _state.value = SpacedReviewSessionState()
+            _state.value = if (topicId == null) loadScheduledSession() else loadTopicSession(topicId)
         }
     }
 
+    private suspend fun loadScheduledSession(): SpacedReviewSessionState =
+        when (val result = repository.getDueReviewItems()) {
+            is Result.Success -> SpacedReviewSessionState(
+                isLoading = false,
+                items = SpacedReviewPolicy.oldestFirst(result.data)
+                    .take(SpacedReviewPolicy.SESSION_LIMIT)
+                    .map { item ->
+                        ReviewSessionItemUi(
+                            key = ReviewQuestionKey.Scheduled(item.id),
+                            topicName = item.topicName,
+                            prompt = item.question.prompt,
+                            options = item.question.options,
+                        )
+                    },
+                isComplete = result.data.isEmpty(),
+            )
+            is Result.Failure -> SpacedReviewSessionState(isLoading = false, error = result.error)
+        }
+
+    private suspend fun loadTopicSession(topicId: String): SpacedReviewSessionState =
+        when (val result = repository.getTopicReviewSession(topicId)) {
+            is Result.Success -> SpacedReviewSessionState(
+                isLoading = false,
+                topicName = result.data.topic.name,
+                items = result.data.questions.map { question ->
+                    ReviewSessionItemUi(
+                        key = ReviewQuestionKey.Topic(topicId, question.id),
+                        topicName = result.data.topic.name,
+                        prompt = question.prompt,
+                        options = question.options,
+                    )
+                },
+            )
+            is Result.Failure -> SpacedReviewSessionState(isLoading = false, error = result.error)
+        }
+
     private fun selectOption(index: Int) {
-        val item = _state.value.currentItem ?: return
-        if (_state.value.feedback != null || _state.value.isSubmitting || index !in item.options.indices) return
+        val current = _state.value
+        val item = current.currentItem ?: return
+        if (current.isComplete || current.feedback != null || current.isSubmitting || index !in item.options.indices) return
         _state.update { it.copy(selectedOptionIndex = index, error = null) }
     }
 
@@ -140,13 +196,21 @@ class SpacedReviewSessionViewModel(
         val current = _state.value
         val item = current.currentItem ?: return
         val selected = current.selectedOptionIndex ?: return
-        if (current.feedback != null || current.isSubmitting) return
+        if (current.isComplete || current.feedback != null || current.isSubmitting) return
 
+        _state.update { it.copy(isSubmitting = true, error = null) }
         viewModelScope.launch {
-            _state.update { it.copy(isSubmitting = true, error = null) }
-            when (val result = repository.submitReviewAnswer(item.id, selected)) {
+            val result = when (val key = item.key) {
+                is ReviewQuestionKey.Scheduled -> repository.submitReviewAnswer(key.itemId, selected)
+                is ReviewQuestionKey.Topic -> repository.submitTopicReviewAnswer(key.topicId, key.questionId, selected)
+            }
+            when (result) {
                 is Result.Success -> _state.update {
-                    it.copy(isSubmitting = false, feedback = result.data.toUi())
+                    it.copy(
+                        isSubmitting = false,
+                        feedback = result.data.toUi(),
+                        correctCount = if (result.data.isCorrect) it.correctCount + 1 else it.correctCount,
+                    )
                 }
                 is Result.Failure -> _state.update {
                     it.copy(isSubmitting = false, error = result.error)

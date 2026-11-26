@@ -11,6 +11,7 @@ import com.rique.gramap.core.data.local.database.dao.LearningProgressDao
 import com.rique.gramap.core.data.local.database.dao.ProfileDao
 import com.rique.gramap.core.data.local.database.dao.ValidQuotaUseDao
 import com.rique.gramap.core.data.local.database.entity.AnswerEntity
+import com.rique.gramap.core.data.local.database.entity.AttemptContentEntity
 import com.rique.gramap.core.data.local.database.entity.ErrorOccurrenceEntity
 import com.rique.gramap.core.data.local.database.entity.LessonProgressEntity
 import com.rique.gramap.core.data.local.database.entity.ProfileEntity
@@ -22,11 +23,12 @@ import com.rique.gramap.core.data.local.database.entity.ValidQuotaUseEntity
         ProfileEntity::class,
         LessonProgressEntity::class,
         AnswerEntity::class,
+        AttemptContentEntity::class,
         ErrorOccurrenceEntity::class,
         ReviewItemEntity::class,
         ValidQuotaUseEntity::class,
     ],
-    version = 2,
+    version = 3,
     exportSchema = true,
 )
 @ConstructedBy(GramapDatabaseConstructor::class)

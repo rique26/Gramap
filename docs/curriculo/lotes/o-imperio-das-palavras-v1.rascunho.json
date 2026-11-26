@@ -1,0 +1,3423 @@
+{
+  "schemaVersion": 1,
+  "batches": [
+    {
+      "id": "o-imperio-das-palavras",
+      "version": 1,
+      "world": {
+        "id": "o-imperio-das-palavras",
+        "title": "O Império das Palavras",
+        "theme": "Estrutura, formação e classes de palavras",
+        "schoolYear": 1,
+        "order": 2,
+        "phases": [
+          {
+            "id": "fase-imperio-estrutura-das-palavras",
+            "title": "Estrutura das palavras",
+            "order": 1,
+            "prerequisitePhaseId": "fase-alicerce-revisao-de-o-alicerce",
+            "lessons": [
+              {
+                "id": "imperio-radical-tema-e-vogal-tematica",
+                "version": 1,
+                "editorialCode": "m02-f01-l01",
+                "title": "Radical, tema e vogal temática",
+                "order": 1,
+                "objectiveAndTheory": "Separe o radical, que concentra o sentido básico, da vogal temática. Nos verbos, a junção desses dois elementos forma o tema.",
+                "example": "O grupo “cant-” em cantar, cantamos e cantor. → Radical. É a base que concentra o sentido e se repete nas formas relacionadas.",
+                "practice": [
+                  {
+                    "format": "choice",
+                    "id": "imperio-radical-tema-e-vogal-tematica-v1-pratica-01",
+                    "prompt": "Classifique o elemento destacado pela descrição.\n\nO a entre “cant-” e “-r” em cantar.",
+                    "topicId": "imperio-estrutura-das-palavras",
+                    "explanation": "É o a que caracteriza essa conjugação.",
+                    "options": [
+                      "Vogal temática da segunda ou terceira conjugação",
+                      "Tema verbal",
+                      "Radical",
+                      "Vogal temática da primeira conjugação"
+                    ],
+                    "correctOptionIndex": 3
+                  },
+                  {
+                    "format": "choice",
+                    "id": "imperio-radical-tema-e-vogal-tematica-v1-pratica-02",
+                    "prompt": "Classifique o elemento destacado pela descrição.\n\nO i entre “part-” e “-r” em partir.",
+                    "topicId": "imperio-estrutura-das-palavras",
+                    "explanation": "É o e ou i que caracteriza a respectiva conjugação.",
+                    "options": [
+                      "Vogal temática da primeira conjugação",
+                      "Vogal temática da segunda ou terceira conjugação",
+                      "Tema verbal",
+                      "Radical"
+                    ],
+                    "correctOptionIndex": 1
+                  },
+                  {
+                    "format": "choice",
+                    "id": "imperio-radical-tema-e-vogal-tematica-v1-pratica-03",
+                    "prompt": "Classifique o elemento destacado pela descrição.\n\nO segmento “vende-” em vender.",
+                    "topicId": "imperio-estrutura-das-palavras",
+                    "explanation": "É o conjunto formado pelo radical e pela vogal temática.",
+                    "options": [
+                      "Radical",
+                      "Vogal temática da primeira conjugação",
+                      "Vogal temática da segunda ou terceira conjugação",
+                      "Tema verbal"
+                    ],
+                    "correctOptionIndex": 3
+                  },
+                  {
+                    "format": "choice",
+                    "id": "imperio-radical-tema-e-vogal-tematica-v1-pratica-04",
+                    "prompt": "Classifique o elemento destacado pela descrição.\n\nO a entre “estud-” e “-r” em estudar.",
+                    "topicId": "imperio-estrutura-das-palavras",
+                    "explanation": "É o a que caracteriza essa conjugação.",
+                    "options": [
+                      "Tema verbal",
+                      "Radical",
+                      "Vogal temática da primeira conjugação",
+                      "Vogal temática da segunda ou terceira conjugação"
+                    ],
+                    "correctOptionIndex": 2
+                  },
+                  {
+                    "format": "choice",
+                    "id": "imperio-radical-tema-e-vogal-tematica-v1-pratica-05",
+                    "prompt": "Classifique o elemento destacado pela descrição.\n\nO grupo “flor-” em florista e florido.",
+                    "topicId": "imperio-estrutura-das-palavras",
+                    "explanation": "É a base que concentra o sentido e se repete nas formas relacionadas.",
+                    "options": [
+                      "Vogal temática da segunda ou terceira conjugação",
+                      "Tema verbal",
+                      "Radical",
+                      "Vogal temática da primeira conjugação"
+                    ],
+                    "correctOptionIndex": 2
+                  },
+                  {
+                    "format": "choice",
+                    "id": "imperio-radical-tema-e-vogal-tematica-v1-pratica-06",
+                    "prompt": "Classifique o elemento destacado pela descrição.\n\nO segmento “parti-” em partir.",
+                    "topicId": "imperio-estrutura-das-palavras",
+                    "explanation": "É o conjunto formado pelo radical e pela vogal temática.",
+                    "options": [
+                      "Vogal temática da primeira conjugação",
+                      "Vogal temática da segunda ou terceira conjugação",
+                      "Tema verbal",
+                      "Radical"
+                    ],
+                    "correctOptionIndex": 2
+                  }
+                ],
+                "reviewQuestionId": "imperio-radical-tema-e-vogal-tematica-v1-revisao",
+                "review": {
+                  "id": "imperio-radical-tema-e-vogal-tematica-v1-revisao",
+                  "prompt": "Classifique o elemento destacado pela descrição.\n\nO e entre “beb-” e “-r” em beber.",
+                  "topicId": "imperio-estrutura-das-palavras",
+                  "explanation": "É o e ou i que caracteriza a respectiva conjugação.",
+                  "options": [
+                    "Radical",
+                    "Vogal temática da primeira conjugação",
+                    "Vogal temática da segunda ou terceira conjugação",
+                    "Tema verbal"
+                  ],
+                  "correctOptionIndex": 2
+                }
+              },
+              {
+                "id": "imperio-prefixos-e-sufixos",
+                "version": 1,
+                "editorialCode": "m02-f01-l02",
+                "title": "Prefixos e sufixos",
+                "order": 2,
+                "objectiveAndTheory": "Reconheça prefixos antes da base e sufixos depois dela. Uma marca flexional como o s do plural não cria uma palavra nova.",
+                "example": "re- em reler. → Prefixo. O elemento vem antes da base e modifica seu sentido.",
+                "practice": [
+                  {
+                    "format": "choice",
+                    "id": "imperio-prefixos-e-sufixos-v1-pratica-01",
+                    "prompt": "Classifique o morfema indicado ou a sua ausência.\n\n-eiro em sapateiro.",
+                    "topicId": "imperio-estrutura-das-palavras",
+                    "explanation": "O elemento vem depois da base e participa da formação da palavra.",
+                    "options": [
+                      "Radical isolado",
+                      "Prefixo",
+                      "Sufixo",
+                      "Marca flexional"
+                    ],
+                    "correctOptionIndex": 2
+                  },
+                  {
+                    "format": "choice",
+                    "id": "imperio-prefixos-e-sufixos-v1-pratica-02",
+                    "prompt": "Classifique o morfema indicado ou a sua ausência.\n\n-s em casas.",
+                    "topicId": "imperio-estrutura-das-palavras",
+                    "explanation": "O elemento muda uma propriedade gramatical sem criar outra palavra.",
+                    "options": [
+                      "Marca flexional",
+                      "Radical isolado",
+                      "Prefixo",
+                      "Sufixo"
+                    ],
+                    "correctOptionIndex": 0
+                  },
+                  {
+                    "format": "choice",
+                    "id": "imperio-prefixos-e-sufixos-v1-pratica-03",
+                    "prompt": "Classifique o morfema indicado ou a sua ausência.\n\nflor em flor.",
+                    "topicId": "imperio-estrutura-das-palavras",
+                    "explanation": "O segmento indicado é a própria base, sem afixo destacado.",
+                    "options": [
+                      "Sufixo",
+                      "Marca flexional",
+                      "Radical isolado",
+                      "Prefixo"
+                    ],
+                    "correctOptionIndex": 2
+                  },
+                  {
+                    "format": "choice",
+                    "id": "imperio-prefixos-e-sufixos-v1-pratica-04",
+                    "prompt": "Classifique o morfema indicado ou a sua ausência.\n\ndes- em desfazer.",
+                    "topicId": "imperio-estrutura-das-palavras",
+                    "explanation": "O elemento vem antes da base e modifica seu sentido.",
+                    "options": [
+                      "Prefixo",
+                      "Sufixo",
+                      "Marca flexional",
+                      "Radical isolado"
+                    ],
+                    "correctOptionIndex": 0
+                  },
+                  {
+                    "format": "choice",
+                    "id": "imperio-prefixos-e-sufixos-v1-pratica-05",
+                    "prompt": "Classifique o morfema indicado ou a sua ausência.\n\n-mos em cantamos.",
+                    "topicId": "imperio-estrutura-das-palavras",
+                    "explanation": "O elemento muda uma propriedade gramatical sem criar outra palavra.",
+                    "options": [
+                      "Radical isolado",
+                      "Prefixo",
+                      "Sufixo",
+                      "Marca flexional"
+                    ],
+                    "correctOptionIndex": 3
+                  },
+                  {
+                    "format": "choice",
+                    "id": "imperio-prefixos-e-sufixos-v1-pratica-06",
+                    "prompt": "Classifique o morfema indicado ou a sua ausência.\n\nmar em mar.",
+                    "topicId": "imperio-estrutura-das-palavras",
+                    "explanation": "O segmento indicado é a própria base, sem afixo destacado.",
+                    "options": [
+                      "Marca flexional",
+                      "Radical isolado",
+                      "Prefixo",
+                      "Sufixo"
+                    ],
+                    "correctOptionIndex": 1
+                  }
+                ],
+                "reviewQuestionId": "imperio-prefixos-e-sufixos-v1-revisao",
+                "review": {
+                  "id": "imperio-prefixos-e-sufixos-v1-revisao",
+                  "prompt": "Classifique o morfema indicado ou a sua ausência.\n\n-mente em calmamente.",
+                  "topicId": "imperio-estrutura-das-palavras",
+                  "explanation": "O elemento vem depois da base e participa da formação da palavra.",
+                  "options": [
+                    "Sufixo",
+                    "Marca flexional",
+                    "Radical isolado",
+                    "Prefixo"
+                  ],
+                  "correctOptionIndex": 0
+                }
+              },
+              {
+                "id": "imperio-desinencias-nominais-e-verbais",
+                "version": 1,
+                "editorialCode": "m02-f01-l03",
+                "title": "Desinências nominais e verbais",
+                "order": 3,
+                "objectiveAndTheory": "As desinências indicam flexão. Compare marcas nominais de gênero e número com marcas verbais de tempo e modo ou de número e pessoa.",
+                "example": "-s em livros. → Número nominal. A marca identifica o plural do nome ou adjetivo.",
+                "practice": [
+                  {
+                    "format": "choice",
+                    "id": "imperio-desinencias-nominais-e-verbais-v1-pratica-01",
+                    "prompt": "Identifique o tipo de marca destacado.\n\n-a na oposição aluna/aluno.",
+                    "topicId": "imperio-estrutura-das-palavras",
+                    "explanation": "A marca participa da oposição de gênero do nome ou adjetivo.",
+                    "options": [
+                      "Gênero",
+                      "Número nominal",
+                      "Modo e tempo verbal",
+                      "Número e pessoa verbal"
+                    ],
+                    "correctOptionIndex": 0
+                  },
+                  {
+                    "format": "choice",
+                    "id": "imperio-desinencias-nominais-e-verbais-v1-pratica-02",
+                    "prompt": "Identifique o tipo de marca destacado.\n\n-mos em cantávamos.",
+                    "topicId": "imperio-estrutura-das-palavras",
+                    "explanation": "A marca indica a pessoa e o número do verbo.",
+                    "options": [
+                      "Número e pessoa verbal",
+                      "Gênero",
+                      "Número nominal",
+                      "Modo e tempo verbal"
+                    ],
+                    "correctOptionIndex": 0
+                  },
+                  {
+                    "format": "choice",
+                    "id": "imperio-desinencias-nominais-e-verbais-v1-pratica-03",
+                    "prompt": "Identifique o tipo de marca destacado.\n\n-va- em falávamos.",
+                    "topicId": "imperio-estrutura-das-palavras",
+                    "explanation": "A marca indica uma forma de tempo e modo.",
+                    "options": [
+                      "Modo e tempo verbal",
+                      "Número e pessoa verbal",
+                      "Gênero",
+                      "Número nominal"
+                    ],
+                    "correctOptionIndex": 0
+                  },
+                  {
+                    "format": "choice",
+                    "id": "imperio-desinencias-nominais-e-verbais-v1-pratica-04",
+                    "prompt": "Identifique o tipo de marca destacado.\n\n-s em claras.",
+                    "topicId": "imperio-estrutura-das-palavras",
+                    "explanation": "A marca identifica o plural do nome ou adjetivo.",
+                    "options": [
+                      "Número nominal",
+                      "Modo e tempo verbal",
+                      "Número e pessoa verbal",
+                      "Gênero"
+                    ],
+                    "correctOptionIndex": 0
+                  },
+                  {
+                    "format": "choice",
+                    "id": "imperio-desinencias-nominais-e-verbais-v1-pratica-05",
+                    "prompt": "Identifique o tipo de marca destacado.\n\n-sse- em falássemos.",
+                    "topicId": "imperio-estrutura-das-palavras",
+                    "explanation": "A marca indica uma forma de tempo e modo.",
+                    "options": [
+                      "Gênero",
+                      "Número nominal",
+                      "Modo e tempo verbal",
+                      "Número e pessoa verbal"
+                    ],
+                    "correctOptionIndex": 2
+                  },
+                  {
+                    "format": "choice",
+                    "id": "imperio-desinencias-nominais-e-verbais-v1-pratica-06",
+                    "prompt": "Identifique o tipo de marca destacado.\n\n-a na oposição clara/claro.",
+                    "topicId": "imperio-estrutura-das-palavras",
+                    "explanation": "A marca participa da oposição de gênero do nome ou adjetivo.",
+                    "options": [
+                      "Número e pessoa verbal",
+                      "Gênero",
+                      "Número nominal",
+                      "Modo e tempo verbal"
+                    ],
+                    "correctOptionIndex": 1
+                  }
+                ],
+                "reviewQuestionId": "imperio-desinencias-nominais-e-verbais-v1-revisao",
+                "review": {
+                  "id": "imperio-desinencias-nominais-e-verbais-v1-revisao",
+                  "prompt": "Identifique o tipo de marca destacado.\n\n-mos em estudamos.",
+                  "topicId": "imperio-estrutura-das-palavras",
+                  "explanation": "A marca indica a pessoa e o número do verbo.",
+                  "options": [
+                    "Modo e tempo verbal",
+                    "Número e pessoa verbal",
+                    "Gênero",
+                    "Número nominal"
+                  ],
+                  "correctOptionIndex": 1
+                }
+              }
+            ]
+          },
+          {
+            "id": "fase-imperio-formacao-de-palavras",
+            "title": "Formação de palavras",
+            "order": 2,
+            "prerequisitePhaseId": "fase-imperio-estrutura-das-palavras",
+            "lessons": [
+              {
+                "id": "imperio-derivacao",
+                "version": 1,
+                "editorialCode": "m02-f02-l01",
+                "title": "Derivação",
+                "order": 1,
+                "objectiveAndTheory": "A derivação cria uma palavra a partir de outra. Observe se há acréscimo de prefixo, sufixo, acréscimo simultâneo ou mudança de classe sem alterar a forma.",
+                "example": "desleal, a partir de leal. → Prefixal. Um prefixo foi acrescentado à base.",
+                "practice": [
+                  {
+                    "format": "choice",
+                    "id": "imperio-derivacao-v1-pratica-01",
+                    "prompt": "Classifique o processo indicado pela palavra e pela base.\n\nnadador, a partir de nadar.",
+                    "topicId": "imperio-formacao-de-palavras",
+                    "explanation": "Um sufixo foi acrescentado à base.",
+                    "options": [
+                      "Imprópria",
+                      "Prefixal",
+                      "Sufixal",
+                      "Parassintética"
+                    ],
+                    "correctOptionIndex": 2
+                  },
+                  {
+                    "format": "choice",
+                    "id": "imperio-derivacao-v1-pratica-02",
+                    "prompt": "Classifique o processo indicado pela palavra e pela base.\n\nO jantar foi servido, com jantar empregado como substantivo.",
+                    "topicId": "imperio-formacao-de-palavras",
+                    "explanation": "O contexto muda a classe sem acrescentar afixo.",
+                    "options": [
+                      "Parassintética",
+                      "Imprópria",
+                      "Prefixal",
+                      "Sufixal"
+                    ],
+                    "correctOptionIndex": 1
+                  },
+                  {
+                    "format": "choice",
+                    "id": "imperio-derivacao-v1-pratica-03",
+                    "prompt": "Classifique o processo indicado pela palavra e pela base.\n\nanoitecer, a partir de noite.",
+                    "topicId": "imperio-formacao-de-palavras",
+                    "explanation": "O prefixo e o sufixo são necessários juntos para a derivação proposta.",
+                    "options": [
+                      "Sufixal",
+                      "Parassintética",
+                      "Imprópria",
+                      "Prefixal"
+                    ],
+                    "correctOptionIndex": 1
+                  },
+                  {
+                    "format": "choice",
+                    "id": "imperio-derivacao-v1-pratica-04",
+                    "prompt": "Classifique o processo indicado pela palavra e pela base.\n\nreorganizar, a partir de organizar.",
+                    "topicId": "imperio-formacao-de-palavras",
+                    "explanation": "Um prefixo foi acrescentado à base.",
+                    "options": [
+                      "Prefixal",
+                      "Sufixal",
+                      "Parassintética",
+                      "Imprópria"
+                    ],
+                    "correctOptionIndex": 0
+                  },
+                  {
+                    "format": "choice",
+                    "id": "imperio-derivacao-v1-pratica-05",
+                    "prompt": "Classifique o processo indicado pela palavra e pela base.\n\nO olhar dela ficou atento, com olhar empregado como substantivo.",
+                    "topicId": "imperio-formacao-de-palavras",
+                    "explanation": "O contexto muda a classe sem acrescentar afixo.",
+                    "options": [
+                      "Imprópria",
+                      "Prefixal",
+                      "Sufixal",
+                      "Parassintética"
+                    ],
+                    "correctOptionIndex": 0
+                  },
+                  {
+                    "format": "choice",
+                    "id": "imperio-derivacao-v1-pratica-06",
+                    "prompt": "Classifique o processo indicado pela palavra e pela base.\n\nfolhagem, a partir de folha.",
+                    "topicId": "imperio-formacao-de-palavras",
+                    "explanation": "Um sufixo foi acrescentado à base.",
+                    "options": [
+                      "Parassintética",
+                      "Imprópria",
+                      "Prefixal",
+                      "Sufixal"
+                    ],
+                    "correctOptionIndex": 3
+                  }
+                ],
+                "reviewQuestionId": "imperio-derivacao-v1-revisao",
+                "review": {
+                  "id": "imperio-derivacao-v1-revisao",
+                  "prompt": "Classifique o processo indicado pela palavra e pela base.\n\nenvelhecer, a partir de velho.",
+                  "topicId": "imperio-formacao-de-palavras",
+                  "explanation": "O prefixo e o sufixo são necessários juntos para a derivação proposta.",
+                  "options": [
+                    "Sufixal",
+                    "Parassintética",
+                    "Imprópria",
+                    "Prefixal"
+                  ],
+                  "correctOptionIndex": 1
+                }
+              },
+              {
+                "id": "imperio-composicao-por-justaposicao-e-aglutinacao",
+                "version": 1,
+                "editorialCode": "m02-f02-l02",
+                "title": "Composição por justaposição e aglutinação",
+                "order": 2,
+                "objectiveAndTheory": "A composição reúne bases. Na justaposição, elas se conservam. Na aglutinação, ocorre alteração em pelo menos uma base.",
+                "example": "guarda-chuva, de guarda e chuva. → Justaposição. As bases se unem e sua forma básica se mantém.",
+                "practice": [
+                  {
+                    "format": "choice",
+                    "id": "imperio-composicao-por-justaposicao-e-aglutinacao-v1-pratica-01",
+                    "prompt": "Classifique o processo de formação indicado.\n\nplanalto, de plano e alto.",
+                    "topicId": "imperio-formacao-de-palavras",
+                    "explanation": "A junção altera a forma de um dos elementos.",
+                    "options": [
+                      "Justaposição",
+                      "Aglutinação",
+                      "Derivação por afixo",
+                      "Locução"
+                    ],
+                    "correctOptionIndex": 1
+                  },
+                  {
+                    "format": "choice",
+                    "id": "imperio-composicao-por-justaposicao-e-aglutinacao-v1-pratica-02",
+                    "prompt": "Classifique o processo de formação indicado.\n\ndesligar, de ligar.",
+                    "topicId": "imperio-formacao-de-palavras",
+                    "explanation": "O acréscimo de um afixo forma a palavra a partir de uma base.",
+                    "options": [
+                      "Locução",
+                      "Justaposição",
+                      "Aglutinação",
+                      "Derivação por afixo"
+                    ],
+                    "correctOptionIndex": 3
+                  },
+                  {
+                    "format": "choice",
+                    "id": "imperio-composicao-por-justaposicao-e-aglutinacao-v1-pratica-03",
+                    "prompt": "Classifique o processo de formação indicado.\n\nde repente, usado como expressão adverbial.",
+                    "topicId": "imperio-formacao-de-palavras",
+                    "explanation": "O grupo exerce uma função como expressão de palavras separadas.",
+                    "options": [
+                      "Derivação por afixo",
+                      "Locução",
+                      "Justaposição",
+                      "Aglutinação"
+                    ],
+                    "correctOptionIndex": 1
+                  },
+                  {
+                    "format": "choice",
+                    "id": "imperio-composicao-por-justaposicao-e-aglutinacao-v1-pratica-04",
+                    "prompt": "Classifique o processo de formação indicado.\n\npassatempo, de passa e tempo.",
+                    "topicId": "imperio-formacao-de-palavras",
+                    "explanation": "As bases se unem e sua forma básica se mantém.",
+                    "options": [
+                      "Aglutinação",
+                      "Derivação por afixo",
+                      "Locução",
+                      "Justaposição"
+                    ],
+                    "correctOptionIndex": 3
+                  },
+                  {
+                    "format": "choice",
+                    "id": "imperio-composicao-por-justaposicao-e-aglutinacao-v1-pratica-05",
+                    "prompt": "Classifique o processo de formação indicado.\n\nreler, de ler.",
+                    "topicId": "imperio-formacao-de-palavras",
+                    "explanation": "O acréscimo de um afixo forma a palavra a partir de uma base.",
+                    "options": [
+                      "Justaposição",
+                      "Aglutinação",
+                      "Derivação por afixo",
+                      "Locução"
+                    ],
+                    "correctOptionIndex": 2
+                  },
+                  {
+                    "format": "choice",
+                    "id": "imperio-composicao-por-justaposicao-e-aglutinacao-v1-pratica-06",
+                    "prompt": "Classifique o processo de formação indicado.\n\nà vontade, usado como expressão adverbial.",
+                    "topicId": "imperio-formacao-de-palavras",
+                    "explanation": "O grupo exerce uma função como expressão de palavras separadas.",
+                    "options": [
+                      "Locução",
+                      "Justaposição",
+                      "Aglutinação",
+                      "Derivação por afixo"
+                    ],
+                    "correctOptionIndex": 0
+                  }
+                ],
+                "reviewQuestionId": "imperio-composicao-por-justaposicao-e-aglutinacao-v1-revisao",
+                "review": {
+                  "id": "imperio-composicao-por-justaposicao-e-aglutinacao-v1-revisao",
+                  "prompt": "Classifique o processo de formação indicado.\n\naguardente, de água e ardente.",
+                  "topicId": "imperio-formacao-de-palavras",
+                  "explanation": "A junção altera a forma de um dos elementos.",
+                  "options": [
+                    "Derivação por afixo",
+                    "Locução",
+                    "Justaposição",
+                    "Aglutinação"
+                  ],
+                  "correctOptionIndex": 3
+                }
+              },
+              {
+                "id": "imperio-abreviacao-siglas-e-outros-processos",
+                "version": 1,
+                "editorialCode": "m02-f02-l03",
+                "title": "Abreviação, siglas e outros processos",
+                "order": 3,
+                "objectiveAndTheory": "A redução pode encurtar uma palavra ou reunir iniciais. Sons imitados dão origem a onomatopeias. Uma língua também incorpora formas de outras línguas.",
+                "example": "foto, de fotografia. → Redução vocabular. A palavra foi encurtada e passou a circular nessa forma.",
+                "practice": [
+                  {
+                    "format": "choice",
+                    "id": "imperio-abreviacao-siglas-e-outros-processos-v1-pratica-01",
+                    "prompt": "Identifique como a forma indicada foi criada.\n\nONU, de Organização das Nações Unidas.",
+                    "topicId": "imperio-formacao-de-palavras",
+                    "explanation": "A forma reúne iniciais de uma expressão.",
+                    "options": [
+                      "Sigla",
+                      "Onomatopeia",
+                      "Empréstimo",
+                      "Redução vocabular"
+                    ],
+                    "correctOptionIndex": 0
+                  },
+                  {
+                    "format": "choice",
+                    "id": "imperio-abreviacao-siglas-e-outros-processos-v1-pratica-02",
+                    "prompt": "Identifique como a forma indicada foi criada.\n\nshow, tomado do inglês.",
+                    "topicId": "imperio-formacao-de-palavras",
+                    "explanation": "A forma foi incorporada de outra língua.",
+                    "options": [
+                      "Redução vocabular",
+                      "Sigla",
+                      "Onomatopeia",
+                      "Empréstimo"
+                    ],
+                    "correctOptionIndex": 3
+                  },
+                  {
+                    "format": "choice",
+                    "id": "imperio-abreviacao-siglas-e-outros-processos-v1-pratica-03",
+                    "prompt": "Identifique como a forma indicada foi criada.\n\ntic-tac, imitando batidas de relógio.",
+                    "topicId": "imperio-formacao-de-palavras",
+                    "explanation": "A forma imita um som.",
+                    "options": [
+                      "Empréstimo",
+                      "Redução vocabular",
+                      "Sigla",
+                      "Onomatopeia"
+                    ],
+                    "correctOptionIndex": 3
+                  },
+                  {
+                    "format": "choice",
+                    "id": "imperio-abreviacao-siglas-e-outros-processos-v1-pratica-04",
+                    "prompt": "Identifique como a forma indicada foi criada.\n\nmoto, de motocicleta.",
+                    "topicId": "imperio-formacao-de-palavras",
+                    "explanation": "A palavra foi encurtada e passou a circular nessa forma.",
+                    "options": [
+                      "Onomatopeia",
+                      "Empréstimo",
+                      "Redução vocabular",
+                      "Sigla"
+                    ],
+                    "correctOptionIndex": 2
+                  },
+                  {
+                    "format": "choice",
+                    "id": "imperio-abreviacao-siglas-e-outros-processos-v1-pratica-05",
+                    "prompt": "Identifique como a forma indicada foi criada.\n\nmiau, imitando o gato.",
+                    "topicId": "imperio-formacao-de-palavras",
+                    "explanation": "A forma imita um som.",
+                    "options": [
+                      "Sigla",
+                      "Onomatopeia",
+                      "Empréstimo",
+                      "Redução vocabular"
+                    ],
+                    "correctOptionIndex": 1
+                  },
+                  {
+                    "format": "choice",
+                    "id": "imperio-abreviacao-siglas-e-outros-processos-v1-pratica-06",
+                    "prompt": "Identifique como a forma indicada foi criada.\n\nIBGE, de Instituto Brasileiro de Geografia e Estatística.",
+                    "topicId": "imperio-formacao-de-palavras",
+                    "explanation": "A forma reúne iniciais de uma expressão.",
+                    "options": [
+                      "Redução vocabular",
+                      "Sigla",
+                      "Onomatopeia",
+                      "Empréstimo"
+                    ],
+                    "correctOptionIndex": 1
+                  }
+                ],
+                "reviewQuestionId": "imperio-abreviacao-siglas-e-outros-processos-v1-revisao",
+                "review": {
+                  "id": "imperio-abreviacao-siglas-e-outros-processos-v1-revisao",
+                  "prompt": "Identifique como a forma indicada foi criada.\n\nsoftware, tomado do inglês.",
+                  "topicId": "imperio-formacao-de-palavras",
+                  "explanation": "A forma foi incorporada de outra língua.",
+                  "options": [
+                    "Empréstimo",
+                    "Redução vocabular",
+                    "Sigla",
+                    "Onomatopeia"
+                  ],
+                  "correctOptionIndex": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "fase-imperio-substantivo-e-artigo",
+            "title": "Substantivo e artigo",
+            "order": 3,
+            "prerequisitePhaseId": "fase-imperio-formacao-de-palavras",
+            "lessons": [
+              {
+                "id": "imperio-tipos-de-substantivo",
+                "version": 1,
+                "editorialCode": "m02-f03-l01",
+                "title": "Tipos de substantivo",
+                "order": 1,
+                "objectiveAndTheory": "Um substantivo pode ser analisado por mais de um critério. Observe se a pergunta trata de nome individual, geral, coletivo ou de qualidade, ação e estado.",
+                "example": "Fortaleza, perguntando pelo nome da cidade. → Próprio. O nome identifica uma entidade específica.",
+                "practice": [
+                  {
+                    "format": "choice",
+                    "id": "imperio-tipos-de-substantivo-v1-pratica-01",
+                    "prompt": "Escolha a classificação pedida no trecho.\n\nmesa, perguntando por um nome geral de objeto.",
+                    "topicId": "imperio-substantivo-e-artigo",
+                    "explanation": "O nome designa um ser ou objeto tomado como entidade.",
+                    "options": [
+                      "Próprio",
+                      "Comum concreto",
+                      "Abstrato",
+                      "Coletivo"
+                    ],
+                    "correctOptionIndex": 1
+                  },
+                  {
+                    "format": "choice",
+                    "id": "imperio-tipos-de-substantivo-v1-pratica-02",
+                    "prompt": "Escolha a classificação pedida no trecho.\n\ncardume, perguntando pelo nome de um conjunto de peixes.",
+                    "topicId": "imperio-substantivo-e-artigo",
+                    "explanation": "O singular nomeia um conjunto.",
+                    "options": [
+                      "Coletivo",
+                      "Próprio",
+                      "Comum concreto",
+                      "Abstrato"
+                    ],
+                    "correctOptionIndex": 0
+                  },
+                  {
+                    "format": "choice",
+                    "id": "imperio-tipos-de-substantivo-v1-pratica-03",
+                    "prompt": "Escolha a classificação pedida no trecho.\n\ncoragem, perguntando pelo nome de uma qualidade.",
+                    "topicId": "imperio-substantivo-e-artigo",
+                    "explanation": "O nome designa qualidade, estado ou ação tomada como substantivo.",
+                    "options": [
+                      "Abstrato",
+                      "Coletivo",
+                      "Próprio",
+                      "Comum concreto"
+                    ],
+                    "correctOptionIndex": 0
+                  },
+                  {
+                    "format": "choice",
+                    "id": "imperio-tipos-de-substantivo-v1-pratica-04",
+                    "prompt": "Escolha a classificação pedida no trecho.\n\nRenata, perguntando pelo nome individual.",
+                    "topicId": "imperio-substantivo-e-artigo",
+                    "explanation": "O nome identifica uma entidade específica.",
+                    "options": [
+                      "Comum concreto",
+                      "Abstrato",
+                      "Coletivo",
+                      "Próprio"
+                    ],
+                    "correctOptionIndex": 3
+                  },
+                  {
+                    "format": "choice",
+                    "id": "imperio-tipos-de-substantivo-v1-pratica-05",
+                    "prompt": "Escolha a classificação pedida no trecho.\n\nenxame, perguntando pelo nome de um conjunto de abelhas.",
+                    "topicId": "imperio-substantivo-e-artigo",
+                    "explanation": "O singular nomeia um conjunto.",
+                    "options": [
+                      "Próprio",
+                      "Comum concreto",
+                      "Abstrato",
+                      "Coletivo"
+                    ],
+                    "correctOptionIndex": 3
+                  },
+                  {
+                    "format": "choice",
+                    "id": "imperio-tipos-de-substantivo-v1-pratica-06",
+                    "prompt": "Escolha a classificação pedida no trecho.\n\ncadeira, perguntando por um nome geral de objeto.",
+                    "topicId": "imperio-substantivo-e-artigo",
+                    "explanation": "O nome designa um ser ou objeto tomado como entidade.",
+                    "options": [
+                      "Coletivo",
+                      "Próprio",
+                      "Comum concreto",
+                      "Abstrato"
+                    ],
+                    "correctOptionIndex": 2
+                  }
+                ],
+                "reviewQuestionId": "imperio-tipos-de-substantivo-v1-revisao",
+                "review": {
+                  "id": "imperio-tipos-de-substantivo-v1-revisao",
+                  "prompt": "Escolha a classificação pedida no trecho.\n\ntristeza, perguntando pelo nome de um estado emocional.",
+                  "topicId": "imperio-substantivo-e-artigo",
+                  "explanation": "O nome designa qualidade, estado ou ação tomada como substantivo.",
+                  "options": [
+                    "Abstrato",
+                    "Coletivo",
+                    "Próprio",
+                    "Comum concreto"
+                  ],
+                  "correctOptionIndex": 0
+                }
+              },
+              {
+                "id": "imperio-genero-numero-e-grau",
+                "version": 1,
+                "editorialCode": "m02-f03-l02",
+                "title": "Gênero, número e grau",
+                "order": 2,
+                "objectiveAndTheory": "As formas nominais podem variar em gênero e número. Sufixos de grau também podem expressar avaliação afetiva, intensidade ou tamanho.",
+                "example": "o estudante e a estudante. → Gênero marcado pelo determinante. O nome tem a mesma forma e o artigo indicado muda.",
+                "practice": [
+                  {
+                    "format": "choice",
+                    "id": "imperio-genero-numero-e-grau-v1-pratica-01",
+                    "prompt": "Classifique o fenômeno indicado na forma.\n\nmenino e menina.",
+                    "topicId": "imperio-substantivo-e-artigo",
+                    "explanation": "A palavra muda de forma para estabelecer a oposição de gênero.",
+                    "options": [
+                      "Gênero marcado pelo determinante",
+                      "Número",
+                      "Grau",
+                      "Gênero distinto por forma"
+                    ],
+                    "correctOptionIndex": 3
+                  },
+                  {
+                    "format": "choice",
+                    "id": "imperio-genero-numero-e-grau-v1-pratica-02",
+                    "prompt": "Classifique o fenômeno indicado na forma.\n\npão e pães.",
+                    "topicId": "imperio-substantivo-e-artigo",
+                    "explanation": "A alteração expressa singular ou plural.",
+                    "options": [
+                      "Gênero distinto por forma",
+                      "Gênero marcado pelo determinante",
+                      "Número",
+                      "Grau"
+                    ],
+                    "correctOptionIndex": 2
+                  },
+                  {
+                    "format": "choice",
+                    "id": "imperio-genero-numero-e-grau-v1-pratica-03",
+                    "prompt": "Classifique o fenômeno indicado na forma.\n\ncasa e casinha.",
+                    "topicId": "imperio-substantivo-e-artigo",
+                    "explanation": "A alteração expressa aumentativo ou diminutivo.",
+                    "options": [
+                      "Grau",
+                      "Gênero distinto por forma",
+                      "Gênero marcado pelo determinante",
+                      "Número"
+                    ],
+                    "correctOptionIndex": 0
+                  },
+                  {
+                    "format": "choice",
+                    "id": "imperio-genero-numero-e-grau-v1-pratica-04",
+                    "prompt": "Classifique o fenômeno indicado na forma.\n\natriz e ator.",
+                    "topicId": "imperio-substantivo-e-artigo",
+                    "explanation": "A palavra muda de forma para estabelecer a oposição de gênero.",
+                    "options": [
+                      "Número",
+                      "Grau",
+                      "Gênero distinto por forma",
+                      "Gênero marcado pelo determinante"
+                    ],
+                    "correctOptionIndex": 2
+                  },
+                  {
+                    "format": "choice",
+                    "id": "imperio-genero-numero-e-grau-v1-pratica-05",
+                    "prompt": "Classifique o fenômeno indicado na forma.\n\nlivro e livrão.",
+                    "topicId": "imperio-substantivo-e-artigo",
+                    "explanation": "A alteração expressa aumentativo ou diminutivo.",
+                    "options": [
+                      "Gênero marcado pelo determinante",
+                      "Número",
+                      "Grau",
+                      "Gênero distinto por forma"
+                    ],
+                    "correctOptionIndex": 2
+                  },
+                  {
+                    "format": "choice",
+                    "id": "imperio-genero-numero-e-grau-v1-pratica-06",
+                    "prompt": "Classifique o fenômeno indicado na forma.\n\npapel e papéis.",
+                    "topicId": "imperio-substantivo-e-artigo",
+                    "explanation": "A alteração expressa singular ou plural.",
+                    "options": [
+                      "Gênero distinto por forma",
+                      "Gênero marcado pelo determinante",
+                      "Número",
+                      "Grau"
+                    ],
+                    "correctOptionIndex": 2
+                  }
+                ],
+                "reviewQuestionId": "imperio-genero-numero-e-grau-v1-revisao",
+                "review": {
+                  "id": "imperio-genero-numero-e-grau-v1-revisao",
+                  "prompt": "Classifique o fenômeno indicado na forma.\n\no artista e a artista.",
+                  "topicId": "imperio-substantivo-e-artigo",
+                  "explanation": "O nome tem a mesma forma e o artigo indicado muda.",
+                  "options": [
+                    "Grau",
+                    "Gênero distinto por forma",
+                    "Gênero marcado pelo determinante",
+                    "Número"
+                  ],
+                  "correctOptionIndex": 2
+                }
+              },
+              {
+                "id": "imperio-artigos-definidos-e-indefinidos",
+                "version": 1,
+                "editorialCode": "m02-f03-l03",
+                "title": "Artigos definidos e indefinidos",
+                "order": 3,
+                "objectiveAndTheory": "O artigo definido pode identificar um referente conhecido ou generalizar uma espécie. O indefinido apresenta um referente ainda não identificado em muitos contextos.",
+                "example": "Vi uma bicicleta ontem. “A bicicleta” era vermelha. → Definido com referente conhecido. O artigo aponta para um referente identificável na situação.",
+                "practice": [
+                  {
+                    "format": "choice",
+                    "id": "imperio-artigos-definidos-e-indefinidos-v1-pratica-01",
+                    "prompt": "Classifique o efeito do artigo ou de sua ausência.\n\n“Um cachorro” entrou no pátio e parou perto da porta.",
+                    "topicId": "imperio-substantivo-e-artigo",
+                    "explanation": "O artigo introduz um elemento ainda não identificado.",
+                    "options": [
+                      "Indefinido apresentando referente",
+                      "Ausência de artigo",
+                      "Definido com referente conhecido",
+                      "Definido com valor genérico"
+                    ],
+                    "correctOptionIndex": 0
+                  },
+                  {
+                    "format": "choice",
+                    "id": "imperio-artigos-definidos-e-indefinidos-v1-pratica-02",
+                    "prompt": "Classifique o efeito do artigo ou de sua ausência.\n\n“O tigre” pertence à família dos felinos, tomada a espécie em geral.",
+                    "topicId": "imperio-substantivo-e-artigo",
+                    "explanation": "O artigo apresenta a espécie ou classe em geral.",
+                    "options": [
+                      "Definido com valor genérico",
+                      "Indefinido apresentando referente",
+                      "Ausência de artigo",
+                      "Definido com referente conhecido"
+                    ],
+                    "correctOptionIndex": 0
+                  },
+                  {
+                    "format": "choice",
+                    "id": "imperio-artigos-definidos-e-indefinidos-v1-pratica-03",
+                    "prompt": "Classifique o efeito do artigo ou de sua ausência.\n\n“Água” é essencial à vida.",
+                    "topicId": "imperio-substantivo-e-artigo",
+                    "explanation": "A expressão indicada aparece sem artigo.",
+                    "options": [
+                      "Definido com referente conhecido",
+                      "Definido com valor genérico",
+                      "Indefinido apresentando referente",
+                      "Ausência de artigo"
+                    ],
+                    "correctOptionIndex": 3
+                  },
+                  {
+                    "format": "choice",
+                    "id": "imperio-artigos-definidos-e-indefinidos-v1-pratica-04",
+                    "prompt": "Classifique o efeito do artigo ou de sua ausência.\n\nMaria apontou para “a janela” da qual já falávamos.",
+                    "topicId": "imperio-substantivo-e-artigo",
+                    "explanation": "O artigo aponta para um referente identificável na situação.",
+                    "options": [
+                      "Ausência de artigo",
+                      "Definido com referente conhecido",
+                      "Definido com valor genérico",
+                      "Indefinido apresentando referente"
+                    ],
+                    "correctOptionIndex": 1
+                  },
+                  {
+                    "format": "choice",
+                    "id": "imperio-artigos-definidos-e-indefinidos-v1-pratica-05",
+                    "prompt": "Classifique o efeito do artigo ou de sua ausência.\n\n“A baleia” respira pelos pulmões, falando do grupo em geral.",
+                    "topicId": "imperio-substantivo-e-artigo",
+                    "explanation": "O artigo apresenta a espécie ou classe em geral.",
+                    "options": [
+                      "Indefinido apresentando referente",
+                      "Ausência de artigo",
+                      "Definido com referente conhecido",
+                      "Definido com valor genérico"
+                    ],
+                    "correctOptionIndex": 3
+                  },
+                  {
+                    "format": "choice",
+                    "id": "imperio-artigos-definidos-e-indefinidos-v1-pratica-06",
+                    "prompt": "Classifique o efeito do artigo ou de sua ausência.\n\n“Crianças” também participaram da roda, sem determinante anteposto.",
+                    "topicId": "imperio-substantivo-e-artigo",
+                    "explanation": "A expressão indicada aparece sem artigo.",
+                    "options": [
+                      "Definido com valor genérico",
+                      "Indefinido apresentando referente",
+                      "Ausência de artigo",
+                      "Definido com referente conhecido"
+                    ],
+                    "correctOptionIndex": 2
+                  }
+                ],
+                "reviewQuestionId": "imperio-artigos-definidos-e-indefinidos-v1-revisao",
+                "review": {
+                  "id": "imperio-artigos-definidos-e-indefinidos-v1-revisao",
+                  "prompt": "Classifique o efeito do artigo ou de sua ausência.\n\n“Uma colega” deixou este recado, sem identificação anterior.",
+                  "topicId": "imperio-substantivo-e-artigo",
+                  "explanation": "O artigo introduz um elemento ainda não identificado.",
+                  "options": [
+                    "Definido com referente conhecido",
+                    "Definido com valor genérico",
+                    "Indefinido apresentando referente",
+                    "Ausência de artigo"
+                  ],
+                  "correctOptionIndex": 2
+                }
+              }
+            ]
+          },
+          {
+            "id": "fase-imperio-adjetivo-e-numeral",
+            "title": "Adjetivo e numeral",
+            "order": 4,
+            "prerequisitePhaseId": "fase-imperio-substantivo-e-artigo",
+            "lessons": [
+              {
+                "id": "imperio-adjetivo-e-locucao-adjetiva",
+                "version": 1,
+                "editorialCode": "m02-f04-l01",
+                "title": "Adjetivo e locução adjetiva",
+                "order": 1,
+                "objectiveAndTheory": "O adjetivo e a locução adjetiva caracterizam nomes. Uma locução costuma reunir preposição e nome. Compare expressões de aparência semelhante que modificam verbos ou completam adjetivos.",
+                "example": "“silenciosa” em uma rua silenciosa. → Adjetivo. Uma palavra caracteriza o substantivo indicado.",
+                "practice": [
+                  {
+                    "format": "choice",
+                    "id": "imperio-adjetivo-e-locucao-adjetiva-v1-pratica-01",
+                    "prompt": "Classifique o trecho indicado.\n\n“de madeira” em uma mesa de madeira.",
+                    "topicId": "imperio-adjetivo-e-numeral",
+                    "explanation": "O conjunto de palavras caracteriza o substantivo indicado.",
+                    "options": [
+                      "Locução adjetiva",
+                      "Expressão adverbial",
+                      "Complemento de adjetivo",
+                      "Adjetivo"
+                    ],
+                    "correctOptionIndex": 0
+                  },
+                  {
+                    "format": "choice",
+                    "id": "imperio-adjetivo-e-locucao-adjetiva-v1-pratica-02",
+                    "prompt": "Classifique o trecho indicado.\n\n“de manhã” em saiu de manhã.",
+                    "topicId": "imperio-adjetivo-e-numeral",
+                    "explanation": "A expressão indica uma circunstância da ação.",
+                    "options": [
+                      "Adjetivo",
+                      "Locução adjetiva",
+                      "Expressão adverbial",
+                      "Complemento de adjetivo"
+                    ],
+                    "correctOptionIndex": 2
+                  },
+                  {
+                    "format": "choice",
+                    "id": "imperio-adjetivo-e-locucao-adjetiva-v1-pratica-03",
+                    "prompt": "Classifique o trecho indicado.\n\n“ao acordo” em uma equipe favorável ao acordo.",
+                    "topicId": "imperio-adjetivo-e-numeral",
+                    "explanation": "O grupo completa o sentido do adjetivo.",
+                    "options": [
+                      "Complemento de adjetivo",
+                      "Adjetivo",
+                      "Locução adjetiva",
+                      "Expressão adverbial"
+                    ],
+                    "correctOptionIndex": 0
+                  },
+                  {
+                    "format": "choice",
+                    "id": "imperio-adjetivo-e-locucao-adjetiva-v1-pratica-04",
+                    "prompt": "Classifique o trecho indicado.\n\n“solar” em energia solar.",
+                    "topicId": "imperio-adjetivo-e-numeral",
+                    "explanation": "Uma palavra caracteriza o substantivo indicado.",
+                    "options": [
+                      "Expressão adverbial",
+                      "Complemento de adjetivo",
+                      "Adjetivo",
+                      "Locução adjetiva"
+                    ],
+                    "correctOptionIndex": 2
+                  },
+                  {
+                    "format": "choice",
+                    "id": "imperio-adjetivo-e-locucao-adjetiva-v1-pratica-05",
+                    "prompt": "Classifique o trecho indicado.\n\n“com calma” em respondeu com calma.",
+                    "topicId": "imperio-adjetivo-e-numeral",
+                    "explanation": "A expressão indica uma circunstância da ação.",
+                    "options": [
+                      "Locução adjetiva",
+                      "Expressão adverbial",
+                      "Complemento de adjetivo",
+                      "Adjetivo"
+                    ],
+                    "correctOptionIndex": 1
+                  },
+                  {
+                    "format": "choice",
+                    "id": "imperio-adjetivo-e-locucao-adjetiva-v1-pratica-06",
+                    "prompt": "Classifique o trecho indicado.\n\n“de ajuda” em um grupo necessitado de ajuda.",
+                    "topicId": "imperio-adjetivo-e-numeral",
+                    "explanation": "O grupo completa o sentido do adjetivo.",
+                    "options": [
+                      "Adjetivo",
+                      "Locução adjetiva",
+                      "Expressão adverbial",
+                      "Complemento de adjetivo"
+                    ],
+                    "correctOptionIndex": 3
+                  }
+                ],
+                "reviewQuestionId": "imperio-adjetivo-e-locucao-adjetiva-v1-revisao",
+                "review": {
+                  "id": "imperio-adjetivo-e-locucao-adjetiva-v1-revisao",
+                  "prompt": "Classifique o trecho indicado.\n\n“da cidade” em “transporte da cidade”, com valor de transporte urbano.",
+                  "topicId": "imperio-adjetivo-e-numeral",
+                  "explanation": "O conjunto de palavras caracteriza o substantivo indicado.",
+                  "options": [
+                    "Complemento de adjetivo",
+                    "Adjetivo",
+                    "Locução adjetiva",
+                    "Expressão adverbial"
+                  ],
+                  "correctOptionIndex": 2
+                }
+              },
+              {
+                "id": "imperio-flexao-grau-e-posicao",
+                "version": 1,
+                "editorialCode": "m02-f04-l02",
+                "title": "Flexão, grau e posição",
+                "order": 2,
+                "objectiveAndTheory": "O adjetivo pode concordar com o substantivo, comparar, intensificar ou mudar de sentido pela posição. Leia o conjunto antes de classificar.",
+                "example": "As salas ficaram “fechadas”. → Concordância. O adjetivo assume gênero e número do termo que caracteriza.",
+                "practice": [
+                  {
+                    "format": "choice",
+                    "id": "imperio-flexao-grau-e-posicao-v1-pratica-01",
+                    "prompt": "Identifique o fenômeno destacado.\n\nO formulário era “facílimo”.",
+                    "topicId": "imperio-adjetivo-e-numeral",
+                    "explanation": "A qualidade aparece em grau elevado sem comparação entre dois termos.",
+                    "options": [
+                      "Intensificação",
+                      "Mudança por posição",
+                      "Concordância",
+                      "Comparação"
+                    ],
+                    "correctOptionIndex": 0
+                  },
+                  {
+                    "format": "choice",
+                    "id": "imperio-flexao-grau-e-posicao-v1-pratica-02",
+                    "prompt": "Identifique o fenômeno destacado.\n\nCompare “um pobre homem” com “um homem pobre”.",
+                    "topicId": "imperio-adjetivo-e-numeral",
+                    "explanation": "A ordem do adjetivo muda sua interpretação.",
+                    "options": [
+                      "Comparação",
+                      "Intensificação",
+                      "Mudança por posição",
+                      "Concordância"
+                    ],
+                    "correctOptionIndex": 2
+                  },
+                  {
+                    "format": "choice",
+                    "id": "imperio-flexao-grau-e-posicao-v1-pratica-03",
+                    "prompt": "Identifique o fenômeno destacado.\n\nA mala azul está “mais pesada que” a cinza.",
+                    "topicId": "imperio-adjetivo-e-numeral",
+                    "explanation": "Uma qualidade é comparada à de outro termo.",
+                    "options": [
+                      "Concordância",
+                      "Comparação",
+                      "Intensificação",
+                      "Mudança por posição"
+                    ],
+                    "correctOptionIndex": 1
+                  },
+                  {
+                    "format": "choice",
+                    "id": "imperio-flexao-grau-e-posicao-v1-pratica-04",
+                    "prompt": "Identifique o fenômeno destacado.\n\nOs documentos estavam “ilegíveis”.",
+                    "topicId": "imperio-adjetivo-e-numeral",
+                    "explanation": "O adjetivo assume gênero e número do termo que caracteriza.",
+                    "options": [
+                      "Mudança por posição",
+                      "Concordância",
+                      "Comparação",
+                      "Intensificação"
+                    ],
+                    "correctOptionIndex": 1
+                  },
+                  {
+                    "format": "choice",
+                    "id": "imperio-flexao-grau-e-posicao-v1-pratica-05",
+                    "prompt": "Identifique o fenômeno destacado.\n\nCompare “um grande homem” com “um homem grande”.",
+                    "topicId": "imperio-adjetivo-e-numeral",
+                    "explanation": "A ordem do adjetivo muda sua interpretação.",
+                    "options": [
+                      "Intensificação",
+                      "Mudança por posição",
+                      "Concordância",
+                      "Comparação"
+                    ],
+                    "correctOptionIndex": 1
+                  },
+                  {
+                    "format": "choice",
+                    "id": "imperio-flexao-grau-e-posicao-v1-pratica-06",
+                    "prompt": "Identifique o fenômeno destacado.\n\nA ponte nova é “tão longa quanto” a antiga.",
+                    "topicId": "imperio-adjetivo-e-numeral",
+                    "explanation": "Uma qualidade é comparada à de outro termo.",
+                    "options": [
+                      "Comparação",
+                      "Intensificação",
+                      "Mudança por posição",
+                      "Concordância"
+                    ],
+                    "correctOptionIndex": 0
+                  }
+                ],
+                "reviewQuestionId": "imperio-flexao-grau-e-posicao-v1-revisao",
+                "review": {
+                  "id": "imperio-flexao-grau-e-posicao-v1-revisao",
+                  "prompt": "Identifique o fenômeno destacado.\n\nA paisagem era “muito bonita”.",
+                  "topicId": "imperio-adjetivo-e-numeral",
+                  "explanation": "A qualidade aparece em grau elevado sem comparação entre dois termos.",
+                  "options": [
+                    "Concordância",
+                    "Comparação",
+                    "Intensificação",
+                    "Mudança por posição"
+                  ],
+                  "correctOptionIndex": 2
+                }
+              },
+              {
+                "id": "imperio-tipos-e-usos-dos-numerais",
+                "version": 1,
+                "editorialCode": "m02-f04-l03",
+                "title": "Tipos e usos dos numerais",
+                "order": 3,
+                "objectiveAndTheory": "Os numerais podem informar quantidade, ordem, multiplicação ou divisão. Observe o papel do numeral dentro da expressão.",
+                "example": "“terceira” etapa. → Ordinal. Indica posição numa ordem.",
+                "practice": [
+                  {
+                    "format": "choice",
+                    "id": "imperio-tipos-e-usos-dos-numerais-v1-pratica-01",
+                    "prompt": "Classifique o numeral destacado.\n\n“seis” estudantes.",
+                    "topicId": "imperio-adjetivo-e-numeral",
+                    "explanation": "Indica quantidade.",
+                    "options": [
+                      "Fracionário",
+                      "Cardinal",
+                      "Ordinal",
+                      "Multiplicativo"
+                    ],
+                    "correctOptionIndex": 1
+                  },
+                  {
+                    "format": "choice",
+                    "id": "imperio-tipos-e-usos-dos-numerais-v1-pratica-02",
+                    "prompt": "Classifique o numeral destacado.\n\n“um terço” do total.",
+                    "topicId": "imperio-adjetivo-e-numeral",
+                    "explanation": "Indica parte de uma unidade.",
+                    "options": [
+                      "Multiplicativo",
+                      "Fracionário",
+                      "Cardinal",
+                      "Ordinal"
+                    ],
+                    "correctOptionIndex": 1
+                  },
+                  {
+                    "format": "choice",
+                    "id": "imperio-tipos-e-usos-dos-numerais-v1-pratica-03",
+                    "prompt": "Classifique o numeral destacado.\n\no “dobro” da quantidade.",
+                    "topicId": "imperio-adjetivo-e-numeral",
+                    "explanation": "Indica multiplicação de uma quantidade.",
+                    "options": [
+                      "Ordinal",
+                      "Multiplicativo",
+                      "Fracionário",
+                      "Cardinal"
+                    ],
+                    "correctOptionIndex": 1
+                  },
+                  {
+                    "format": "choice",
+                    "id": "imperio-tipos-e-usos-dos-numerais-v1-pratica-04",
+                    "prompt": "Classifique o numeral destacado.\n\n“décimo” lugar.",
+                    "topicId": "imperio-adjetivo-e-numeral",
+                    "explanation": "Indica posição numa ordem.",
+                    "options": [
+                      "Cardinal",
+                      "Ordinal",
+                      "Multiplicativo",
+                      "Fracionário"
+                    ],
+                    "correctOptionIndex": 1
+                  },
+                  {
+                    "format": "choice",
+                    "id": "imperio-tipos-e-usos-dos-numerais-v1-pratica-05",
+                    "prompt": "Classifique o numeral destacado.\n\n“três quartos” da página.",
+                    "topicId": "imperio-adjetivo-e-numeral",
+                    "explanation": "Indica parte de uma unidade.",
+                    "options": [
+                      "Fracionário",
+                      "Cardinal",
+                      "Ordinal",
+                      "Multiplicativo"
+                    ],
+                    "correctOptionIndex": 0
+                  },
+                  {
+                    "format": "choice",
+                    "id": "imperio-tipos-e-usos-dos-numerais-v1-pratica-06",
+                    "prompt": "Classifique o numeral destacado.\n\n“doze” quilômetros.",
+                    "topicId": "imperio-adjetivo-e-numeral",
+                    "explanation": "Indica quantidade.",
+                    "options": [
+                      "Multiplicativo",
+                      "Fracionário",
+                      "Cardinal",
+                      "Ordinal"
+                    ],
+                    "correctOptionIndex": 2
+                  }
+                ],
+                "reviewQuestionId": "imperio-tipos-e-usos-dos-numerais-v1-revisao",
+                "review": {
+                  "id": "imperio-tipos-e-usos-dos-numerais-v1-revisao",
+                  "prompt": "Classifique o numeral destacado.\n\no “triplo” do valor.",
+                  "topicId": "imperio-adjetivo-e-numeral",
+                  "explanation": "Indica multiplicação de uma quantidade.",
+                  "options": [
+                    "Ordinal",
+                    "Multiplicativo",
+                    "Fracionário",
+                    "Cardinal"
+                  ],
+                  "correctOptionIndex": 1
+                }
+              }
+            ]
+          },
+          {
+            "id": "fase-imperio-pronomes-pessoais",
+            "title": "Pronomes pessoais",
+            "order": 5,
+            "prerequisitePhaseId": "fase-imperio-adjetivo-e-numeral",
+            "lessons": [
+              {
+                "id": "imperio-pronomes-retos-e-obliquos",
+                "version": 1,
+                "editorialCode": "m02-f05-l01",
+                "title": "Pronomes retos e oblíquos",
+                "order": 1,
+                "objectiveAndTheory": "Os pronomes retos exercem com frequência a função de sujeito. Os oblíquos podem exercer funções de complemento. A posição e a preposição ajudam a reconhecer seu papel.",
+                "example": "“Nós” chegamos cedo. → Reto como sujeito. O pronome identifica o sujeito do verbo.",
+                "practice": [
+                  {
+                    "format": "choice",
+                    "id": "imperio-pronomes-retos-e-obliquos-v1-pratica-01",
+                    "prompt": "Identifique o papel do pronome destacado.\n\nA monitora “o” chamou.",
+                    "topicId": "imperio-pronomes-pessoais",
+                    "explanation": "O pronome completa o verbo sem preposição.",
+                    "options": [
+                      "Oblíquo átono como objeto indireto",
+                      "Oblíquo tônico após preposição",
+                      "Reto como sujeito",
+                      "Oblíquo como objeto direto"
+                    ],
+                    "correctOptionIndex": 3
+                  },
+                  {
+                    "format": "choice",
+                    "id": "imperio-pronomes-retos-e-obliquos-v1-pratica-02",
+                    "prompt": "Identifique o papel do pronome destacado.\n\nEla falou de “mim”.",
+                    "topicId": "imperio-pronomes-pessoais",
+                    "explanation": "O pronome segue a preposição e integra o grupo preposicionado.",
+                    "options": [
+                      "Oblíquo como objeto direto",
+                      "Oblíquo átono como objeto indireto",
+                      "Oblíquo tônico após preposição",
+                      "Reto como sujeito"
+                    ],
+                    "correctOptionIndex": 2
+                  },
+                  {
+                    "format": "choice",
+                    "id": "imperio-pronomes-retos-e-obliquos-v1-pratica-03",
+                    "prompt": "Identifique o papel do pronome destacado.\n\nEntreguei-“lhe” o bilhete.",
+                    "topicId": "imperio-pronomes-pessoais",
+                    "explanation": "O pronome representa o destinatário ou complemento indireto.",
+                    "options": [
+                      "Reto como sujeito",
+                      "Oblíquo como objeto direto",
+                      "Oblíquo átono como objeto indireto",
+                      "Oblíquo tônico após preposição"
+                    ],
+                    "correctOptionIndex": 2
+                  },
+                  {
+                    "format": "choice",
+                    "id": "imperio-pronomes-retos-e-obliquos-v1-pratica-04",
+                    "prompt": "Identifique o papel do pronome destacado.\n\n“Eu” preparei as fichas.",
+                    "topicId": "imperio-pronomes-pessoais",
+                    "explanation": "O pronome identifica o sujeito do verbo.",
+                    "options": [
+                      "Oblíquo tônico após preposição",
+                      "Reto como sujeito",
+                      "Oblíquo como objeto direto",
+                      "Oblíquo átono como objeto indireto"
+                    ],
+                    "correctOptionIndex": 1
+                  },
+                  {
+                    "format": "choice",
+                    "id": "imperio-pronomes-retos-e-obliquos-v1-pratica-05",
+                    "prompt": "Identifique o papel do pronome destacado.\n\nA pasta ficou com “ela”.",
+                    "topicId": "imperio-pronomes-pessoais",
+                    "explanation": "O pronome segue a preposição e integra o grupo preposicionado.",
+                    "options": [
+                      "Oblíquo átono como objeto indireto",
+                      "Oblíquo tônico após preposição",
+                      "Reto como sujeito",
+                      "Oblíquo como objeto direto"
+                    ],
+                    "correctOptionIndex": 1
+                  },
+                  {
+                    "format": "choice",
+                    "id": "imperio-pronomes-retos-e-obliquos-v1-pratica-06",
+                    "prompt": "Identifique o papel do pronome destacado.\n\nO supervisor “a” encontrou no corredor.",
+                    "topicId": "imperio-pronomes-pessoais",
+                    "explanation": "O pronome completa o verbo sem preposição.",
+                    "options": [
+                      "Oblíquo como objeto direto",
+                      "Oblíquo átono como objeto indireto",
+                      "Oblíquo tônico após preposição",
+                      "Reto como sujeito"
+                    ],
+                    "correctOptionIndex": 0
+                  }
+                ],
+                "reviewQuestionId": "imperio-pronomes-retos-e-obliquos-v1-revisao",
+                "review": {
+                  "id": "imperio-pronomes-retos-e-obliquos-v1-revisao",
+                  "prompt": "Identifique o papel do pronome destacado.\n\nMostrei-“lhe” o caminho.",
+                  "topicId": "imperio-pronomes-pessoais",
+                  "explanation": "O pronome representa o destinatário ou complemento indireto.",
+                  "options": [
+                    "Reto como sujeito",
+                    "Oblíquo como objeto direto",
+                    "Oblíquo átono como objeto indireto",
+                    "Oblíquo tônico após preposição"
+                  ],
+                  "correctOptionIndex": 2
+                }
+              },
+              {
+                "id": "imperio-formas-tonicas-e-atonas",
+                "version": 1,
+                "editorialCode": "m02-f05-l02",
+                "title": "Formas tônicas e átonas",
+                "order": 2,
+                "objectiveAndTheory": "Um pronome oblíquo tônico tem força própria e costuma acompanhar preposição. O átono se liga ao verbo. Diferencie ambos das formas usadas como sujeito.",
+                "example": "Entre “mim” e você há um acordo. → Oblíquo tônico. A forma tem tonicidade própria no grupo preposicionado.",
+                "practice": [
+                  {
+                    "format": "choice",
+                    "id": "imperio-formas-tonicas-e-atonas-v1-pratica-01",
+                    "prompt": "Classifique o pronome pessoal indicado.\n\nA editora “me” respondeu.",
+                    "topicId": "imperio-pronomes-pessoais",
+                    "explanation": "O pronome sem tonicidade está ligado a um verbo que vem depois.",
+                    "options": [
+                      "Reto como sujeito",
+                      "Oblíquo tônico",
+                      "Oblíquo átono antes do verbo",
+                      "Oblíquo átono depois do verbo"
+                    ],
+                    "correctOptionIndex": 2
+                  },
+                  {
+                    "format": "choice",
+                    "id": "imperio-formas-tonicas-e-atonas-v1-pratica-02",
+                    "prompt": "Classifique o pronome pessoal indicado.\n\nAcho que “eu” consigo resolver o problema.",
+                    "topicId": "imperio-pronomes-pessoais",
+                    "explanation": "O pronome exerce a função de sujeito neste contexto.",
+                    "options": [
+                      "Oblíquo átono depois do verbo",
+                      "Reto como sujeito",
+                      "Oblíquo tônico",
+                      "Oblíquo átono antes do verbo"
+                    ],
+                    "correctOptionIndex": 1
+                  },
+                  {
+                    "format": "choice",
+                    "id": "imperio-formas-tonicas-e-atonas-v1-pratica-03",
+                    "prompt": "Classifique o pronome pessoal indicado.\n\nChamaram-“nos” cedo.",
+                    "topicId": "imperio-pronomes-pessoais",
+                    "explanation": "O pronome sem tonicidade aparece ligado à forma verbal anterior.",
+                    "options": [
+                      "Oblíquo átono antes do verbo",
+                      "Oblíquo átono depois do verbo",
+                      "Reto como sujeito",
+                      "Oblíquo tônico"
+                    ],
+                    "correctOptionIndex": 1
+                  },
+                  {
+                    "format": "choice",
+                    "id": "imperio-formas-tonicas-e-atonas-v1-pratica-04",
+                    "prompt": "Classifique o pronome pessoal indicado.\n\nTodos falaram de “ti”.",
+                    "topicId": "imperio-pronomes-pessoais",
+                    "explanation": "A forma tem tonicidade própria no grupo preposicionado.",
+                    "options": [
+                      "Oblíquo tônico",
+                      "Oblíquo átono antes do verbo",
+                      "Oblíquo átono depois do verbo",
+                      "Reto como sujeito"
+                    ],
+                    "correctOptionIndex": 0
+                  },
+                  {
+                    "format": "choice",
+                    "id": "imperio-formas-tonicas-e-atonas-v1-pratica-05",
+                    "prompt": "Classifique o pronome pessoal indicado.\n\n“Elas” chegaram cedo.",
+                    "topicId": "imperio-pronomes-pessoais",
+                    "explanation": "O pronome exerce a função de sujeito neste contexto.",
+                    "options": [
+                      "Reto como sujeito",
+                      "Oblíquo tônico",
+                      "Oblíquo átono antes do verbo",
+                      "Oblíquo átono depois do verbo"
+                    ],
+                    "correctOptionIndex": 0
+                  },
+                  {
+                    "format": "choice",
+                    "id": "imperio-formas-tonicas-e-atonas-v1-pratica-06",
+                    "prompt": "Classifique o pronome pessoal indicado.\n\nAvise-“me” quando chegar.",
+                    "topicId": "imperio-pronomes-pessoais",
+                    "explanation": "O pronome sem tonicidade aparece ligado à forma verbal anterior.",
+                    "options": [
+                      "Oblíquo átono depois do verbo",
+                      "Reto como sujeito",
+                      "Oblíquo tônico",
+                      "Oblíquo átono antes do verbo"
+                    ],
+                    "correctOptionIndex": 0
+                  }
+                ],
+                "reviewQuestionId": "imperio-formas-tonicas-e-atonas-v1-revisao",
+                "review": {
+                  "id": "imperio-formas-tonicas-e-atonas-v1-revisao",
+                  "prompt": "Classifique o pronome pessoal indicado.\n\nEla “se” levantou.",
+                  "topicId": "imperio-pronomes-pessoais",
+                  "explanation": "O pronome sem tonicidade está ligado a um verbo que vem depois.",
+                  "options": [
+                    "Oblíquo átono antes do verbo",
+                    "Oblíquo átono depois do verbo",
+                    "Reto como sujeito",
+                    "Oblíquo tônico"
+                  ],
+                  "correctOptionIndex": 0
+                }
+              },
+              {
+                "id": "imperio-pronomes-de-tratamento",
+                "version": 1,
+                "editorialCode": "m02-f05-l03",
+                "title": "Pronomes de tratamento",
+                "order": 3,
+                "objectiveAndTheory": "As formas de tratamento se ajustam ao interlocutor e ao gênero. Na norma-padrão, pronomes de tratamento combinam com verbo e concordância de pessoa na terceira pessoa.",
+                "example": "“Você pode trazer o jogo?” para um amigo. → Tratamento cotidiano. A forma é compatível com a relação informal descrita.",
+                "practice": [
+                  {
+                    "format": "choice",
+                    "id": "imperio-pronomes-de-tratamento-v1-pratica-01",
+                    "prompt": "Identifique a decisão adequada ao contexto indicado.\n\n“Vossa Senhoria recebeu a mensagem?” e a forma “recebeu”.",
+                    "topicId": "imperio-pronomes-pessoais",
+                    "explanation": "A flexão verbal acompanha a pessoa gramatical do tratamento.",
+                    "options": [
+                      "Tratamento cotidiano",
+                      "Tratamento respeitoso",
+                      "Tratamento previsto pelo gênero",
+                      "Concordância na terceira pessoa"
+                    ],
+                    "correctOptionIndex": 3
+                  },
+                  {
+                    "format": "choice",
+                    "id": "imperio-pronomes-de-tratamento-v1-pratica-02",
+                    "prompt": "Identifique a decisão adequada ao contexto indicado.\n\nAntes de redigir um ofício, consultar o tratamento exigido pelo órgão.",
+                    "topicId": "imperio-pronomes-pessoais",
+                    "explanation": "A escolha depende da convenção oficial aplicável ao destinatário.",
+                    "options": [
+                      "Concordância na terceira pessoa",
+                      "Tratamento cotidiano",
+                      "Tratamento respeitoso",
+                      "Tratamento previsto pelo gênero"
+                    ],
+                    "correctOptionIndex": 3
+                  },
+                  {
+                    "format": "choice",
+                    "id": "imperio-pronomes-de-tratamento-v1-pratica-03",
+                    "prompt": "Identifique a decisão adequada ao contexto indicado.\n\n“A senhora precisa de ajuda?” para uma cliente, em registro respeitoso.",
+                    "topicId": "imperio-pronomes-pessoais",
+                    "explanation": "A forma assinala respeito ou distância entre interlocutores.",
+                    "options": [
+                      "Tratamento previsto pelo gênero",
+                      "Concordância na terceira pessoa",
+                      "Tratamento cotidiano",
+                      "Tratamento respeitoso"
+                    ],
+                    "correctOptionIndex": 3
+                  },
+                  {
+                    "format": "choice",
+                    "id": "imperio-pronomes-de-tratamento-v1-pratica-04",
+                    "prompt": "Identifique a decisão adequada ao contexto indicado.\n\n“Você já saiu de casa?” para alguém íntimo.",
+                    "topicId": "imperio-pronomes-pessoais",
+                    "explanation": "A forma é compatível com a relação informal descrita.",
+                    "options": [
+                      "Tratamento respeitoso",
+                      "Tratamento previsto pelo gênero",
+                      "Concordância na terceira pessoa",
+                      "Tratamento cotidiano"
+                    ],
+                    "correctOptionIndex": 3
+                  },
+                  {
+                    "format": "choice",
+                    "id": "imperio-pronomes-de-tratamento-v1-pratica-05",
+                    "prompt": "Identifique a decisão adequada ao contexto indicado.\n\nSelecionar a fórmula de endereçamento conforme o protocolo local.",
+                    "topicId": "imperio-pronomes-pessoais",
+                    "explanation": "A escolha depende da convenção oficial aplicável ao destinatário.",
+                    "options": [
+                      "Tratamento cotidiano",
+                      "Tratamento respeitoso",
+                      "Tratamento previsto pelo gênero",
+                      "Concordância na terceira pessoa"
+                    ],
+                    "correctOptionIndex": 2
+                  },
+                  {
+                    "format": "choice",
+                    "id": "imperio-pronomes-de-tratamento-v1-pratica-06",
+                    "prompt": "Identifique a decisão adequada ao contexto indicado.\n\n“O senhor aceita um café?” para um convidado, em registro respeitoso.",
+                    "topicId": "imperio-pronomes-pessoais",
+                    "explanation": "A forma assinala respeito ou distância entre interlocutores.",
+                    "options": [
+                      "Concordância na terceira pessoa",
+                      "Tratamento cotidiano",
+                      "Tratamento respeitoso",
+                      "Tratamento previsto pelo gênero"
+                    ],
+                    "correctOptionIndex": 2
+                  }
+                ],
+                "reviewQuestionId": "imperio-pronomes-de-tratamento-v1-revisao",
+                "review": {
+                  "id": "imperio-pronomes-de-tratamento-v1-revisao",
+                  "prompt": "Identifique a decisão adequada ao contexto indicado.\n\n“Vossa Excelência apresentará os dados” e a forma “apresentará”.",
+                  "topicId": "imperio-pronomes-pessoais",
+                  "explanation": "A flexão verbal acompanha a pessoa gramatical do tratamento.",
+                  "options": [
+                    "Tratamento previsto pelo gênero",
+                    "Concordância na terceira pessoa",
+                    "Tratamento cotidiano",
+                    "Tratamento respeitoso"
+                  ],
+                  "correctOptionIndex": 1
+                }
+              }
+            ]
+          },
+          {
+            "id": "fase-imperio-outros-pronomes",
+            "title": "Outros pronomes",
+            "order": 6,
+            "prerequisitePhaseId": "fase-imperio-pronomes-pessoais",
+            "lessons": [
+              {
+                "id": "imperio-possessivos-e-demonstrativos",
+                "version": 1,
+                "editorialCode": "m02-f06-l01",
+                "title": "Possessivos e demonstrativos",
+                "order": 1,
+                "objectiveAndTheory": "Os possessivos indicam vínculo ou posse. Demonstrativos podem situar algo no espaço, no tempo ou no próprio texto.",
+                "example": "“Minha” prima chegou ontem. → Possessivo. A forma indica domínio, relação ou vínculo.",
+                "practice": [
+                  {
+                    "format": "choice",
+                    "id": "imperio-possessivos-e-demonstrativos-v1-pratica-01",
+                    "prompt": "Identifique a função do pronome destacado.\n\nPasse-me “esse” caderno que está ao seu lado.",
+                    "topicId": "imperio-outros-pronomes",
+                    "explanation": "O pronome situa o referente em relação à situação espacial.",
+                    "options": [
+                      "Demonstrativo textual",
+                      "Possessivo",
+                      "Demonstrativo espacial",
+                      "Demonstrativo temporal"
+                    ],
+                    "correctOptionIndex": 2
+                  },
+                  {
+                    "format": "choice",
+                    "id": "imperio-possessivos-e-demonstrativos-v1-pratica-02",
+                    "prompt": "Identifique a função do pronome destacado.\n\n“Neste” ano, a feira será em maio, falando do ano em curso.",
+                    "topicId": "imperio-outros-pronomes",
+                    "explanation": "O pronome situa o período em relação ao momento da fala.",
+                    "options": [
+                      "Demonstrativo temporal",
+                      "Demonstrativo textual",
+                      "Possessivo",
+                      "Demonstrativo espacial"
+                    ],
+                    "correctOptionIndex": 0
+                  },
+                  {
+                    "format": "choice",
+                    "id": "imperio-possessivos-e-demonstrativos-v1-pratica-03",
+                    "prompt": "Identifique a função do pronome destacado.\n\nÉ “isto” que peço: silêncio.",
+                    "topicId": "imperio-outros-pronomes",
+                    "explanation": "O pronome aponta para informação já dita ou a ser apresentada.",
+                    "options": [
+                      "Demonstrativo espacial",
+                      "Demonstrativo temporal",
+                      "Demonstrativo textual",
+                      "Possessivo"
+                    ],
+                    "correctOptionIndex": 2
+                  },
+                  {
+                    "format": "choice",
+                    "id": "imperio-possessivos-e-demonstrativos-v1-pratica-04",
+                    "prompt": "Identifique a função do pronome destacado.\n\nO técnico revisou “nosso” relatório.",
+                    "topicId": "imperio-outros-pronomes",
+                    "explanation": "A forma indica domínio, relação ou vínculo.",
+                    "options": [
+                      "Possessivo",
+                      "Demonstrativo espacial",
+                      "Demonstrativo temporal",
+                      "Demonstrativo textual"
+                    ],
+                    "correctOptionIndex": 0
+                  },
+                  {
+                    "format": "choice",
+                    "id": "imperio-possessivos-e-demonstrativos-v1-pratica-05",
+                    "prompt": "Identifique a função do pronome destacado.\n\nO prazo acabou ontem. “Isso” mudou o planejamento.",
+                    "topicId": "imperio-outros-pronomes",
+                    "explanation": "O pronome aponta para informação já dita ou a ser apresentada.",
+                    "options": [
+                      "Demonstrativo textual",
+                      "Possessivo",
+                      "Demonstrativo espacial",
+                      "Demonstrativo temporal"
+                    ],
+                    "correctOptionIndex": 0
+                  },
+                  {
+                    "format": "choice",
+                    "id": "imperio-possessivos-e-demonstrativos-v1-pratica-06",
+                    "prompt": "Identifique a função do pronome destacado.\n\nVeja “aquela” árvore longe de nós.",
+                    "topicId": "imperio-outros-pronomes",
+                    "explanation": "O pronome situa o referente em relação à situação espacial.",
+                    "options": [
+                      "Demonstrativo temporal",
+                      "Demonstrativo textual",
+                      "Possessivo",
+                      "Demonstrativo espacial"
+                    ],
+                    "correctOptionIndex": 3
+                  }
+                ],
+                "reviewQuestionId": "imperio-possessivos-e-demonstrativos-v1-revisao",
+                "review": {
+                  "id": "imperio-possessivos-e-demonstrativos-v1-revisao",
+                  "prompt": "Identifique a função do pronome destacado.\n\n“Naquele” tempo, a rua ainda era de terra, em referência à época distante.",
+                  "topicId": "imperio-outros-pronomes",
+                  "explanation": "O pronome situa o período em relação ao momento da fala.",
+                  "options": [
+                    "Demonstrativo espacial",
+                    "Demonstrativo temporal",
+                    "Demonstrativo textual",
+                    "Possessivo"
+                  ],
+                  "correctOptionIndex": 1
+                }
+              },
+              {
+                "id": "imperio-indefinidos-e-interrogativos",
+                "version": 1,
+                "editorialCode": "m02-f06-l02",
+                "title": "Indefinidos e interrogativos",
+                "order": 2,
+                "objectiveAndTheory": "Pronomes indefinidos indicam referentes ou quantidades sem identificação exata. Interrogativos pedem informação em perguntas diretas ou indiretas.",
+                "example": "“Alguém” deixou a porta aberta. → Indefinido de pessoa. A forma indica uma pessoa sem identificá-la.",
+                "practice": [
+                  {
+                    "format": "choice",
+                    "id": "imperio-indefinidos-e-interrogativos-v1-pratica-01",
+                    "prompt": "Classifique a forma destacada no contexto.\n\n“Qual” é seu livro preferido?",
+                    "topicId": "imperio-outros-pronomes",
+                    "explanation": "A forma formula a pergunta expressa.",
+                    "options": [
+                      "Indefinido de pessoa",
+                      "Indefinido de quantidade",
+                      "Interrogativo direto",
+                      "Interrogativo indireto"
+                    ],
+                    "correctOptionIndex": 2
+                  },
+                  {
+                    "format": "choice",
+                    "id": "imperio-indefinidos-e-interrogativos-v1-pratica-02",
+                    "prompt": "Classifique a forma destacada no contexto.\n\n“Muitos” alunos já responderam.",
+                    "topicId": "imperio-outros-pronomes",
+                    "explanation": "A forma indica quantidade não especificada.",
+                    "options": [
+                      "Interrogativo indireto",
+                      "Indefinido de pessoa",
+                      "Indefinido de quantidade",
+                      "Interrogativo direto"
+                    ],
+                    "correctOptionIndex": 2
+                  },
+                  {
+                    "format": "choice",
+                    "id": "imperio-indefinidos-e-interrogativos-v1-pratica-03",
+                    "prompt": "Classifique a forma destacada no contexto.\n\nQuero saber “quem” abriu a mesa de inscrições.",
+                    "topicId": "imperio-outros-pronomes",
+                    "explanation": "A pergunta aparece dentro de outra oração.",
+                    "options": [
+                      "Interrogativo direto",
+                      "Interrogativo indireto",
+                      "Indefinido de pessoa",
+                      "Indefinido de quantidade"
+                    ],
+                    "correctOptionIndex": 1
+                  },
+                  {
+                    "format": "choice",
+                    "id": "imperio-indefinidos-e-interrogativos-v1-pratica-04",
+                    "prompt": "Classifique a forma destacada no contexto.\n\n“Ninguém” respondeu ao chamado.",
+                    "topicId": "imperio-outros-pronomes",
+                    "explanation": "A forma indica uma pessoa sem identificá-la.",
+                    "options": [
+                      "Indefinido de quantidade",
+                      "Interrogativo direto",
+                      "Interrogativo indireto",
+                      "Indefinido de pessoa"
+                    ],
+                    "correctOptionIndex": 3
+                  },
+                  {
+                    "format": "choice",
+                    "id": "imperio-indefinidos-e-interrogativos-v1-pratica-05",
+                    "prompt": "Classifique a forma destacada no contexto.\n\nDescubra “qual” opção ainda está disponível.",
+                    "topicId": "imperio-outros-pronomes",
+                    "explanation": "A pergunta aparece dentro de outra oração.",
+                    "options": [
+                      "Indefinido de pessoa",
+                      "Indefinido de quantidade",
+                      "Interrogativo direto",
+                      "Interrogativo indireto"
+                    ],
+                    "correctOptionIndex": 3
+                  },
+                  {
+                    "format": "choice",
+                    "id": "imperio-indefinidos-e-interrogativos-v1-pratica-06",
+                    "prompt": "Classifique a forma destacada no contexto.\n\n“Poucas” sugestões foram registradas.",
+                    "topicId": "imperio-outros-pronomes",
+                    "explanation": "A forma indica quantidade não especificada.",
+                    "options": [
+                      "Interrogativo indireto",
+                      "Indefinido de pessoa",
+                      "Indefinido de quantidade",
+                      "Interrogativo direto"
+                    ],
+                    "correctOptionIndex": 2
+                  }
+                ],
+                "reviewQuestionId": "imperio-indefinidos-e-interrogativos-v1-revisao",
+                "review": {
+                  "id": "imperio-indefinidos-e-interrogativos-v1-revisao",
+                  "prompt": "Classifique a forma destacada no contexto.\n\n“Quantas” páginas faltam?",
+                  "topicId": "imperio-outros-pronomes",
+                  "explanation": "A forma formula a pergunta expressa.",
+                  "options": [
+                    "Interrogativo direto",
+                    "Interrogativo indireto",
+                    "Indefinido de pessoa",
+                    "Indefinido de quantidade"
+                  ],
+                  "correctOptionIndex": 0
+                }
+              },
+              {
+                "id": "imperio-relativos-e-retomada",
+                "version": 1,
+                "editorialCode": "m02-f06-l03",
+                "title": "Relativos e retomada",
+                "order": 3,
+                "objectiveAndTheory": "Um relativo retoma um antecedente e introduz oração que o caracteriza. Compare com conectivos sem antecedente e outras retomadas pronominais.",
+                "example": "Este é o livro “que” emprestei. → Relativo com antecedente. O pronome retoma o termo anterior e introduz uma oração adjetiva.",
+                "practice": [
+                  {
+                    "format": "choice",
+                    "id": "imperio-relativos-e-retomada-v1-pratica-01",
+                    "prompt": "Classifique o recurso indicado.\n\nO autor “cujo” livro li virá à feira.",
+                    "topicId": "imperio-outros-pronomes",
+                    "explanation": "O pronome relaciona o antecedente ao nome possuído.",
+                    "options": [
+                      "Relativo de posse",
+                      "Conjunção integrante",
+                      "Retomada demonstrativa",
+                      "Relativo com antecedente"
+                    ],
+                    "correctOptionIndex": 0
+                  },
+                  {
+                    "format": "choice",
+                    "id": "imperio-relativos-e-retomada-v1-pratica-02",
+                    "prompt": "Classifique o recurso indicado.\n\nA sala ficou vazia. “Isso” surpreendeu a equipe.",
+                    "topicId": "imperio-outros-pronomes",
+                    "explanation": "O pronome aponta para um termo ou trecho anterior sem introduzir oração adjetiva.",
+                    "options": [
+                      "Relativo com antecedente",
+                      "Relativo de posse",
+                      "Conjunção integrante",
+                      "Retomada demonstrativa"
+                    ],
+                    "correctOptionIndex": 3
+                  },
+                  {
+                    "format": "choice",
+                    "id": "imperio-relativos-e-retomada-v1-pratica-03",
+                    "prompt": "Classifique o recurso indicado.\n\nEla afirmou “que” entregaria cedo.",
+                    "topicId": "imperio-outros-pronomes",
+                    "explanation": "A palavra introduz oração substantiva sem retomar um nome anterior.",
+                    "options": [
+                      "Retomada demonstrativa",
+                      "Relativo com antecedente",
+                      "Relativo de posse",
+                      "Conjunção integrante"
+                    ],
+                    "correctOptionIndex": 3
+                  },
+                  {
+                    "format": "choice",
+                    "id": "imperio-relativos-e-retomada-v1-pratica-04",
+                    "prompt": "Classifique o recurso indicado.\n\nA escola “onde” estudo tem biblioteca.",
+                    "topicId": "imperio-outros-pronomes",
+                    "explanation": "O pronome retoma o termo anterior e introduz uma oração adjetiva.",
+                    "options": [
+                      "Conjunção integrante",
+                      "Retomada demonstrativa",
+                      "Relativo com antecedente",
+                      "Relativo de posse"
+                    ],
+                    "correctOptionIndex": 2
+                  },
+                  {
+                    "format": "choice",
+                    "id": "imperio-relativos-e-retomada-v1-pratica-05",
+                    "prompt": "Classifique o recurso indicado.\n\nO prazo mudou. “Essa” mudança foi anunciada hoje.",
+                    "topicId": "imperio-outros-pronomes",
+                    "explanation": "O pronome aponta para um termo ou trecho anterior sem introduzir oração adjetiva.",
+                    "options": [
+                      "Relativo de posse",
+                      "Conjunção integrante",
+                      "Retomada demonstrativa",
+                      "Relativo com antecedente"
+                    ],
+                    "correctOptionIndex": 2
+                  },
+                  {
+                    "format": "choice",
+                    "id": "imperio-relativos-e-retomada-v1-pratica-06",
+                    "prompt": "Classifique o recurso indicado.\n\nA pesquisadora “cuja” equipe venceu recebeu o prêmio.",
+                    "topicId": "imperio-outros-pronomes",
+                    "explanation": "O pronome relaciona o antecedente ao nome possuído.",
+                    "options": [
+                      "Relativo com antecedente",
+                      "Relativo de posse",
+                      "Conjunção integrante",
+                      "Retomada demonstrativa"
+                    ],
+                    "correctOptionIndex": 1
+                  }
+                ],
+                "reviewQuestionId": "imperio-relativos-e-retomada-v1-revisao",
+                "review": {
+                  "id": "imperio-relativos-e-retomada-v1-revisao",
+                  "prompt": "Classifique o recurso indicado.\n\nEspero “que” a reunião termine cedo.",
+                  "topicId": "imperio-outros-pronomes",
+                  "explanation": "A palavra introduz oração substantiva sem retomar um nome anterior.",
+                  "options": [
+                    "Retomada demonstrativa",
+                    "Relativo com antecedente",
+                    "Relativo de posse",
+                    "Conjunção integrante"
+                  ],
+                  "correctOptionIndex": 3
+                }
+              }
+            ]
+          },
+          {
+            "id": "fase-imperio-verbos-i",
+            "title": "Verbos I",
+            "order": 7,
+            "prerequisitePhaseId": "fase-imperio-outros-pronomes",
+            "lessons": [
+              {
+                "id": "imperio-pessoa-numero-e-conjugacao",
+                "version": 1,
+                "editorialCode": "m02-f07-l01",
+                "title": "Pessoa, número e conjugação",
+                "order": 1,
+                "objectiveAndTheory": "A conjugação relaciona formas verbais. A pessoa aponta para quem fala, a quem se fala ou de quem se fala. O número distingue singular e plural.",
+                "example": "“Estudamos” na fala de nós. → Primeira pessoa do plural. O sujeito é nós.",
+                "practice": [
+                  {
+                    "format": "choice",
+                    "id": "imperio-pessoa-numero-e-conjugacao-v1-pratica-01",
+                    "prompt": "Identifique a categoria indicada pela pergunta.\n\n“Escrevo”, com sujeito eu.",
+                    "topicId": "imperio-verbos-i",
+                    "explanation": "O sujeito é eu.",
+                    "options": [
+                      "Primeira pessoa do singular",
+                      "Primeira pessoa do plural",
+                      "Terceira pessoa do plural",
+                      "Segunda conjugação"
+                    ],
+                    "correctOptionIndex": 0
+                  },
+                  {
+                    "format": "choice",
+                    "id": "imperio-pessoa-numero-e-conjugacao-v1-pratica-02",
+                    "prompt": "Identifique a categoria indicada pela pergunta.\n\n“Chegaram”, com sujeito elas.",
+                    "topicId": "imperio-verbos-i",
+                    "explanation": "O sujeito é eles, elas ou termo equivalente.",
+                    "options": [
+                      "Segunda conjugação",
+                      "Primeira pessoa do singular",
+                      "Primeira pessoa do plural",
+                      "Terceira pessoa do plural"
+                    ],
+                    "correctOptionIndex": 3
+                  },
+                  {
+                    "format": "choice",
+                    "id": "imperio-pessoa-numero-e-conjugacao-v1-pratica-03",
+                    "prompt": "Identifique a categoria indicada pela pergunta.\n\n“Vender”, classificado pelo infinitivo.",
+                    "topicId": "imperio-verbos-i",
+                    "explanation": "O infinitivo termina em -er.",
+                    "options": [
+                      "Terceira pessoa do plural",
+                      "Segunda conjugação",
+                      "Primeira pessoa do singular",
+                      "Primeira pessoa do plural"
+                    ],
+                    "correctOptionIndex": 1
+                  },
+                  {
+                    "format": "choice",
+                    "id": "imperio-pessoa-numero-e-conjugacao-v1-pratica-04",
+                    "prompt": "Identifique a categoria indicada pela pergunta.\n\n“Partimos”, com sujeito nós.",
+                    "topicId": "imperio-verbos-i",
+                    "explanation": "O sujeito é nós.",
+                    "options": [
+                      "Primeira pessoa do plural",
+                      "Terceira pessoa do plural",
+                      "Segunda conjugação",
+                      "Primeira pessoa do singular"
+                    ],
+                    "correctOptionIndex": 0
+                  },
+                  {
+                    "format": "choice",
+                    "id": "imperio-pessoa-numero-e-conjugacao-v1-pratica-05",
+                    "prompt": "Identifique a categoria indicada pela pergunta.\n\n“Beber”, classificado pelo infinitivo.",
+                    "topicId": "imperio-verbos-i",
+                    "explanation": "O infinitivo termina em -er.",
+                    "options": [
+                      "Primeira pessoa do singular",
+                      "Primeira pessoa do plural",
+                      "Terceira pessoa do plural",
+                      "Segunda conjugação"
+                    ],
+                    "correctOptionIndex": 3
+                  },
+                  {
+                    "format": "choice",
+                    "id": "imperio-pessoa-numero-e-conjugacao-v1-pratica-06",
+                    "prompt": "Identifique a categoria indicada pela pergunta.\n\n“Entenderam”, com sujeito os alunos.",
+                    "topicId": "imperio-verbos-i",
+                    "explanation": "O sujeito é eles, elas ou termo equivalente.",
+                    "options": [
+                      "Segunda conjugação",
+                      "Primeira pessoa do singular",
+                      "Primeira pessoa do plural",
+                      "Terceira pessoa do plural"
+                    ],
+                    "correctOptionIndex": 3
+                  }
+                ],
+                "reviewQuestionId": "imperio-pessoa-numero-e-conjugacao-v1-revisao",
+                "review": {
+                  "id": "imperio-pessoa-numero-e-conjugacao-v1-revisao",
+                  "prompt": "Identifique a categoria indicada pela pergunta.\n\n“Organizo”, com sujeito eu.",
+                  "topicId": "imperio-verbos-i",
+                  "explanation": "O sujeito é eu.",
+                  "options": [
+                    "Terceira pessoa do plural",
+                    "Segunda conjugação",
+                    "Primeira pessoa do singular",
+                    "Primeira pessoa do plural"
+                  ],
+                  "correctOptionIndex": 2
+                }
+              },
+              {
+                "id": "imperio-tempos-e-modos-verbais",
+                "version": 1,
+                "editorialCode": "m02-f07-l02",
+                "title": "Tempos e modos verbais",
+                "order": 2,
+                "objectiveAndTheory": "Tempos localizam e organizam situações. Modos contribuem para expressar afirmação, hipótese, desejo, pedido ou comando.",
+                "example": "Ela “estuda” de manhã. → Indicativo presente. A forma no presente apresenta situação habitual ou atual no contexto.",
+                "practice": [
+                  {
+                    "format": "choice",
+                    "id": "imperio-tempos-e-modos-verbais-v1-pratica-01",
+                    "prompt": "Classifique o valor da forma destacada.\n\nTalvez Ana “venha” hoje.",
+                    "topicId": "imperio-verbos-i",
+                    "explanation": "A forma integra uma construção de hipótese, desejo ou possibilidade.",
+                    "options": [
+                      "Indicativo passado",
+                      "Subjuntivo",
+                      "Imperativo",
+                      "Indicativo presente"
+                    ],
+                    "correctOptionIndex": 1
+                  },
+                  {
+                    "format": "choice",
+                    "id": "imperio-tempos-e-modos-verbais-v1-pratica-02",
+                    "prompt": "Classifique o valor da forma destacada.\n\n“Feche” a janela, por favor.",
+                    "topicId": "imperio-verbos-i",
+                    "explanation": "A forma dá uma instrução ou faz um pedido direto.",
+                    "options": [
+                      "Indicativo presente",
+                      "Indicativo passado",
+                      "Subjuntivo",
+                      "Imperativo"
+                    ],
+                    "correctOptionIndex": 3
+                  },
+                  {
+                    "format": "choice",
+                    "id": "imperio-tempos-e-modos-verbais-v1-pratica-03",
+                    "prompt": "Classifique o valor da forma destacada.\n\nJoão “saiu” ontem.",
+                    "topicId": "imperio-verbos-i",
+                    "explanation": "A forma no passado apresenta situação anterior ao momento da fala.",
+                    "options": [
+                      "Imperativo",
+                      "Indicativo presente",
+                      "Indicativo passado",
+                      "Subjuntivo"
+                    ],
+                    "correctOptionIndex": 2
+                  },
+                  {
+                    "format": "choice",
+                    "id": "imperio-tempos-e-modos-verbais-v1-pratica-04",
+                    "prompt": "Classifique o valor da forma destacada.\n\nEspero que vocês “entendam” o aviso.",
+                    "topicId": "imperio-verbos-i",
+                    "explanation": "A forma integra uma construção de hipótese, desejo ou possibilidade.",
+                    "options": [
+                      "Subjuntivo",
+                      "Imperativo",
+                      "Indicativo presente",
+                      "Indicativo passado"
+                    ],
+                    "correctOptionIndex": 0
+                  },
+                  {
+                    "format": "choice",
+                    "id": "imperio-tempos-e-modos-verbais-v1-pratica-05",
+                    "prompt": "Classifique o valor da forma destacada.\n\nQuando criança, ela “brincava” na praça.",
+                    "topicId": "imperio-verbos-i",
+                    "explanation": "A forma no passado apresenta situação anterior ao momento da fala.",
+                    "options": [
+                      "Indicativo passado",
+                      "Subjuntivo",
+                      "Imperativo",
+                      "Indicativo presente"
+                    ],
+                    "correctOptionIndex": 0
+                  },
+                  {
+                    "format": "choice",
+                    "id": "imperio-tempos-e-modos-verbais-v1-pratica-06",
+                    "prompt": "Classifique o valor da forma destacada.\n\n“Leia” as perguntas antes da prova.",
+                    "topicId": "imperio-verbos-i",
+                    "explanation": "A forma dá uma instrução ou faz um pedido direto.",
+                    "options": [
+                      "Indicativo presente",
+                      "Indicativo passado",
+                      "Subjuntivo",
+                      "Imperativo"
+                    ],
+                    "correctOptionIndex": 3
+                  }
+                ],
+                "reviewQuestionId": "imperio-tempos-e-modos-verbais-v1-revisao",
+                "review": {
+                  "id": "imperio-tempos-e-modos-verbais-v1-revisao",
+                  "prompt": "Classifique o valor da forma destacada.\n\nAgora nós “moramos” perto da escola.",
+                  "topicId": "imperio-verbos-i",
+                  "explanation": "A forma no presente apresenta situação habitual ou atual no contexto.",
+                  "options": [
+                    "Imperativo",
+                    "Indicativo presente",
+                    "Indicativo passado",
+                    "Subjuntivo"
+                  ],
+                  "correctOptionIndex": 1
+                }
+              },
+              {
+                "id": "imperio-regulares-e-irregulares",
+                "version": 1,
+                "editorialCode": "m02-f07-l03",
+                "title": "Regulares e irregulares",
+                "order": 3,
+                "objectiveAndTheory": "Os verbos regulares seguem o modelo da sua conjugação. Mudanças ortográficas podem preservar um som. A irregularidade envolve alterações no paradigma além dessas adaptações.",
+                "example": "estudei, de estudar. → Regular em -ar. A forma segue o paradigma da primeira conjugação.",
+                "practice": [
+                  {
+                    "format": "choice",
+                    "id": "imperio-regulares-e-irregulares-v1-pratica-01",
+                    "prompt": "Classifique a forma verbal conforme o paradigma indicado.\n\nfiz, de fazer.",
+                    "topicId": "imperio-verbos-i",
+                    "explanation": "A forma apresenta radical diferente do esperado no paradigma regular.",
+                    "options": [
+                      "Irregular com mudança de radical",
+                      "Regular com ajuste ortográfico",
+                      "Regular em -ar",
+                      "Regular em -er ou -ir"
+                    ],
+                    "correctOptionIndex": 0
+                  },
+                  {
+                    "format": "choice",
+                    "id": "imperio-regulares-e-irregulares-v1-pratica-02",
+                    "prompt": "Classifique a forma verbal conforme o paradigma indicado.\n\nvendi, de vender.",
+                    "topicId": "imperio-verbos-i",
+                    "explanation": "A forma segue o paradigma da segunda ou terceira conjugação.",
+                    "options": [
+                      "Regular em -er ou -ir",
+                      "Irregular com mudança de radical",
+                      "Regular com ajuste ortográfico",
+                      "Regular em -ar"
+                    ],
+                    "correctOptionIndex": 0
+                  },
+                  {
+                    "format": "choice",
+                    "id": "imperio-regulares-e-irregulares-v1-pratica-03",
+                    "prompt": "Classifique a forma verbal conforme o paradigma indicado.\n\nfiquei, de ficar.",
+                    "topicId": "imperio-verbos-i",
+                    "explanation": "A escrita se ajusta para manter um som do radical.",
+                    "options": [
+                      "Regular em -ar",
+                      "Regular em -er ou -ir",
+                      "Irregular com mudança de radical",
+                      "Regular com ajuste ortográfico"
+                    ],
+                    "correctOptionIndex": 3
+                  },
+                  {
+                    "format": "choice",
+                    "id": "imperio-regulares-e-irregulares-v1-pratica-04",
+                    "prompt": "Classifique a forma verbal conforme o paradigma indicado.\n\nfalávamos, de falar.",
+                    "topicId": "imperio-verbos-i",
+                    "explanation": "A forma segue o paradigma da primeira conjugação.",
+                    "options": [
+                      "Regular com ajuste ortográfico",
+                      "Regular em -ar",
+                      "Regular em -er ou -ir",
+                      "Irregular com mudança de radical"
+                    ],
+                    "correctOptionIndex": 1
+                  },
+                  {
+                    "format": "choice",
+                    "id": "imperio-regulares-e-irregulares-v1-pratica-05",
+                    "prompt": "Classifique a forma verbal conforme o paradigma indicado.\n\ntrouxe, de trazer.",
+                    "topicId": "imperio-verbos-i",
+                    "explanation": "A forma apresenta radical diferente do esperado no paradigma regular.",
+                    "options": [
+                      "Irregular com mudança de radical",
+                      "Regular com ajuste ortográfico",
+                      "Regular em -ar",
+                      "Regular em -er ou -ir"
+                    ],
+                    "correctOptionIndex": 0
+                  },
+                  {
+                    "format": "choice",
+                    "id": "imperio-regulares-e-irregulares-v1-pratica-06",
+                    "prompt": "Classifique a forma verbal conforme o paradigma indicado.\n\ncheguei, de chegar.",
+                    "topicId": "imperio-verbos-i",
+                    "explanation": "A escrita se ajusta para manter um som do radical.",
+                    "options": [
+                      "Regular em -er ou -ir",
+                      "Irregular com mudança de radical",
+                      "Regular com ajuste ortográfico",
+                      "Regular em -ar"
+                    ],
+                    "correctOptionIndex": 2
+                  }
+                ],
+                "reviewQuestionId": "imperio-regulares-e-irregulares-v1-revisao",
+                "review": {
+                  "id": "imperio-regulares-e-irregulares-v1-revisao",
+                  "prompt": "Classifique a forma verbal conforme o paradigma indicado.\n\npartimos, de partir.",
+                  "topicId": "imperio-verbos-i",
+                  "explanation": "A forma segue o paradigma da segunda ou terceira conjugação.",
+                  "options": [
+                    "Regular em -ar",
+                    "Regular em -er ou -ir",
+                    "Irregular com mudança de radical",
+                    "Regular com ajuste ortográfico"
+                  ],
+                  "correctOptionIndex": 1
+                }
+              }
+            ]
+          },
+          {
+            "id": "fase-imperio-verbos-ii",
+            "title": "Verbos II",
+            "order": 8,
+            "prerequisitePhaseId": "fase-imperio-verbos-i",
+            "lessons": [
+              {
+                "id": "imperio-formas-nominais",
+                "version": 1,
+                "editorialCode": "m02-f08-l01",
+                "title": "Formas nominais",
+                "order": 1,
+                "objectiveAndTheory": "As formas nominais do verbo são infinitivo, gerúndio e particípio. Compare-as com uma forma finita, que se flexiona em tempo e modo.",
+                "example": "“estudar” em “Precisamos estudar”. → Infinitivo. A forma nomeia a ação ou integra uma construção com infinitivo.",
+                "practice": [
+                  {
+                    "format": "choice",
+                    "id": "imperio-formas-nominais-v1-pratica-01",
+                    "prompt": "Classifique a forma indicada.\n\n“lendo” em “Estava lendo”.",
+                    "topicId": "imperio-verbos-ii",
+                    "explanation": "A forma em -ndo expressa o processo nessa construção.",
+                    "options": [
+                      "Gerúndio",
+                      "Particípio",
+                      "Forma finita",
+                      "Infinitivo"
+                    ],
+                    "correctOptionIndex": 0
+                  },
+                  {
+                    "format": "choice",
+                    "id": "imperio-formas-nominais-v1-pratica-02",
+                    "prompt": "Classifique a forma indicada.\n\n“voltaremos” em “Voltaremos amanhã”.",
+                    "topicId": "imperio-verbos-ii",
+                    "explanation": "A forma vem flexionada em tempo, modo, pessoa e número.",
+                    "options": [
+                      "Infinitivo",
+                      "Gerúndio",
+                      "Particípio",
+                      "Forma finita"
+                    ],
+                    "correctOptionIndex": 3
+                  },
+                  {
+                    "format": "choice",
+                    "id": "imperio-formas-nominais-v1-pratica-03",
+                    "prompt": "Classifique a forma indicada.\n\n“escrito” em “O aviso foi escrito”.",
+                    "topicId": "imperio-verbos-ii",
+                    "explanation": "A forma participa de tempo composto, voz passiva ou construção adjetiva.",
+                    "options": [
+                      "Forma finita",
+                      "Infinitivo",
+                      "Gerúndio",
+                      "Particípio"
+                    ],
+                    "correctOptionIndex": 3
+                  },
+                  {
+                    "format": "choice",
+                    "id": "imperio-formas-nominais-v1-pratica-04",
+                    "prompt": "Classifique a forma indicada.\n\n“sair” em “É hora de sair”.",
+                    "topicId": "imperio-verbos-ii",
+                    "explanation": "A forma nomeia a ação ou integra uma construção com infinitivo.",
+                    "options": [
+                      "Particípio",
+                      "Forma finita",
+                      "Infinitivo",
+                      "Gerúndio"
+                    ],
+                    "correctOptionIndex": 2
+                  },
+                  {
+                    "format": "choice",
+                    "id": "imperio-formas-nominais-v1-pratica-05",
+                    "prompt": "Classifique a forma indicada.\n\n“chegaram” em “As cartas chegaram”.",
+                    "topicId": "imperio-verbos-ii",
+                    "explanation": "A forma vem flexionada em tempo, modo, pessoa e número.",
+                    "options": [
+                      "Gerúndio",
+                      "Particípio",
+                      "Forma finita",
+                      "Infinitivo"
+                    ],
+                    "correctOptionIndex": 2
+                  },
+                  {
+                    "format": "choice",
+                    "id": "imperio-formas-nominais-v1-pratica-06",
+                    "prompt": "Classifique a forma indicada.\n\n“feito” em “O projeto está feito”.",
+                    "topicId": "imperio-verbos-ii",
+                    "explanation": "A forma participa de tempo composto, voz passiva ou construção adjetiva.",
+                    "options": [
+                      "Infinitivo",
+                      "Gerúndio",
+                      "Particípio",
+                      "Forma finita"
+                    ],
+                    "correctOptionIndex": 2
+                  }
+                ],
+                "reviewQuestionId": "imperio-formas-nominais-v1-revisao",
+                "review": {
+                  "id": "imperio-formas-nominais-v1-revisao",
+                  "prompt": "Classifique a forma indicada.\n\n“correndo” em “Ela entrou correndo”.",
+                  "topicId": "imperio-verbos-ii",
+                  "explanation": "A forma em -ndo expressa o processo nessa construção.",
+                  "options": [
+                    "Forma finita",
+                    "Infinitivo",
+                    "Gerúndio",
+                    "Particípio"
+                  ],
+                  "correctOptionIndex": 2
+                }
+              },
+              {
+                "id": "imperio-auxiliares-e-locucoes",
+                "version": 1,
+                "editorialCode": "m02-f08-l02",
+                "title": "Auxiliares e locuções",
+                "order": 2,
+                "objectiveAndTheory": "Na locução, um auxiliar contribui com tempo, andamento, voz ou outra informação. O verbo principal concentra o sentido lexical.",
+                "example": "“vai estudar” amanhã. → Futuro com ir. O auxiliar ir situa a ação como posterior.",
+                "practice": [
+                  {
+                    "format": "choice",
+                    "id": "imperio-auxiliares-e-locucoes-v1-pratica-01",
+                    "prompt": "Identifique a contribuição do conjunto verbal.\n\nO documento “foi assinado”.",
+                    "topicId": "imperio-verbos-ii",
+                    "explanation": "Ser mais particípio apresenta o sujeito como alvo da ação.",
+                    "options": [
+                      "Tempo composto com ter",
+                      "Passiva com ser",
+                      "Futuro com ir",
+                      "Andamento com estar"
+                    ],
+                    "correctOptionIndex": 1
+                  },
+                  {
+                    "format": "choice",
+                    "id": "imperio-auxiliares-e-locucoes-v1-pratica-02",
+                    "prompt": "Identifique a contribuição do conjunto verbal.\n\nEla já “tinha saído”.",
+                    "topicId": "imperio-verbos-ii",
+                    "explanation": "Ter mais particípio organiza uma relação temporal.",
+                    "options": [
+                      "Andamento com estar",
+                      "Tempo composto com ter",
+                      "Passiva com ser",
+                      "Futuro com ir"
+                    ],
+                    "correctOptionIndex": 1
+                  },
+                  {
+                    "format": "choice",
+                    "id": "imperio-auxiliares-e-locucoes-v1-pratica-03",
+                    "prompt": "Identifique a contribuição do conjunto verbal.\n\nA equipe “estava revisando” os textos.",
+                    "topicId": "imperio-verbos-ii",
+                    "explanation": "Estar mais gerúndio indica ação em curso.",
+                    "options": [
+                      "Futuro com ir",
+                      "Andamento com estar",
+                      "Tempo composto com ter",
+                      "Passiva com ser"
+                    ],
+                    "correctOptionIndex": 1
+                  },
+                  {
+                    "format": "phrase",
+                    "id": "imperio-auxiliares-e-locucoes-v1-pratica-04",
+                    "prompt": "Comece com o sujeito e termine com o momento indicado.",
+                    "topicId": "imperio-verbos-ii",
+                    "explanation": "Ir mais infinitivo situa a ação no futuro.",
+                    "pieces": [
+                      {
+                        "id": "momento",
+                        "text": "amanhã."
+                      },
+                      {
+                        "id": "locucao",
+                        "text": "vai reunir a equipe"
+                      },
+                      {
+                        "id": "sujeito",
+                        "text": "A diretora"
+                      }
+                    ],
+                    "correctPieceIds": [
+                      "sujeito",
+                      "locucao",
+                      "momento"
+                    ]
+                  },
+                  {
+                    "format": "choice",
+                    "id": "imperio-auxiliares-e-locucoes-v1-pratica-05",
+                    "prompt": "Identifique a contribuição do conjunto verbal.\n\nO projeto “será analisado” amanhã.",
+                    "topicId": "imperio-verbos-ii",
+                    "explanation": "Ser mais particípio apresenta o sujeito como alvo da ação.",
+                    "options": [
+                      "Tempo composto com ter",
+                      "Passiva com ser",
+                      "Futuro com ir",
+                      "Andamento com estar"
+                    ],
+                    "correctOptionIndex": 1
+                  },
+                  {
+                    "format": "choice",
+                    "id": "imperio-auxiliares-e-locucoes-v1-pratica-06",
+                    "prompt": "Identifique a contribuição do conjunto verbal.\n\nOs alunos “estão lendo” a proposta.",
+                    "topicId": "imperio-verbos-ii",
+                    "explanation": "Estar mais gerúndio indica ação em curso.",
+                    "options": [
+                      "Andamento com estar",
+                      "Tempo composto com ter",
+                      "Passiva com ser",
+                      "Futuro com ir"
+                    ],
+                    "correctOptionIndex": 0
+                  }
+                ],
+                "reviewQuestionId": "imperio-auxiliares-e-locucoes-v1-revisao",
+                "review": {
+                  "id": "imperio-auxiliares-e-locucoes-v1-revisao",
+                  "prompt": "Identifique a contribuição do conjunto verbal.\n\n“Tenho escrito” toda semana.",
+                  "topicId": "imperio-verbos-ii",
+                  "explanation": "Ter mais particípio organiza uma relação temporal.",
+                  "options": [
+                    "Futuro com ir",
+                    "Andamento com estar",
+                    "Tempo composto com ter",
+                    "Passiva com ser"
+                  ],
+                  "correctOptionIndex": 2
+                }
+              },
+              {
+                "id": "imperio-aspecto-e-uso-expressivo-dos-tempos",
+                "version": 1,
+                "editorialCode": "m02-f08-l03",
+                "title": "Aspecto e uso expressivo dos tempos",
+                "order": 3,
+                "objectiveAndTheory": "Além de localizar uma ação no tempo, o verbo pode apresentá-la como concluída, habitual ou em andamento. Um presente narrativo pode aproximar acontecimentos passados do leitor.",
+                "example": "Ela “terminou” o resumo ontem. → Ação passada concluída. A forma delimita o acontecimento no passado.",
+                "practice": [
+                  {
+                    "format": "choice",
+                    "id": "imperio-aspecto-e-uso-expressivo-dos-tempos-v1-pratica-01",
+                    "prompt": "Identifique o efeito da forma verbal no trecho.\n\nNa infância, “lia” no quintal todos os dias.",
+                    "topicId": "imperio-verbos-ii",
+                    "explanation": "A forma indica repetição num período anterior.",
+                    "options": [
+                      "Presente histórico",
+                      "Ação passada concluída",
+                      "Hábito passado",
+                      "Ação em andamento"
+                    ],
+                    "correctOptionIndex": 2
+                  },
+                  {
+                    "format": "choice",
+                    "id": "imperio-aspecto-e-uso-expressivo-dos-tempos-v1-pratica-02",
+                    "prompt": "Identifique o efeito da forma verbal no trecho.\n\nAgora, o aluno “está escrevendo”.",
+                    "topicId": "imperio-verbos-ii",
+                    "explanation": "A construção destaca duração ou processo em curso.",
+                    "options": [
+                      "Ação em andamento",
+                      "Presente histórico",
+                      "Ação passada concluída",
+                      "Hábito passado"
+                    ],
+                    "correctOptionIndex": 0
+                  },
+                  {
+                    "format": "choice",
+                    "id": "imperio-aspecto-e-uso-expressivo-dos-tempos-v1-pratica-03",
+                    "prompt": "Identifique o efeito da forma verbal no trecho.\n\nNa crônica histórica, “Em 1500, a frota chega à costa”.",
+                    "topicId": "imperio-verbos-ii",
+                    "explanation": "O presente narra um acontecimento situado no passado.",
+                    "options": [
+                      "Hábito passado",
+                      "Ação em andamento",
+                      "Presente histórico",
+                      "Ação passada concluída"
+                    ],
+                    "correctOptionIndex": 2
+                  },
+                  {
+                    "format": "choice",
+                    "id": "imperio-aspecto-e-uso-expressivo-dos-tempos-v1-pratica-04",
+                    "prompt": "Identifique o efeito da forma verbal no trecho.\n\nO grupo “encerrou” a sessão ao meio-dia.",
+                    "topicId": "imperio-verbos-ii",
+                    "explanation": "A forma delimita o acontecimento no passado.",
+                    "options": [
+                      "Ação passada concluída",
+                      "Hábito passado",
+                      "Ação em andamento",
+                      "Presente histórico"
+                    ],
+                    "correctOptionIndex": 0
+                  },
+                  {
+                    "format": "choice",
+                    "id": "imperio-aspecto-e-uso-expressivo-dos-tempos-v1-pratica-05",
+                    "prompt": "Identifique o efeito da forma verbal no trecho.\n\nEla “estava dormindo” quando ligamos.",
+                    "topicId": "imperio-verbos-ii",
+                    "explanation": "A construção destaca duração ou processo em curso.",
+                    "options": [
+                      "Presente histórico",
+                      "Ação passada concluída",
+                      "Hábito passado",
+                      "Ação em andamento"
+                    ],
+                    "correctOptionIndex": 3
+                  },
+                  {
+                    "format": "choice",
+                    "id": "imperio-aspecto-e-uso-expressivo-dos-tempos-v1-pratica-06",
+                    "prompt": "Identifique o efeito da forma verbal no trecho.\n\nNo relato, “Em 1888, a lei entra em vigor”.",
+                    "topicId": "imperio-verbos-ii",
+                    "explanation": "O presente narra um acontecimento situado no passado.",
+                    "options": [
+                      "Ação em andamento",
+                      "Presente histórico",
+                      "Ação passada concluída",
+                      "Hábito passado"
+                    ],
+                    "correctOptionIndex": 1
+                  }
+                ],
+                "reviewQuestionId": "imperio-aspecto-e-uso-expressivo-dos-tempos-v1-revisao",
+                "review": {
+                  "id": "imperio-aspecto-e-uso-expressivo-dos-tempos-v1-revisao",
+                  "prompt": "Identifique o efeito da forma verbal no trecho.\n\nAntes, ele “andava” de bicicleta toda manhã.",
+                  "topicId": "imperio-verbos-ii",
+                  "explanation": "A forma indica repetição num período anterior.",
+                  "options": [
+                    "Hábito passado",
+                    "Ação em andamento",
+                    "Presente histórico",
+                    "Ação passada concluída"
+                  ],
+                  "correctOptionIndex": 0
+                }
+              }
+            ]
+          },
+          {
+            "id": "fase-imperio-adverbios-e-preposicoes",
+            "title": "Advérbios e preposições",
+            "order": 9,
+            "prerequisitePhaseId": "fase-imperio-verbos-ii",
+            "lessons": [
+              {
+                "id": "imperio-adverbios-e-locucoes-adverbiais",
+                "version": 1,
+                "editorialCode": "m02-f09-l01",
+                "title": "Advérbios e locuções adverbiais",
+                "order": 1,
+                "objectiveAndTheory": "Advérbios e locuções adverbiais modificam verbos, adjetivos, advérbios ou a oração. O valor deve ser lido conforme o contexto.",
+                "example": "“ontem” em “Cheguei ontem”. → Tempo. O trecho indica quando ou com que frequência.",
+                "practice": [
+                  {
+                    "format": "choice",
+                    "id": "imperio-adverbios-e-locucoes-adverbiais-v1-pratica-01",
+                    "prompt": "Classifique o valor da expressão indicada.\n\n“muito” em “Está muito claro”.",
+                    "topicId": "imperio-adverbios-e-preposicoes",
+                    "explanation": "O trecho indica grau.",
+                    "options": [
+                      "Modo",
+                      "Intensidade",
+                      "Tempo",
+                      "Lugar"
+                    ],
+                    "correctOptionIndex": 1
+                  },
+                  {
+                    "format": "choice",
+                    "id": "imperio-adverbios-e-locucoes-adverbiais-v1-pratica-02",
+                    "prompt": "Classifique o valor da expressão indicada.\n\n“aqui” em “Ponha o livro aqui”.",
+                    "topicId": "imperio-adverbios-e-preposicoes",
+                    "explanation": "O trecho indica onde.",
+                    "options": [
+                      "Lugar",
+                      "Modo",
+                      "Intensidade",
+                      "Tempo"
+                    ],
+                    "correctOptionIndex": 0
+                  },
+                  {
+                    "format": "choice",
+                    "id": "imperio-adverbios-e-locucoes-adverbiais-v1-pratica-03",
+                    "prompt": "Classifique o valor da expressão indicada.\n\n“com cuidado” em “Abra com cuidado”.",
+                    "topicId": "imperio-adverbios-e-preposicoes",
+                    "explanation": "O trecho indica como a ação ocorre.",
+                    "options": [
+                      "Tempo",
+                      "Lugar",
+                      "Modo",
+                      "Intensidade"
+                    ],
+                    "correctOptionIndex": 2
+                  },
+                  {
+                    "format": "choice",
+                    "id": "imperio-adverbios-e-locucoes-adverbiais-v1-pratica-04",
+                    "prompt": "Classifique o valor da expressão indicada.\n\n“à tarde” em “Estudo à tarde”.",
+                    "topicId": "imperio-adverbios-e-preposicoes",
+                    "explanation": "O trecho indica quando ou com que frequência.",
+                    "options": [
+                      "Intensidade",
+                      "Tempo",
+                      "Lugar",
+                      "Modo"
+                    ],
+                    "correctOptionIndex": 1
+                  },
+                  {
+                    "format": "choice",
+                    "id": "imperio-adverbios-e-locucoes-adverbiais-v1-pratica-05",
+                    "prompt": "Classifique o valor da expressão indicada.\n\n“devagar” em “Caminhe devagar”.",
+                    "topicId": "imperio-adverbios-e-preposicoes",
+                    "explanation": "O trecho indica como a ação ocorre.",
+                    "options": [
+                      "Modo",
+                      "Intensidade",
+                      "Tempo",
+                      "Lugar"
+                    ],
+                    "correctOptionIndex": 0
+                  },
+                  {
+                    "format": "choice",
+                    "id": "imperio-adverbios-e-locucoes-adverbiais-v1-pratica-06",
+                    "prompt": "Classifique o valor da expressão indicada.\n\n“ali” em “As fichas estão ali”.",
+                    "topicId": "imperio-adverbios-e-preposicoes",
+                    "explanation": "O trecho indica onde.",
+                    "options": [
+                      "Lugar",
+                      "Modo",
+                      "Intensidade",
+                      "Tempo"
+                    ],
+                    "correctOptionIndex": 0
+                  }
+                ],
+                "reviewQuestionId": "imperio-adverbios-e-locucoes-adverbiais-v1-revisao",
+                "review": {
+                  "id": "imperio-adverbios-e-locucoes-adverbiais-v1-revisao",
+                  "prompt": "Classifique o valor da expressão indicada.\n\n“bastante” em “A rua está bastante movimentada”.",
+                  "topicId": "imperio-adverbios-e-preposicoes",
+                  "explanation": "O trecho indica grau.",
+                  "options": [
+                    "Tempo",
+                    "Lugar",
+                    "Modo",
+                    "Intensidade"
+                  ],
+                  "correctOptionIndex": 3
+                }
+              },
+              {
+                "id": "imperio-preposicoes-e-locucoes-prepositivas",
+                "version": 1,
+                "editorialCode": "m02-f09-l02",
+                "title": "Preposições e locuções prepositivas",
+                "order": 2,
+                "objectiveAndTheory": "Preposições e locuções ligam elementos. O sentido pode indicar origem, destino, companhia, finalidade e outras relações.",
+                "example": "Partimos “para Recife”. → Destino. O grupo informa para onde algo se dirige.",
+                "practice": [
+                  {
+                    "format": "choice",
+                    "id": "imperio-preposicoes-e-locucoes-prepositivas-v1-pratica-01",
+                    "prompt": "Identifique a relação expressa pelo grupo indicado.\n\nA mala veio “de Recife”.",
+                    "topicId": "imperio-adverbios-e-preposicoes",
+                    "explanation": "O grupo informa de onde algo vem ou parte.",
+                    "options": [
+                      "Finalidade",
+                      "Origem",
+                      "Destino",
+                      "Companhia"
+                    ],
+                    "correctOptionIndex": 1
+                  },
+                  {
+                    "format": "choice",
+                    "id": "imperio-preposicoes-e-locucoes-prepositivas-v1-pratica-02",
+                    "prompt": "Identifique a relação expressa pelo grupo indicado.\n\nViajei “com minha irmã”.",
+                    "topicId": "imperio-adverbios-e-preposicoes",
+                    "explanation": "O grupo informa com quem se realiza a ação.",
+                    "options": [
+                      "Companhia",
+                      "Finalidade",
+                      "Origem",
+                      "Destino"
+                    ],
+                    "correctOptionIndex": 0
+                  },
+                  {
+                    "format": "choice",
+                    "id": "imperio-preposicoes-e-locucoes-prepositivas-v1-pratica-03",
+                    "prompt": "Identifique a relação expressa pelo grupo indicado.\n\nEstudou “para passar na prova”.",
+                    "topicId": "imperio-adverbios-e-preposicoes",
+                    "explanation": "O grupo indica o objetivo da ação.",
+                    "options": [
+                      "Destino",
+                      "Companhia",
+                      "Finalidade",
+                      "Origem"
+                    ],
+                    "correctOptionIndex": 2
+                  },
+                  {
+                    "format": "choice",
+                    "id": "imperio-preposicoes-e-locucoes-prepositivas-v1-pratica-04",
+                    "prompt": "Identifique a relação expressa pelo grupo indicado.\n\nSaímos “da biblioteca”.",
+                    "topicId": "imperio-adverbios-e-preposicoes",
+                    "explanation": "O grupo informa de onde algo vem ou parte.",
+                    "options": [
+                      "Origem",
+                      "Destino",
+                      "Companhia",
+                      "Finalidade"
+                    ],
+                    "correctOptionIndex": 0
+                  },
+                  {
+                    "format": "choice",
+                    "id": "imperio-preposicoes-e-locucoes-prepositivas-v1-pratica-05",
+                    "prompt": "Identifique a relação expressa pelo grupo indicado.\n\nFechou a janela “a fim de evitar a poeira”.",
+                    "topicId": "imperio-adverbios-e-preposicoes",
+                    "explanation": "O grupo indica o objetivo da ação.",
+                    "options": [
+                      "Finalidade",
+                      "Origem",
+                      "Destino",
+                      "Companhia"
+                    ],
+                    "correctOptionIndex": 0
+                  },
+                  {
+                    "format": "choice",
+                    "id": "imperio-preposicoes-e-locucoes-prepositivas-v1-pratica-06",
+                    "prompt": "Identifique a relação expressa pelo grupo indicado.\n\nEla caminhou “com os vizinhos”.",
+                    "topicId": "imperio-adverbios-e-preposicoes",
+                    "explanation": "O grupo informa com quem se realiza a ação.",
+                    "options": [
+                      "Companhia",
+                      "Finalidade",
+                      "Origem",
+                      "Destino"
+                    ],
+                    "correctOptionIndex": 0
+                  }
+                ],
+                "reviewQuestionId": "imperio-preposicoes-e-locucoes-prepositivas-v1-revisao",
+                "review": {
+                  "id": "imperio-preposicoes-e-locucoes-prepositivas-v1-revisao",
+                  "prompt": "Identifique a relação expressa pelo grupo indicado.\n\nO trem vai “até a estação central”.",
+                  "topicId": "imperio-adverbios-e-preposicoes",
+                  "explanation": "O grupo informa para onde algo se dirige.",
+                  "options": [
+                    "Destino",
+                    "Companhia",
+                    "Finalidade",
+                    "Origem"
+                  ],
+                  "correctOptionIndex": 0
+                }
+              },
+              {
+                "id": "imperio-efeitos-de-sentido",
+                "version": 1,
+                "editorialCode": "m02-f09-l03",
+                "title": "Efeitos de sentido",
+                "order": 3,
+                "objectiveAndTheory": "Uma preposição pode expressar relações diferentes conforme os termos que liga. Compare expressões de instrumento, assunto, material e meio.",
+                "example": "mesa “de vidro”. → Material. O trecho indica de que algo é feito.",
+                "practice": [
+                  {
+                    "format": "choice",
+                    "id": "imperio-efeitos-de-sentido-v1-pratica-01",
+                    "prompt": "Classifique o sentido do elemento destacado nesse contexto.\n\nartigo “sobre reuso de água”.",
+                    "topicId": "imperio-adverbios-e-preposicoes",
+                    "explanation": "O trecho indica o tema tratado.",
+                    "options": [
+                      "Instrumento",
+                      "Assunto",
+                      "Material",
+                      "Meio"
+                    ],
+                    "correctOptionIndex": 1
+                  },
+                  {
+                    "format": "choice",
+                    "id": "imperio-efeitos-de-sentido-v1-pratica-02",
+                    "prompt": "Classifique o sentido do elemento destacado nesse contexto.\n\naviso enviado “por e-mail”.",
+                    "topicId": "imperio-adverbios-e-preposicoes",
+                    "explanation": "O trecho indica o canal de transmissão.",
+                    "options": [
+                      "Meio",
+                      "Instrumento",
+                      "Assunto",
+                      "Material"
+                    ],
+                    "correctOptionIndex": 0
+                  },
+                  {
+                    "format": "choice",
+                    "id": "imperio-efeitos-de-sentido-v1-pratica-03",
+                    "prompt": "Classifique o sentido do elemento destacado nesse contexto.\n\ncortou o papel “com uma tesoura”.",
+                    "topicId": "imperio-adverbios-e-preposicoes",
+                    "explanation": "O trecho nomeia a ferramenta empregada.",
+                    "options": [
+                      "Material",
+                      "Meio",
+                      "Instrumento",
+                      "Assunto"
+                    ],
+                    "correctOptionIndex": 2
+                  },
+                  {
+                    "format": "choice",
+                    "id": "imperio-efeitos-de-sentido-v1-pratica-04",
+                    "prompt": "Classifique o sentido do elemento destacado nesse contexto.\n\npote “de barro”.",
+                    "topicId": "imperio-adverbios-e-preposicoes",
+                    "explanation": "O trecho indica de que algo é feito.",
+                    "options": [
+                      "Assunto",
+                      "Material",
+                      "Meio",
+                      "Instrumento"
+                    ],
+                    "correctOptionIndex": 1
+                  },
+                  {
+                    "format": "choice",
+                    "id": "imperio-efeitos-de-sentido-v1-pratica-05",
+                    "prompt": "Classifique o sentido do elemento destacado nesse contexto.\n\napertou o parafuso “com uma chave”.",
+                    "topicId": "imperio-adverbios-e-preposicoes",
+                    "explanation": "O trecho nomeia a ferramenta empregada.",
+                    "options": [
+                      "Instrumento",
+                      "Assunto",
+                      "Material",
+                      "Meio"
+                    ],
+                    "correctOptionIndex": 0
+                  },
+                  {
+                    "format": "choice",
+                    "id": "imperio-efeitos-de-sentido-v1-pratica-06",
+                    "prompt": "Classifique o sentido do elemento destacado nesse contexto.\n\ncomunicado distribuído “pelo rádio”.",
+                    "topicId": "imperio-adverbios-e-preposicoes",
+                    "explanation": "O trecho indica o canal de transmissão.",
+                    "options": [
+                      "Meio",
+                      "Instrumento",
+                      "Assunto",
+                      "Material"
+                    ],
+                    "correctOptionIndex": 0
+                  }
+                ],
+                "reviewQuestionId": "imperio-efeitos-de-sentido-v1-revisao",
+                "review": {
+                  "id": "imperio-efeitos-de-sentido-v1-revisao",
+                  "prompt": "Classifique o sentido do elemento destacado nesse contexto.\n\nconversou “sobre a viagem”.",
+                  "topicId": "imperio-adverbios-e-preposicoes",
+                  "explanation": "O trecho indica o tema tratado.",
+                  "options": [
+                    "Material",
+                    "Meio",
+                    "Instrumento",
+                    "Assunto"
+                  ],
+                  "correctOptionIndex": 3
+                }
+              }
+            ]
+          },
+          {
+            "id": "fase-imperio-conjuncoes-e-interjeicoes",
+            "title": "Conjunções e interjeições",
+            "order": 10,
+            "prerequisitePhaseId": "fase-imperio-adverbios-e-preposicoes",
+            "lessons": [
+              {
+                "id": "imperio-conjuncoes-e-locucoes-conjuntivas",
+                "version": 1,
+                "editorialCode": "m02-f10-l01",
+                "title": "Conjunções e locuções conjuntivas",
+                "order": 1,
+                "objectiveAndTheory": "Conjunções ligam termos ou orações. A relação lógica deve ser identificada no contexto, em vez de classificar apenas a palavra isolada.",
+                "example": "Revisou o resumo “e” corrigiu a ortografia. → Adição. O conector soma informações.",
+                "practice": [
+                  {
+                    "format": "choice",
+                    "id": "imperio-conjuncoes-e-locucoes-conjuntivas-v1-pratica-01",
+                    "prompt": "Classifique a relação expressa pelo conector destacado.\n\nA aula foi adiada “porque” faltou energia.",
+                    "topicId": "imperio-conjuncoes-e-interjeicoes",
+                    "explanation": "O conector apresenta o motivo do fato.",
+                    "options": [
+                      "Condição",
+                      "Adição",
+                      "Oposição",
+                      "Causa"
+                    ],
+                    "correctOptionIndex": 3
+                  },
+                  {
+                    "format": "choice",
+                    "id": "imperio-conjuncoes-e-locucoes-conjuntivas-v1-pratica-02",
+                    "prompt": "Classifique a relação expressa pelo conector destacado.\n\nQueria sair, “mas” começou a chover.",
+                    "topicId": "imperio-conjuncoes-e-interjeicoes",
+                    "explanation": "O conector contrasta ideias.",
+                    "options": [
+                      "Causa",
+                      "Condição",
+                      "Adição",
+                      "Oposição"
+                    ],
+                    "correctOptionIndex": 3
+                  },
+                  {
+                    "format": "choice",
+                    "id": "imperio-conjuncoes-e-locucoes-conjuntivas-v1-pratica-03",
+                    "prompt": "Classifique a relação expressa pelo conector destacado.\n\n“Se” você voltar cedo, deixe o livro aqui.",
+                    "topicId": "imperio-conjuncoes-e-interjeicoes",
+                    "explanation": "O conector apresenta uma hipótese necessária ao resultado.",
+                    "options": [
+                      "Oposição",
+                      "Causa",
+                      "Condição",
+                      "Adição"
+                    ],
+                    "correctOptionIndex": 2
+                  },
+                  {
+                    "format": "choice",
+                    "id": "imperio-conjuncoes-e-locucoes-conjuntivas-v1-pratica-04",
+                    "prompt": "Classifique a relação expressa pelo conector destacado.\n\nO grupo montou “e” apresentou o painel.",
+                    "topicId": "imperio-conjuncoes-e-interjeicoes",
+                    "explanation": "O conector soma informações.",
+                    "options": [
+                      "Adição",
+                      "Oposição",
+                      "Causa",
+                      "Condição"
+                    ],
+                    "correctOptionIndex": 0
+                  },
+                  {
+                    "format": "choice",
+                    "id": "imperio-conjuncoes-e-locucoes-conjuntivas-v1-pratica-05",
+                    "prompt": "Classifique a relação expressa pelo conector destacado.\n\nO caminho é curto, “porém” escorregadio.",
+                    "topicId": "imperio-conjuncoes-e-interjeicoes",
+                    "explanation": "O conector contrasta ideias.",
+                    "options": [
+                      "Condição",
+                      "Adição",
+                      "Oposição",
+                      "Causa"
+                    ],
+                    "correctOptionIndex": 2
+                  },
+                  {
+                    "format": "choice",
+                    "id": "imperio-conjuncoes-e-locucoes-conjuntivas-v1-pratica-06",
+                    "prompt": "Classifique a relação expressa pelo conector destacado.\n\nO portão fechou “porque” o turno acabou.",
+                    "topicId": "imperio-conjuncoes-e-interjeicoes",
+                    "explanation": "O conector apresenta o motivo do fato.",
+                    "options": [
+                      "Causa",
+                      "Condição",
+                      "Adição",
+                      "Oposição"
+                    ],
+                    "correctOptionIndex": 0
+                  }
+                ],
+                "reviewQuestionId": "imperio-conjuncoes-e-locucoes-conjuntivas-v1-revisao",
+                "review": {
+                  "id": "imperio-conjuncoes-e-locucoes-conjuntivas-v1-revisao",
+                  "prompt": "Classifique a relação expressa pelo conector destacado.\n\n“Caso” o sistema falhe, use o formulário impresso.",
+                  "topicId": "imperio-conjuncoes-e-interjeicoes",
+                  "explanation": "O conector apresenta uma hipótese necessária ao resultado.",
+                  "options": [
+                    "Oposição",
+                    "Causa",
+                    "Condição",
+                    "Adição"
+                  ],
+                  "correctOptionIndex": 2
+                }
+              },
+              {
+                "id": "imperio-interjeicoes-e-seus-efeitos",
+                "version": 1,
+                "editorialCode": "m02-f10-l02",
+                "title": "Interjeições e seus efeitos",
+                "order": 2,
+                "objectiveAndTheory": "Uma interjeição expressa reação ou atitude. A mesma forma pode ter efeitos diferentes, por isso observe a fala que a acompanha.",
+                "example": "“Ufa! Entreguei antes do prazo.” → Alívio. A reação expressa o fim de uma preocupação.",
+                "practice": [
+                  {
+                    "format": "choice",
+                    "id": "imperio-interjeicoes-e-seus-efeitos-v1-pratica-01",
+                    "prompt": "Identifique a atitude indicada pela interjeição no contexto.\n\n“Ai! Bati o dedo na porta.”",
+                    "topicId": "imperio-conjuncoes-e-interjeicoes",
+                    "explanation": "A reação manifesta sofrimento físico.",
+                    "options": [
+                      "Alívio",
+                      "Dor",
+                      "Pedido de silêncio",
+                      "Comemoração"
+                    ],
+                    "correctOptionIndex": 1
+                  },
+                  {
+                    "format": "choice",
+                    "id": "imperio-interjeicoes-e-seus-efeitos-v1-pratica-02",
+                    "prompt": "Identifique a atitude indicada pela interjeição no contexto.\n\n“Psiu! A apresentação começou.”",
+                    "topicId": "imperio-conjuncoes-e-interjeicoes",
+                    "explanation": "A forma chama a atenção para a necessidade de fazer silêncio.",
+                    "options": [
+                      "Comemoração",
+                      "Alívio",
+                      "Dor",
+                      "Pedido de silêncio"
+                    ],
+                    "correctOptionIndex": 3
+                  },
+                  {
+                    "format": "choice",
+                    "id": "imperio-interjeicoes-e-seus-efeitos-v1-pratica-03",
+                    "prompt": "Identifique a atitude indicada pela interjeição no contexto.\n\n“Oba! Ganhamos a final.”",
+                    "topicId": "imperio-conjuncoes-e-interjeicoes",
+                    "explanation": "A reação celebra um resultado positivo.",
+                    "options": [
+                      "Pedido de silêncio",
+                      "Comemoração",
+                      "Alívio",
+                      "Dor"
+                    ],
+                    "correctOptionIndex": 1
+                  },
+                  {
+                    "format": "choice",
+                    "id": "imperio-interjeicoes-e-seus-efeitos-v1-pratica-04",
+                    "prompt": "Identifique a atitude indicada pela interjeição no contexto.\n\n“Ufa! Encontraram as chaves.”",
+                    "topicId": "imperio-conjuncoes-e-interjeicoes",
+                    "explanation": "A reação expressa o fim de uma preocupação.",
+                    "options": [
+                      "Dor",
+                      "Pedido de silêncio",
+                      "Comemoração",
+                      "Alívio"
+                    ],
+                    "correctOptionIndex": 3
+                  },
+                  {
+                    "format": "choice",
+                    "id": "imperio-interjeicoes-e-seus-efeitos-v1-pratica-05",
+                    "prompt": "Identifique a atitude indicada pela interjeição no contexto.\n\n“Viva! A turma venceu o campeonato.”",
+                    "topicId": "imperio-conjuncoes-e-interjeicoes",
+                    "explanation": "A reação celebra um resultado positivo.",
+                    "options": [
+                      "Alívio",
+                      "Dor",
+                      "Pedido de silêncio",
+                      "Comemoração"
+                    ],
+                    "correctOptionIndex": 3
+                  },
+                  {
+                    "format": "choice",
+                    "id": "imperio-interjeicoes-e-seus-efeitos-v1-pratica-06",
+                    "prompt": "Identifique a atitude indicada pela interjeição no contexto.\n\n“Psiu! O bebê acabou de dormir.”",
+                    "topicId": "imperio-conjuncoes-e-interjeicoes",
+                    "explanation": "A forma chama a atenção para a necessidade de fazer silêncio.",
+                    "options": [
+                      "Comemoração",
+                      "Alívio",
+                      "Dor",
+                      "Pedido de silêncio"
+                    ],
+                    "correctOptionIndex": 3
+                  }
+                ],
+                "reviewQuestionId": "imperio-interjeicoes-e-seus-efeitos-v1-revisao",
+                "review": {
+                  "id": "imperio-interjeicoes-e-seus-efeitos-v1-revisao",
+                  "prompt": "Identifique a atitude indicada pela interjeição no contexto.\n\n“Ai! Pisei em uma pedra pontuda.”",
+                  "topicId": "imperio-conjuncoes-e-interjeicoes",
+                  "explanation": "A reação manifesta sofrimento físico.",
+                  "options": [
+                    "Pedido de silêncio",
+                    "Comemoração",
+                    "Alívio",
+                    "Dor"
+                  ],
+                  "correctOptionIndex": 3
+                }
+              },
+              {
+                "id": "imperio-revisao-das-classes",
+                "version": 1,
+                "editorialCode": "m02-f10-l03",
+                "title": "Revisão das classes",
+                "order": 3,
+                "objectiveAndTheory": "A classe pode mudar com o uso. Compare a função de nomear, caracterizar, modificar circunstância ou conectar ideias.",
+                "example": "“O jantar” foi servido às oito. → Substantivo. A palavra nomeia algo no trecho.",
+                "practice": [
+                  {
+                    "format": "choice",
+                    "id": "imperio-revisao-das-classes-v1-pratica-01",
+                    "prompt": "Classifique a palavra indicada neste contexto.\n\nEla comprou uma camisa “azul”.",
+                    "topicId": "imperio-conjuncoes-e-interjeicoes",
+                    "explanation": "A palavra caracteriza um substantivo.",
+                    "options": [
+                      "Adjetivo",
+                      "Advérbio",
+                      "Conjunção",
+                      "Substantivo"
+                    ],
+                    "correctOptionIndex": 0
+                  },
+                  {
+                    "format": "choice",
+                    "id": "imperio-revisao-das-classes-v1-pratica-02",
+                    "prompt": "Classifique a palavra indicada neste contexto.\n\nSaí cedo, “mas” o ônibus atrasou.",
+                    "topicId": "imperio-conjuncoes-e-interjeicoes",
+                    "explanation": "A palavra liga orações ou termos.",
+                    "options": [
+                      "Substantivo",
+                      "Adjetivo",
+                      "Advérbio",
+                      "Conjunção"
+                    ],
+                    "correctOptionIndex": 3
+                  },
+                  {
+                    "format": "choice",
+                    "id": "imperio-revisao-das-classes-v1-pratica-03",
+                    "prompt": "Classifique a palavra indicada neste contexto.\n\nA turma falou “baixo”.",
+                    "topicId": "imperio-conjuncoes-e-interjeicoes",
+                    "explanation": "A palavra modifica uma ação ou outra característica.",
+                    "options": [
+                      "Conjunção",
+                      "Substantivo",
+                      "Adjetivo",
+                      "Advérbio"
+                    ],
+                    "correctOptionIndex": 3
+                  },
+                  {
+                    "format": "choice",
+                    "id": "imperio-revisao-das-classes-v1-pratica-04",
+                    "prompt": "Classifique a palavra indicada neste contexto.\n\n“O olhar” dele denunciou cansaço.",
+                    "topicId": "imperio-conjuncoes-e-interjeicoes",
+                    "explanation": "A palavra nomeia algo no trecho.",
+                    "options": [
+                      "Advérbio",
+                      "Conjunção",
+                      "Substantivo",
+                      "Adjetivo"
+                    ],
+                    "correctOptionIndex": 2
+                  },
+                  {
+                    "format": "choice",
+                    "id": "imperio-revisao-das-classes-v1-pratica-05",
+                    "prompt": "Classifique a palavra indicada neste contexto.\n\nA equipe chegou “ontem”.",
+                    "topicId": "imperio-conjuncoes-e-interjeicoes",
+                    "explanation": "A palavra modifica uma ação ou outra característica.",
+                    "options": [
+                      "Adjetivo",
+                      "Advérbio",
+                      "Conjunção",
+                      "Substantivo"
+                    ],
+                    "correctOptionIndex": 1
+                  },
+                  {
+                    "format": "choice",
+                    "id": "imperio-revisao-das-classes-v1-pratica-06",
+                    "prompt": "Classifique a palavra indicada neste contexto.\n\n“Se” houver tempo, revisarei o texto.",
+                    "topicId": "imperio-conjuncoes-e-interjeicoes",
+                    "explanation": "A palavra liga orações ou termos.",
+                    "options": [
+                      "Substantivo",
+                      "Adjetivo",
+                      "Advérbio",
+                      "Conjunção"
+                    ],
+                    "correctOptionIndex": 3
+                  }
+                ],
+                "reviewQuestionId": "imperio-revisao-das-classes-v1-revisao",
+                "review": {
+                  "id": "imperio-revisao-das-classes-v1-revisao",
+                  "prompt": "Classifique a palavra indicada neste contexto.\n\nO professor leu um artigo “científico”.",
+                  "topicId": "imperio-conjuncoes-e-interjeicoes",
+                  "explanation": "A palavra caracteriza um substantivo.",
+                  "options": [
+                    "Conjunção",
+                    "Substantivo",
+                    "Adjetivo",
+                    "Advérbio"
+                  ],
+                  "correctOptionIndex": 2
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "topics": [
+        {
+          "id": "imperio-estrutura-das-palavras",
+          "name": "Estrutura das palavras"
+        },
+        {
+          "id": "imperio-formacao-de-palavras",
+          "name": "Formação de palavras"
+        },
+        {
+          "id": "imperio-substantivo-e-artigo",
+          "name": "Substantivo e artigo"
+        },
+        {
+          "id": "imperio-adjetivo-e-numeral",
+          "name": "Adjetivo e numeral"
+        },
+        {
+          "id": "imperio-pronomes-pessoais",
+          "name": "Pronomes pessoais"
+        },
+        {
+          "id": "imperio-outros-pronomes",
+          "name": "Outros pronomes"
+        },
+        {
+          "id": "imperio-verbos-i",
+          "name": "Verbos I"
+        },
+        {
+          "id": "imperio-verbos-ii",
+          "name": "Verbos II"
+        },
+        {
+          "id": "imperio-adverbios-e-preposicoes",
+          "name": "Advérbios e preposições"
+        },
+        {
+          "id": "imperio-conjuncoes-e-interjeicoes",
+          "name": "Conjunções e interjeições"
+        }
+      ],
+      "approval": null
+    }
+  ]
+}

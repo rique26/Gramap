@@ -30,6 +30,9 @@ interface LearningErrorDao {
     @Query("SELECT * FROM review_items WHERE isActive = 1 AND dueAtEpochMillis <= :throughEpochMillis ORDER BY dueAtEpochMillis ASC, id ASC")
     suspend fun getDueReviewItems(throughEpochMillis: Long): List<ReviewItemEntity>
 
+    @Query("SELECT MIN(dueAtEpochMillis) FROM review_items WHERE isActive = 1 AND dueAtEpochMillis > :throughEpochMillis")
+    suspend fun getNextReviewDueAt(throughEpochMillis: Long): Long?
+
     @Query("SELECT * FROM review_items WHERE id = :id LIMIT 1")
     suspend fun findReviewItemById(id: Long): ReviewItemEntity?
 

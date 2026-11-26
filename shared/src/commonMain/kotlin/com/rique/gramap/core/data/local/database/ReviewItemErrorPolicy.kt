@@ -21,14 +21,14 @@ object ReviewItemErrorPolicy {
         require(fixedReviewQuestionId.isNotBlank())
         require(occurrence.topicId.isNotBlank())
         require(occurrence.questionId.isNotBlank())
-        require(
-            occurrence.origin == ErrorOccurrenceOrigin.LESSON ||
-                occurrence.origin == ErrorOccurrenceOrigin.TEXT_CORRECTION ||
-                occurrence.origin == ErrorOccurrenceOrigin.REVIEW,
-        )
-        if (occurrence.origin != ErrorOccurrenceOrigin.LESSON) {
-            require(occurrence.lessonId == null)
-            require(occurrence.questionId == fixedReviewQuestionId)
+        when (occurrence.origin) {
+            ErrorOccurrenceOrigin.LESSON -> Unit
+            ErrorOccurrenceOrigin.TOPIC_REVIEW -> require(occurrence.lessonId == null)
+            ErrorOccurrenceOrigin.TEXT_CORRECTION, ErrorOccurrenceOrigin.REVIEW -> {
+                require(occurrence.lessonId == null)
+                require(occurrence.questionId == fixedReviewQuestionId)
+            }
+            else -> throw IllegalArgumentException("Origem de erro inválida: ${occurrence.origin}")
         }
         require(
             existing == null ||

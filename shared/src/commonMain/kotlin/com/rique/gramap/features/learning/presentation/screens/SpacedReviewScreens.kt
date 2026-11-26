@@ -4,36 +4,37 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.material3.OutlinedCard
+import androidx.compose.runtime.key
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
-import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.rique.gramap.core.designsystem.components.GramapButton
+import com.rique.gramap.core.designsystem.components.GramapTopBar
+import com.rique.gramap.features.learning.presentation.components.ExerciseAnswer
+import com.rique.gramap.features.learning.presentation.components.ExerciseFeedback
+import com.rique.gramap.features.learning.presentation.components.ExerciseProgress
 import com.rique.gramap.features.learning.domain.model.LearningError
-import com.rique.gramap.features.learning.presentation.viewmodel.SpacedReviewFeedbackUi
+import com.rique.gramap.features.learning.presentation.viewmodel.ReviewSessionItemUi
 import com.rique.gramap.features.learning.presentation.viewmodel.SpacedReviewItemUi
 import com.rique.gramap.features.learning.presentation.viewmodel.SpacedReviewQueueAction
 import com.rique.gramap.features.learning.presentation.viewmodel.SpacedReviewQueueState
@@ -47,16 +48,15 @@ import gramap.shared.generated.resources.action_finish_review_session
 import gramap.shared.generated.resources.action_next_review_question
 import gramap.shared.generated.resources.action_open_review_session
 import gramap.shared.generated.resources.action_retry
-import gramap.shared.generated.resources.action_return_to_phases
-import gramap.shared.generated.resources.feedback_correct
-import gramap.shared.generated.resources.feedback_correct_answer
-import gramap.shared.generated.resources.feedback_incorrect
+import gramap.shared.generated.resources.action_back_to_review_topics
+import gramap.shared.generated.resources.action_back_to_scheduled_reviews
+import gramap.shared.generated.resources.review_topic_session_complete
 import gramap.shared.generated.resources.review_due_count
 import gramap.shared.generated.resources.review_empty
 import gramap.shared.generated.resources.review_empty_session
 import gramap.shared.generated.resources.review_item_due
-import gramap.shared.generated.resources.review_question_counter
 import gramap.shared.generated.resources.review_queue_title
+import gramap.shared.generated.resources.review_next_due
 import gramap.shared.generated.resources.review_session_complete
 import gramap.shared.generated.resources.review_session_limit
 import gramap.shared.generated.resources.review_session_title
@@ -65,6 +65,7 @@ import gramap.shared.generated.resources.error_storage
 import gramap.shared.generated.resources.error_lesson_unavailable
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.viewmodel.koinViewModel
+import org.koin.core.parameter.parametersOf
 
 @Composable
 fun SpacedReviewQueueRoot(
@@ -73,6 +74,9 @@ fun SpacedReviewQueueRoot(
     viewModel: SpacedReviewQueueViewModel = koinViewModel(),
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
+    LifecycleEventEffect(Lifecycle.Event.ON_RESUME) {
+        viewModel.onAction(SpacedReviewQueueAction.Refresh)
+    }
     SpacedReviewQueueScreen(
         state = state,
         onAction = viewModel::onAction,
@@ -81,7 +85,6 @@ fun SpacedReviewQueueRoot(
     )
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun SpacedReviewQueueScreen(
     state: SpacedReviewQueueState,
@@ -92,12 +95,7 @@ fun SpacedReviewQueueScreen(
 ) {
     Scaffold(
         modifier = modifier.fillMaxSize(),
-        topBar = {
-            TopAppBar(
-                title = { Text(stringResource(Res.string.review_queue_title)) },
-                navigationIcon = { TextButton(onClick = onBack) { Text(stringResource(Res.string.action_return_to_phases)) } },
-            )
-        },
+        topBar = { GramapTopBar(stringResource(Res.string.review_queue_title), onBack) },
     ) { padding ->
         when {
             state.isLoading -> Box(
@@ -121,7 +119,9 @@ fun SpacedReviewQueueScreen(
                 contentAlignment = Alignment.Center,
             ) {
                 Text(
-                    stringResource(Res.string.review_empty),
+                    state.nextDueDate?.let { date ->
+                        stringResource(Res.string.review_next_due, date.day, date.month.ordinal + 1, date.year)
+                    } ?: stringResource(Res.string.review_empty),
                     style = MaterialTheme.typography.titleMedium,
                 )
             }
@@ -132,21 +132,27 @@ fun SpacedReviewQueueScreen(
                 verticalArrangement = Arrangement.spacedBy(12.dp),
             ) {
                 item {
-                    Text(
-                        stringResource(Res.string.review_due_count, state.dueCount),
-                        style = MaterialTheme.typography.titleMedium,
-                    )
-                    Text(
-                        stringResource(Res.string.review_session_limit),
-                        style = MaterialTheme.typography.bodyMedium,
-                    )
-                }
-                items(state.items, key = SpacedReviewItemUi::id) { item -> ReviewQueueCard(item) }
-                item {
-                    Button(onClick = onStartSession, modifier = Modifier.fillMaxWidth()) {
-                        Text(stringResource(Res.string.action_open_review_session))
+                    Card(
+                        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer),
+                    ) {
+                        Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                            Text(
+                                stringResource(Res.string.review_due_count, state.dueCount),
+                                style = MaterialTheme.typography.titleLarge,
+                            )
+                            Text(
+                                stringResource(Res.string.review_session_limit),
+                                style = MaterialTheme.typography.bodyMedium,
+                            )
+                            GramapButton(
+                                onClick = onStartSession,
+                                modifier = Modifier.fillMaxWidth(),
+                                label = stringResource(Res.string.action_open_review_session),
+                            )
+                        }
                     }
                 }
+                items(state.items, key = SpacedReviewItemUi::id) { item -> ReviewQueueCard(item) }
             }
         }
     }
@@ -154,30 +160,32 @@ fun SpacedReviewQueueScreen(
 
 @Composable
 private fun ReviewQueueCard(item: SpacedReviewItemUi, modifier: Modifier = Modifier) {
-    Card(
-        modifier = modifier.fillMaxWidth().semantics(mergeDescendants = true) {
-            contentDescription = "${item.topicName}, ${item.prompt}"
-        },
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant),
+    OutlinedCard(
+        modifier = modifier.fillMaxWidth().semantics(mergeDescendants = true) {},
+        colors = CardDefaults.outlinedCardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLowest),
     ) {
         Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
             Text(item.topicName, style = MaterialTheme.typography.titleMedium)
             Text(item.prompt, style = MaterialTheme.typography.bodyMedium)
-            Text(stringResource(Res.string.review_item_due), style = MaterialTheme.typography.labelMedium)
+            Text(
+                stringResource(Res.string.review_item_due),
+                color = MaterialTheme.colorScheme.error,
+                style = MaterialTheme.typography.labelMedium,
+            )
         }
     }
 }
 
 @Composable
 fun SpacedReviewSessionRoot(
+    topicId: String?,
     onBack: () -> Unit,
-    viewModel: SpacedReviewSessionViewModel = koinViewModel(),
+    viewModel: SpacedReviewSessionViewModel = koinViewModel { parametersOf(topicId) },
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     SpacedReviewSessionScreen(state = state, onAction = viewModel::onAction, onBack = onBack)
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun SpacedReviewSessionScreen(
     state: SpacedReviewSessionState,
@@ -187,12 +195,7 @@ fun SpacedReviewSessionScreen(
 ) {
     Scaffold(
         modifier = modifier.fillMaxSize(),
-        topBar = {
-            TopAppBar(
-                title = { Text(stringResource(Res.string.review_session_title)) },
-                navigationIcon = { TextButton(onClick = onBack) { Text(stringResource(Res.string.action_return_to_phases)) } },
-            )
-        },
+        topBar = { GramapTopBar(state.topicName ?: stringResource(Res.string.review_session_title), onBack) },
     ) { padding ->
         when {
             state.isLoading -> Box(
@@ -213,12 +216,21 @@ fun SpacedReviewSessionScreen(
 
             state.isComplete && state.items.isEmpty() -> CenteredReviewMessage(
                 message = stringResource(Res.string.review_empty_session),
+                backLabel = stringResource(Res.string.action_back_to_scheduled_reviews),
                 padding = padding,
                 onBack = onBack,
             )
 
             state.isComplete -> CenteredReviewMessage(
-                message = stringResource(Res.string.review_session_complete, state.items.size),
+                message = if (state.topicName == null) {
+                    stringResource(Res.string.review_session_complete, state.items.size)
+                } else {
+                    stringResource(Res.string.review_topic_session_complete, state.correctCount, state.items.size)
+                },
+                backLabel = stringResource(
+                    if (state.topicName == null) Res.string.action_back_to_scheduled_reviews
+                    else Res.string.action_back_to_review_topics,
+                ),
                 padding = padding,
                 onBack = onBack,
             )
@@ -236,20 +248,21 @@ fun SpacedReviewSessionScreen(
 @Composable
 private fun ReviewQuestionContent(
     state: SpacedReviewSessionState,
-    questionItem: SpacedReviewItemUi,
+    questionItem: ReviewSessionItemUi,
     onAction: (SpacedReviewSessionAction) -> Unit,
     padding: PaddingValues,
 ) {
+    val listState = key(state.questionIndex) { rememberLazyListState() }
     LazyColumn(
         modifier = Modifier.fillMaxSize().padding(padding),
+        state = listState,
         contentPadding = PaddingValues(horizontal = 20.dp, vertical = 16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         item {
-            Text(
-                stringResource(Res.string.review_question_counter, state.questionIndex + 1, state.items.size),
-                style = MaterialTheme.typography.labelLarge,
-            )
+            ExerciseProgress(state.questionIndex + 1, state.items.size)
+        }
+        item {
             Text(
                 stringResource(Res.string.review_topic_label, questionItem.topicName),
                 style = MaterialTheme.typography.titleMedium,
@@ -257,7 +270,7 @@ private fun ReviewQuestionContent(
             Text(questionItem.prompt, style = MaterialTheme.typography.headlineSmall)
         }
         items(questionItem.options.indices.toList()) { index ->
-            ReviewAnswerOption(
+            ExerciseAnswer(
                 text = questionItem.options[index],
                 index = index,
                 isSelected = state.selectedOptionIndex == index,
@@ -271,105 +284,53 @@ private fun ReviewQuestionContent(
             item { Text(reviewErrorText(state.error), color = MaterialTheme.colorScheme.error) }
         }
         state.feedback?.let { feedback ->
-            item { ReviewFeedback(feedback, questionItem) }
-        }
-        item {
-            if (state.feedback == null) {
-                Button(
-                    onClick = { onAction(SpacedReviewSessionAction.ConfirmAnswer) },
-                    enabled = state.selectedOptionIndex != null && !state.isSubmitting,
-                    modifier = Modifier.fillMaxWidth(),
-                ) {
-                    Text(stringResource(Res.string.action_confirm_answer))
-                }
-            } else {
-                Button(
-                    onClick = { onAction(SpacedReviewSessionAction.Continue) },
-                    enabled = !state.isSubmitting,
-                    modifier = Modifier.fillMaxWidth(),
-                ) {
-                    Text(
-                        stringResource(
-                            if (state.questionIndex == state.items.lastIndex) {
-                                Res.string.action_finish_review_session
-                            } else {
-                                Res.string.action_next_review_question
-                            },
-                        ),
-                    )
-                }
+            item {
+                ExerciseFeedback(
+                    isCorrect = feedback.isCorrect,
+                    correctAnswer = questionItem.options.getOrNull(feedback.correctOptionIndex).orEmpty(),
+                    explanation = feedback.explanation,
+                )
             }
         }
-    }
-}
-
-@Composable
-private fun ReviewAnswerOption(
-    text: String,
-    index: Int,
-    isSelected: Boolean,
-    isEnabled: Boolean,
-    isCorrectAnswer: Boolean,
-    isSelectedWrongAnswer: Boolean,
-    onSelect: () -> Unit,
-    modifier: Modifier = Modifier,
-) {
-    val background = when {
-        isCorrectAnswer -> MaterialTheme.colorScheme.primaryContainer
-        isSelectedWrongAnswer -> MaterialTheme.colorScheme.errorContainer
-        isSelected -> MaterialTheme.colorScheme.secondaryContainer
-        else -> MaterialTheme.colorScheme.surface
-    }
-    Card(
-        onClick = onSelect,
-        enabled = isEnabled,
-        modifier = modifier.fillMaxWidth().semantics(mergeDescendants = true) {
-            selected = isSelected
-            role = Role.RadioButton
-            contentDescription = "Alternativa ${index + 1}: $text"
-        },
-        colors = CardDefaults.cardColors(containerColor = background),
-    ) {
-        Row(
-            Modifier.fillMaxWidth().heightIn(min = 56.dp).padding(horizontal = 16.dp, vertical = 14.dp),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            Text(text, style = MaterialTheme.typography.bodyLarge)
-        }
-    }
-}
-
-@Composable
-private fun ReviewFeedback(feedback: SpacedReviewFeedbackUi, item: SpacedReviewItemUi) {
-    Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-        Text(
-            stringResource(if (feedback.isCorrect) Res.string.feedback_correct else Res.string.feedback_incorrect),
-            color = if (feedback.isCorrect) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.error,
-            style = MaterialTheme.typography.titleMedium,
-        )
-        if (!feedback.isCorrect) {
-            Text(
-                stringResource(Res.string.feedback_correct_answer, item.options[feedback.correctOptionIndex]),
+        item {
+            val hasFeedback = state.feedback != null
+            GramapButton(
+                onClick = {
+                    onAction(if (hasFeedback) SpacedReviewSessionAction.Continue else SpacedReviewSessionAction.ConfirmAnswer)
+                },
+                enabled = !state.isSubmitting && (hasFeedback || state.selectedOptionIndex != null),
+                modifier = Modifier.fillMaxWidth(),
+                label = stringResource(
+                    when {
+                        !hasFeedback -> Res.string.action_confirm_answer
+                        state.questionIndex == state.items.lastIndex -> Res.string.action_finish_review_session
+                        else -> Res.string.action_next_review_question
+                    },
+                ),
             )
         }
-        Text(feedback.explanation, style = MaterialTheme.typography.bodyMedium)
     }
 }
 
 @Composable
-private fun CenteredReviewMessage(message: String, padding: PaddingValues, onBack: () -> Unit) {
+private fun CenteredReviewMessage(
+    message: String,
+    backLabel: String,
+    padding: PaddingValues,
+    onBack: () -> Unit,
+) {
     Column(
         Modifier.fillMaxSize().padding(padding).padding(24.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp, Alignment.CenterVertically),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Text(message, style = MaterialTheme.typography.titleLarge)
-        Button(onClick = onBack) { Text(stringResource(Res.string.action_return_to_phases)) }
+        Button(onClick = onBack) { Text(backLabel) }
     }
 }
 
 @Composable
-private fun reviewErrorText(error: LearningError): String = stringResource(
+internal fun reviewErrorText(error: LearningError): String = stringResource(
     when (error) {
         LearningError.STORAGE_FAILURE -> Res.string.error_storage
         else -> Res.string.error_lesson_unavailable

@@ -14,7 +14,7 @@ enum class LessonAvailability {
 }
 
 data class LessonStage(
-    val lesson: PilotLesson,
+    val lesson: CurriculumLesson,
     val availability: LessonAvailability,
     val correctAnswers: Int,
     val answeredQuestions: Int = 0,
@@ -24,6 +24,19 @@ data class LearningHome(
     val profile: LearnerProfile?,
     val stages: List<LessonStage>,
     val continueLessonId: String?,
+    val worlds: List<WorldStage> = emptyList(),
+)
+
+data class PhaseStage(
+    val phase: CurriculumPhase,
+    val lessons: List<LessonStage>,
+    val availability: LessonAvailability,
+    val blockingPhaseTitle: String?,
+)
+
+data class WorldStage(
+    val world: CurriculumWorld,
+    val phases: List<PhaseStage>,
 )
 
 data class ConfirmedLessonAnswer(
@@ -33,7 +46,7 @@ data class ConfirmedLessonAnswer(
 )
 
 data class LessonSession(
-    val lesson: PilotLesson,
+    val lesson: CurriculumLesson,
     val topicNames: Map<String, String>,
     val attemptId: String,
     val currentQuestionIndex: Int,
@@ -59,6 +72,7 @@ data class LearningStatistics(
     val totalLessons: Int,
     val xpTotal: Long,
     val topicsWithErrors: List<TopicErrorSummary>,
+    val pilotHistory: List<String> = emptyList(),
 ) {
     val completionPercent: Int
         get() = if (totalLessons <= 0) 0 else ((completedLessons.toLong() * 100L) / totalLessons)
@@ -73,7 +87,7 @@ object LearningStatisticsPolicy {
         xpTotal: Long,
         errorOccurrencesByTopic: Map<String, Long>,
     ): LearningStatistics {
-        val pilotLessonIds = catalog.lessons.mapTo(mutableSetOf()) { it.id }
+        val publishedLessonIds = catalog.lessons.mapTo(mutableSetOf()) { it.id }
         val topicNames = catalog.topics.associate { it.id to it.name }
         val topicsWithErrors = errorOccurrencesByTopic.mapNotNull { (topicId, occurrenceCount) ->
             val topicName = topicNames[topicId] ?: return@mapNotNull null
@@ -89,10 +103,13 @@ object LearningStatisticsPolicy {
         )
 
         return LearningStatistics(
-            completedLessons = pilotLessonIds.count { it in completedLessonIds },
-            totalLessons = pilotLessonIds.size,
+            completedLessons = publishedLessonIds.count { it in completedLessonIds },
+            totalLessons = publishedLessonIds.size,
             xpTotal = xpTotal.coerceAtLeast(0L),
             topicsWithErrors = topicsWithErrors,
+            pilotHistory = catalog.historicalLessons
+                .filter { it.version == 1 && it.id in completedLessonIds && it.id !in publishedLessonIds }
+                .map { it.title },
         )
     }
 }
