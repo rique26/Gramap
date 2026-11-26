@@ -2,9 +2,9 @@
 
 Base de autoria dos três anos do Ensino Médio. O curso organiza o português brasileiro em cinco mundos, da leitura dos sons e da escrita à edição de períodos, textos e redações.
 
-**Estado editorial.** A matriz contém 150 lições, 900 exercícios de prática e 150 questões de revisão. O Alicerce, primeiro lote, foi aprovado na versão 1 e incluído no catálogo local. Os demais mundos aguardam revisão humana e aprovação da versão exata. Os mapas do app e o formato de publicação constam na [proposta de implementação](../../openspec/changes/trilha-completa-gramatica-ensino-medio/proposal.md).
+**Estado editorial.** A matriz contém 150 lições, 900 exercícios de prática e 150 questões de revisão. O Alicerce e O Império das Palavras foram aprovados na versão 1 e incluídos no catálogo local, com 19 fases, 57 lições, 342 exercícios e 57 questões de revisão. Os três mundos restantes aguardam revisão humana e aprovação da versão exata. Os mapas do app e o formato de publicação constam na [proposta de implementação](../../openspec/changes/trilha-completa-gramatica-ensino-medio/proposal.md).
 
-O [formato do catálogo](formato-do-catalogo.md) descreve a conversão e registra a aprovação do primeiro lote. Os [IDs legados](ids-legados-do-piloto.md) registram os vínculos com o piloto.
+O [formato do catálogo](formato-do-catalogo.md) descreve a conversão e registra a aprovação dos dois primeiros lotes. Os [IDs legados](ids-legados-do-piloto.md) registram os vínculos com o piloto.
 
 ## Sumário
 

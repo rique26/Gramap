@@ -117,13 +117,15 @@ class CurriculumPublicationTest {
     @Test
     fun continuesAcrossPhasesAndWorldsAndUsesTheExpandedStatisticsDenominator() {
         val release = readManifest("src/commonMain/composeResources/files/curriculum/release.json")
-        val firstRelease = release.toCatalog()
+        val firstRelease = release.copy(batches = release.batches.filter { it.id == draftBatch.id }).toCatalog()
         val secondBatch = readManifest("../docs/curriculo/lotes/o-imperio-das-palavras-v1.rascunho.json").batches.single()
-        val pendingRelease = release.copy(batches = release.batches + secondBatch)
+        val publishedBatch = release.batches.single { it.id == secondBatch.id && it.version == secondBatch.version }
+        assertEquals(secondBatch, publishedBatch.copy(approval = null))
+        val pendingRelease = release.copy(batches = release.batches.map { if (it == publishedBatch) secondBatch else it })
         val rejected = assertFailsWith<IllegalArgumentException> { pendingRelease.toCatalog() }
         assertTrue(rejected.message.orEmpty().contains("o-imperio-das-palavras: lote sem aprovação editorial"))
 
-        val expanded = release.copy(batches = release.batches + secondBatch.withTestApproval()).toCatalog()
+        val expanded = release.toCatalog()
         val alicerce = firstRelease.worlds.single()
         val nextWorld = expanded.worlds.single { it.id == secondBatch.id }
         val nextPhase = nextWorld.phases.first()
